@@ -326,7 +326,7 @@
                             </span>
                             <span class="payment-copy">
                                 <strong>Card Payment</strong>
-                                <small>Payment instructions will follow.</small>
+                                <small>Secure payment through Paystack.</small>
                             </span>
                             <span class="payment-check">✓</span>
                         </label>
@@ -440,7 +440,7 @@
 <script>
 /* =========================================
    AMOIRE LUXURY - SUPABASE CHECKOUT
-   DELIVERY FEE + ADMIN NOTIFICATION
+   PAYSTACK + BANK TRANSFER
 ========================================= */
 
 const SUPABASE_URL = "https://dnaonlfkleawalmxjmjk.supabase.co";
@@ -454,6 +454,7 @@ const supabaseClient = window.supabase.createClient(
 const CART_KEY = "amoireCart";
 const POSITION_KEY = "amoireBasketPosition";
 const CONFIRMATION_KEY = "amoireConfirmedOrder";
+const PENDING_PAYMENT_KEY = "amoirePendingPayment";
 
 const PRODUCT_CATALOG = {
     "Black Luxury Fashion Sneakers": {
@@ -488,9 +489,13 @@ const stateInput = document.getElementById("state");
 let isSubmitting = false;
 let orderAlreadyCreated = false;
 
-/* DELIVERY FEE SCHEDULE
-   Keep this aligned with the Supabase function.
+/*
+   Holds an order created in this page if a later step fails.
+   This prevents accidental duplicate orders.
 */
+let createdOrderId = null;
+
+/* DELIVERY FEE SCHEDULE */
 
 function normalizeLocation(value) {
     return String(value || "")
@@ -521,14 +526,11 @@ function getDeliveryFee(city, state) {
 
     const deliveryFees = {
         "ikeja": 1500,
-
         "agege": 2000,
         "ogba": 2000,
-
         "ojodu": 2500,
         "berger": 2500,
         "ojodu berger": 2500,
-
         "mushin": 2500,
         "maryland": 2500,
         "anthony": 2500,
@@ -536,14 +538,11 @@ function getDeliveryFee(city, state) {
         "oshodi": 2500,
         "isolo": 2500,
         "oshodi-isolo": 2500,
-
         "yaba": 3000,
         "surulere": 3000,
-
         "lagos island": 4000,
         "victoria island": 4000,
         "vi": 4000,
-
         "lekki": 4500,
         "ajah": 5000
     };
@@ -591,7 +590,10 @@ function validateCart() {
     const cart = getCart();
 
     if (!cart.length) {
-        return { valid: false, message: "Your shopping bag is empty." };
+        return {
+            valid: false,
+            message: "Your shopping bag is empty."
+        };
     }
 
     for (const item of cart) {
@@ -629,7 +631,10 @@ function validateCart() {
         }
     }
 
-    return { valid: true, items: cart };
+    return {
+        valid: true,
+        items: cart
+    };
 }
 
 function getTrustedSubtotal(cart) {
@@ -653,8 +658,10 @@ function updateBasketCount() {
 /* UPDATE DELIVERY PREVIEW */
 
 function updateDeliveryPreview() {
+    const result = validateCart();
+
     const subtotal = getTrustedSubtotal(
-        validateCart().valid ? validateCart().items : []
+        result.valid ? result.items : []
     );
 
     const delivery = getDeliveryFee(
@@ -887,42 +894,51 @@ async function createOrder(details, cart, paymentMethod) {
     return orderId;
 }
 
-/* RETRIEVE THE ACTUAL SAVED ORDER AMOUNTS */
+/* RETRIEVE ACTUAL SAVED ORDER AMOUNTS */
 
-async function getSavedOrderAmounts(orderId, fallbackSubtotal, fallbackDeliveryFee) {
-    const fallback = {
-        subtotal: fallbackSubtotal,
-        deliveryFee: fallbackDeliveryFee,
-        total: fallbackSubtotal + fallbackDeliveryFee
+async function getSavedOrderAmounts(orderId) {
+    const { data, error } = await supabaseClient
+        .from("orders")
+        .select("subtotal, delivery_fee, total")
+        .eq("id", orderId)
+        .maybeSingle();
+
+    if (error) {
+        console.error("Could not retrieve saved order amounts:", error);
+        throw new Error(
+            "Your order was created, but its saved totals could not be retrieved. Your order reference is " +
+            orderId +
+            ". Please contact support before trying again."
+        );
+    }
+
+    if (!data) {
+        throw new Error(
+            "Your order was created, but its saved totals were not returned. Your order reference is " +
+            orderId +
+            ". Please contact support before trying again."
+        );
+    }
+
+    const amounts = {
+        subtotal: Number(data.subtotal),
+        deliveryFee: Number(data.delivery_fee),
+        total: Number(data.total)
     };
 
-    try {
-        const { data, error } = await supabaseClient
-            .from("orders")
-            .select("subtotal, delivery_fee, total")
-            .eq("id", orderId)
-            .maybeSingle();
-
-        if (error) {
-            console.warn("Could not retrieve saved order amounts:", error);
-            return fallback;
-        }
-
-        if (!data) {
-            console.warn("Order amounts were not returned. Using checkout calculation.");
-            return fallback;
-        }
-
-        return {
-            subtotal: Number(data.subtotal),
-            deliveryFee: Number(data.delivery_fee),
-            total: Number(data.total)
-        };
-
-    } catch (error) {
-        console.warn("Order amount retrieval failed:", error);
-        return fallback;
+    if (
+        !Number.isFinite(amounts.subtotal) ||
+        !Number.isFinite(amounts.deliveryFee) ||
+        !Number.isFinite(amounts.total)
+    ) {
+        throw new Error(
+            "Your order was created, but its saved totals could not be validated. Your order reference is " +
+            orderId +
+            ". Please contact support before trying again."
+        );
     }
+
+    return amounts;
 }
 
 /* SEND ADMIN ORDER NOTIFICATION */
@@ -980,11 +996,8 @@ function saveConfirmationRecord(
 
     const confirmation = {
         confirmed: true,
-
         reference: orderId,
-
         status: "Pending",
-
         paymentStatus: "pending",
 
         items: confirmationItems,
@@ -1006,9 +1019,7 @@ function saveConfirmationRecord(
             : "Card Payment",
 
         subtotal: amounts.subtotal,
-
         deliveryFee: amounts.deliveryFee,
-
         total: amounts.total,
 
         createdAt: new Date().toISOString()
@@ -1020,6 +1031,92 @@ function saveConfirmationRecord(
     );
 
     return confirmation;
+}
+
+/* SAVE PENDING PAYSTACK REFERENCE */
+
+function savePendingPayment(orderId, reference) {
+    const pendingPayment = {
+        order_id: orderId,
+        reference: reference,
+        created_at: new Date().toISOString()
+    };
+
+    localStorage.setItem(
+        PENDING_PAYMENT_KEY,
+        JSON.stringify(pendingPayment)
+    );
+
+    /*
+       Read it back to ensure the browser actually saved it.
+       The callback page needs this record to match the payment.
+    */
+
+    const saved = JSON.parse(
+        localStorage.getItem(PENDING_PAYMENT_KEY) || "null"
+    );
+
+    if (
+        !saved ||
+        saved.order_id !== orderId ||
+        saved.reference !== reference
+    ) {
+        throw new Error(
+            "Your payment reference could not be saved in this browser. Please contact support using your order reference: " +
+            orderId
+        );
+    }
+
+    return saved;
+}
+
+/* INITIALISE PAYSTACK PAYMENT */
+
+async function initialisePaystackPayment(orderId) {
+    const { data, error } = await supabaseClient.functions.invoke(
+        "paystack-initialize",
+        {
+            body: {
+                order_id: orderId
+            }
+        }
+    );
+
+    if (error) {
+        console.error("Paystack initialisation error:", error);
+
+        throw new Error(
+            "Your order was created, but Paystack could not be initialised. Your order reference is " +
+            orderId +
+            ". Please contact support. Do not submit the order again."
+        );
+    }
+
+    if (
+        !data ||
+        typeof data.authorization_url !== "string" ||
+        !data.authorization_url.startsWith("https://") ||
+        typeof data.reference !== "string" ||
+        !data.reference.trim() ||
+        data.order_id !== orderId
+    ) {
+        console.error("Unexpected Paystack response:", data);
+
+        throw new Error(
+            "Your order was created, but Paystack did not return a valid payment session. Your order reference is " +
+            orderId +
+            ". Please contact support. Do not submit the order again."
+        );
+    }
+
+    return data;
+}
+
+/* CLEAR CART AFTER BANK TRANSFER ORDER IS SAVED */
+
+function clearCartAfterOrder() {
+    localStorage.removeItem(CART_KEY);
+    updateBasketCount();
 }
 
 /* SUBMIT CHECKOUT */
@@ -1095,7 +1192,7 @@ checkoutForm.addEventListener("submit", async function(event) {
 
     isSubmitting = true;
     placeOrderButton.disabled = true;
-    placeOrderButton.innerHTML = "Verifying Details...";
+    placeOrderButton.textContent = "Verifying Details...";
 
     try {
 
@@ -1110,6 +1207,11 @@ checkoutForm.addEventListener("submit", async function(event) {
             return;
         }
 
+        /*
+           Create the order only once.
+           The database initially records it as pending.
+        */
+
         placeOrderButton.textContent = "Submitting Your Order...";
 
         const orderId = await createOrder(
@@ -1118,31 +1220,21 @@ checkoutForm.addEventListener("submit", async function(event) {
             payment.value
         );
 
-        /*
-           The database has returned an order reference.
-           From this point, do not allow another submission.
-        */
-
+        createdOrderId = orderId;
         orderAlreadyCreated = true;
 
-        const estimatedSubtotal = getTrustedSubtotal(cartResult.items);
-
         /*
-           Retrieve the actual values saved by Supabase.
-           The database remains the source of truth.
+           Get the actual amounts saved in Supabase.
+           Paystack independently uses the database total.
         */
 
         placeOrderButton.textContent = "Confirming Order Amount...";
 
-        const savedAmounts = await getSavedOrderAmounts(
-            orderId,
-            estimatedSubtotal,
-            delivery.fee
-        );
+        const savedAmounts = await getSavedOrderAmounts(orderId);
 
         /*
-           Send admin email notification.
-           A notification failure does not cancel the order.
+           Notify the admin.
+           Notification failure does not cancel the order.
         */
 
         placeOrderButton.textContent = "Sending Order Notification...";
@@ -1156,51 +1248,79 @@ checkoutForm.addEventListener("submit", async function(event) {
         }
 
         /*
-           Save the confirmation record.
+           Save the local order confirmation.
+           This record is for display only.
+           It is not proof of payment.
         */
 
         placeOrderButton.textContent = "Saving Confirmation...";
 
-        try {
+        saveConfirmationRecord(
+            orderId,
+            details,
+            cartResult.items,
+            payment.value,
+            savedAmounts
+        );
 
-            saveConfirmationRecord(
+        /* CARD PAYMENT FLOW */
+
+        if (payment.value === "card") {
+
+            placeOrderButton.textContent = "Preparing Secure Payment...";
+
+            const paymentData = await initialisePaystackPayment(orderId);
+
+            /*
+               Save the reference before redirecting.
+               The payment callback uses this record.
+            */
+
+            savePendingPayment(
                 orderId,
-                details,
-                cartResult.items,
-                payment.value,
-                savedAmounts
+                paymentData.reference
             );
-
-        } catch (storageError) {
-
-            console.error("Confirmation storage error:", storageError);
-
-            placeOrderButton.disabled = true;
-            placeOrderButton.textContent = "Order Already Submitted";
 
             showStatus(
-                "Your order was created successfully, but this browser could not save the confirmation details. Your order reference is " +
-                orderId +
-                ". Do not submit again. Please contact Amoire support.",
-                true
+                "Your order has been created. Redirecting you to Paystack's secure payment page..."
             );
+
+            placeOrderButton.textContent = "Redirecting to Paystack...";
+
+            /*
+               Do not clear the cart here.
+               Payment must be verified by the backend first.
+            */
+
+            window.location.assign(paymentData.authorization_url);
 
             return;
         }
 
-        /*
-           Clear the cart only after confirmation is saved.
-        */
+        /* BANK TRANSFER FLOW */
 
-        localStorage.removeItem(CART_KEY);
+        if (payment.value === "bank-transfer") {
 
-        updateBasketCount();
+            /*
+               Bank transfer is not automatically verified.
+               The order remains pending in the database.
+            */
 
-        placeOrderButton.textContent = "Order Submitted";
+            clearCartAfterOrder();
 
-        showStatus("Your order has been received. Redirecting to your confirmation...");
+            placeOrderButton.textContent = "Order Submitted";
 
-        window.location.assign("order-confirmation.html");
+            showStatus(
+                "Your order has been received and is awaiting payment. Redirecting to your order confirmation..."
+            );
+
+            window.location.assign(
+                "order-confirmation.html?order=" +
+                encodeURIComponent(orderId)
+            );
+
+            return;
+        }
 
     } catch (error) {
 
@@ -1208,11 +1328,18 @@ checkoutForm.addEventListener("submit", async function(event) {
 
         if (orderAlreadyCreated) {
 
+            /*
+               The order already exists.
+               Do not enable another submission.
+            */
+
             placeOrderButton.disabled = true;
             placeOrderButton.textContent = "Order Already Submitted";
 
             showStatus(
-                error.message +
+                (error.message || "Your order was created, but the next step could not be completed.") +
+                " Your order reference is " +
+                createdOrderId +
                 ". Please contact Amoire support. Do not submit again.",
                 true
             );
