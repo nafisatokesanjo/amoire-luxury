@@ -1,0 +1,2242 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#76243B">
+    <meta name="description" content="View and manage your Amoire Luxury orders.">
+
+    <title>Order Details | Amoire Luxury</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+    <style>
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            background: #FFF9F2;
+            color: #44353B;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        a { color: inherit; }
+        button, input, select { font-family: inherit; }
+
+        button:disabled {
+            opacity: .55;
+            cursor: not-allowed;
+        }
+
+        .page-header {
+            background: #fff;
+            border-bottom: 1px solid #EEE5DE;
+            padding: 17px 6%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .logo {
+            width: 155px;
+            max-width: 45%;
+            display: block;
+        }
+
+        .header-links {
+            display: flex;
+            gap: 24px;
+        }
+
+        .header-links a {
+            color: #76243B;
+            text-decoration: none;
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        .header-links a:hover,
+        .back-link:hover {
+            color: #C9A45C;
+        }
+
+        .page-main {
+            max-width: 1080px;
+            width: 90%;
+            margin: 45px auto 75px;
+        }
+
+        .back-link {
+            display: inline-block;
+            color: #76243B;
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-decoration: none;
+            margin-bottom: 28px;
+        }
+
+        .page-heading { margin-bottom: 28px; }
+
+        .eyebrow {
+            color: #B18B4B;
+            font-size: 9px;
+            letter-spacing: 3px;
+            font-weight: 700;
+        }
+
+        .page-heading h1 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 48px;
+            color: #511629;
+            font-weight: 600;
+            margin: 7px 0;
+        }
+
+        .page-heading p {
+            color: #888;
+            font-size: 11px;
+            line-height: 1.9;
+            margin: 0;
+        }
+
+        /* ORDER HERO */
+
+        .order-hero {
+            background: linear-gradient(115deg, #511629, #76243B);
+            color: white;
+            padding: 34px 38px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 25px;
+            flex-wrap: wrap;
+            margin-bottom: 25px;
+            box-shadow: 0 12px 30px rgba(81, 22, 41, .10);
+        }
+
+        .hero-label {
+            display: block;
+            color: #E5C99B;
+            font-size: 9px;
+            letter-spacing: 2px;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .hero-reference {
+            font-size: 12px;
+            font-weight: 600;
+            overflow-wrap: anywhere;
+            line-height: 1.8;
+        }
+
+        .hero-date {
+            color: #E9DDE0;
+            font-size: 10px;
+            margin-top: 8px;
+        }
+
+        .hero-total-area {
+            padding-left: 25px;
+            border-left: 1px solid rgba(255,255,255,.2);
+        }
+
+        .hero-total-label {
+            display: block;
+            color: #E5C99B;
+            font-size: 9px;
+            letter-spacing: 2px;
+            margin-bottom: 5px;
+        }
+
+        .hero-total {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 42px;
+            font-weight: 600;
+        }
+
+        /* ORDER ACTIONS */
+
+        .order-actions {
+            background: white;
+            border: 1px solid #EEE5DE;
+            padding: 23px 26px;
+            margin-bottom: 25px;
+        }
+
+        .order-actions h2 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 25px;
+            color: #76243B;
+            margin: 0 0 7px;
+        }
+
+        .order-actions p {
+            font-size: 10px;
+            color: #888;
+            line-height: 1.9;
+            margin: 0 0 17px;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            border: none;
+            padding: 13px 20px;
+            font-size: 9px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            cursor: pointer;
+            transition: .2s;
+        }
+
+        .btn-primary {
+            background: #76243B;
+            color: white;
+        }
+
+        .btn-primary:hover { background: #511629; }
+
+        .btn-danger {
+            background: #FFF0F1;
+            color: #9B263B;
+            border: 1px solid #F0CDD2;
+        }
+
+        .btn-danger:hover { background: #FBE1E5; }
+
+        .btn-secondary {
+            background: #F8F1E8;
+            color: #76243B;
+        }
+
+        .btn-secondary:hover { background: #EFE3D5; }
+
+        .action-message {
+            display: none;
+            margin-top: 16px;
+            padding: 13px 15px;
+            font-size: 10px;
+            line-height: 1.8;
+        }
+
+        .action-message.success {
+            display: block;
+            background: #EAF5EC;
+            color: #286443;
+            border: 1px solid #CFE5D3;
+        }
+
+        .action-message.error {
+            display: block;
+            background: #FFF0F1;
+            color: #9B263B;
+            border: 1px solid #F0CDD2;
+        }
+
+        .action-message.info {
+            display: block;
+            background: #FFFCF8;
+            color: #777;
+            border: 1px solid #EEE5DE;
+        }
+
+        .edit-panel {
+            display: none;
+            background: white;
+            border: 1px solid #E6D9CC;
+            padding: 28px;
+            margin-bottom: 25px;
+            box-shadow: 0 8px 25px rgba(81,22,41,.05);
+        }
+
+        .edit-panel.open { display: block; }
+
+        .edit-panel h2 {
+            font-family: 'Cormorant Garamond', serif;
+            color: #76243B;
+            font-size: 30px;
+            margin: 0 0 7px;
+        }
+
+        .edit-intro {
+            color: #888;
+            font-size: 10px;
+            line-height: 1.9;
+            margin: 0 0 23px;
+        }
+
+        .edit-subheading {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 23px;
+            color: #76243B;
+            margin: 24px 0 14px;
+            padding-bottom: 9px;
+            border-bottom: 1px solid #EEE5DE;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+
+        .form-field { min-width: 0; }
+
+        .form-field.full { grid-column: 1 / -1; }
+
+        .form-field label {
+            display: block;
+            color: #765B62;
+            font-size: 9px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+        }
+
+        .form-field input,
+        .form-field select {
+            width: 100%;
+            min-height: 43px;
+            padding: 11px 12px;
+            border: 1px solid #E6D9CC;
+            background: #FFFCF8;
+            color: #44353B;
+            font-size: 11px;
+            outline: none;
+            border-radius: 0;
+        }
+
+        .form-field input:focus,
+        .form-field select:focus {
+            border-color: #76243B;
+        }
+
+        .item-editor {
+            border: 1px solid #EEE5DE;
+            padding: 17px;
+            margin-bottom: 13px;
+            background: #FFFCF8;
+        }
+
+        .item-editor-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 14px;
+        }
+
+        .item-editor-title {
+            color: #76243B;
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        .remove-item {
+            background: transparent;
+            border: 1px solid #EBCBD0;
+            color: #9B263B;
+            padding: 7px 10px;
+            font-size: 9px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .item-editor-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 12px;
+        }
+
+        .item-editor-grid .form-field label { font-size: 8px; }
+
+        .item-line-total {
+            text-align: right;
+            color: #76243B;
+            font-size: 10px;
+            font-weight: 700;
+            margin-top: 12px;
+        }
+
+        .add-item-button { margin-top: 5px; }
+
+        .edit-estimate {
+            background: #F8F1E8;
+            padding: 18px;
+            margin-top: 22px;
+        }
+
+        .edit-estimate h3 {
+            font-family: 'Cormorant Garamond', serif;
+            color: #76243B;
+            font-size: 22px;
+            margin: 0 0 10px;
+        }
+
+        .estimate-row {
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+            color: #777;
+            font-size: 10px;
+            padding: 7px 0;
+        }
+
+        .estimate-row strong { color: #44353B; }
+
+        .estimate-row.total {
+            border-top: 1px solid #E2D4C5;
+            margin-top: 6px;
+            padding-top: 13px;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .estimate-row.total strong {
+            color: #76243B;
+            font-size: 15px;
+        }
+
+        .edit-warning {
+            color: #777;
+            font-size: 9px;
+            line-height: 1.9;
+            margin-top: 14px;
+        }
+
+        .edit-submit-row {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-top: 20px;
+        }
+
+        /* STATUS OVERVIEW */
+
+        .status-overview {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 18px;
+            margin-bottom: 25px;
+        }
+
+        .status-panel {
+            background: #fff;
+            border: 1px solid #EEE5DE;
+            padding: 21px 23px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            box-shadow: 0 5px 20px rgba(0,0,0,.02);
+        }
+
+        .status-panel-label {
+            display: block;
+            color: #999;
+            font-size: 9px;
+            letter-spacing: 1.5px;
+            font-weight: 700;
+            margin-bottom: 9px;
+        }
+
+        .status-panel-description {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 23px;
+            font-weight: 600;
+            color: #511629;
+            text-transform: capitalize;
+        }
+
+        .status-icon {
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            background: #F8F1E8;
+            color: #76243B;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 17px;
+            flex-shrink: 0;
+        }
+
+        .status-badge {
+            display: inline-block;
+            padding: 8px 13px;
+            border-radius: 30px;
+            font-size: 9px;
+            font-weight: 700;
+            text-transform: capitalize;
+            background: #F5EEDF;
+            color: #76591C;
+        }
+
+        .status-badge.processing,
+        .status-badge.shipped {
+            background: #EAF1FA;
+            color: #315D91;
+        }
+
+        .status-badge.delivered,
+        .status-badge.paid {
+            background: #EAF5EC;
+            color: #286443;
+        }
+
+        .status-badge.cancelled,
+        .status-badge.failed {
+            background: #FFF0F1;
+            color: #9B263B;
+        }
+
+        .status-badge.refunded {
+            background: #F1EAF7;
+            color: #69428A;
+        }
+
+        /* CONTENT GRID */
+
+        .details-grid {
+            display: grid;
+            grid-template-columns: 1.4fr .8fr;
+            gap: 23px;
+            align-items: start;
+        }
+
+        .details-column {
+            display: grid;
+            gap: 23px;
+            min-width: 0;
+        }
+
+        .detail-card {
+            background: white;
+            border: 1px solid #EEE5DE;
+            padding: 27px;
+            box-shadow: 0 5px 20px rgba(0,0,0,.025);
+            min-width: 0;
+        }
+
+        .section-heading {
+            font-family: 'Cormorant Garamond', serif;
+            color: #76243B;
+            font-size: 27px;
+            font-weight: 600;
+            margin: 0 0 8px;
+        }
+
+        .section-description {
+            color: #999;
+            font-size: 10px;
+            line-height: 1.8;
+            margin: 0 0 21px;
+        }
+
+        .section-top { margin-bottom: 20px; }
+
+        /* DELIVERY TRACKER */
+
+        .tracking-section {
+            background: #FFFCF8;
+            border: 1px solid #EEE5DE;
+            padding: 28px 19px;
+            margin-top: 19px;
+        }
+
+        .tracking-steps {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 5px;
+        }
+
+        .tracking-step {
+            flex: 1;
+            min-width: 0;
+            text-align: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .tracking-step:not(:last-child)::after {
+            content: "";
+            position: absolute;
+            height: 3px;
+            background: #E7DED7;
+            width: calc(100% - 34px);
+            left: calc(50% + 17px);
+            top: 16px;
+            z-index: -1;
+        }
+
+        .tracking-step.completed:not(:last-child)::after {
+            background: #76243B;
+        }
+
+        .tracking-circle {
+            width: 34px;
+            height: 34px;
+            margin: 0 auto 12px;
+            border-radius: 50%;
+            background: #F0EAE4;
+            border: 2px solid #E1D6CE;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #999;
+            font-size: 11px;
+            font-weight: 700;
+        }
+
+        .tracking-step.completed .tracking-circle {
+            background: #76243B;
+            border-color: #76243B;
+            color: white;
+        }
+
+        .tracking-step.current .tracking-circle {
+            background: white;
+            border: 3px solid #C9A45C;
+            color: #76243B;
+            box-shadow: 0 0 0 4px #F8F1E8;
+        }
+
+        .tracking-label {
+            display: block;
+            color: #999;
+            font-size: 9px;
+            line-height: 1.6;
+        }
+
+        .tracking-step.completed .tracking-label,
+        .tracking-step.current .tracking-label {
+            color: #76243B;
+            font-weight: 700;
+        }
+
+        .tracking-message {
+            border-top: 1px solid #EEE5DE;
+            margin-top: 24px;
+            padding-top: 17px;
+            color: #777;
+            font-size: 10px;
+            line-height: 1.9;
+        }
+
+        .tracking-message strong { color: #76243B; }
+
+        .tracking-notice {
+            background: #FFFCF8;
+            border: 1px solid #EEE5DE;
+            color: #777;
+            padding: 20px;
+            font-size: 10px;
+            line-height: 1.9;
+            margin-top: 18px;
+        }
+
+        .tracking-notice strong {
+            display: block;
+            color: #76243B;
+            margin-bottom: 5px;
+        }
+
+        .cancelled-notice {
+            background: #FFF0F1;
+            border: 1px solid #F0CDD2;
+            color: #873047;
+            padding: 23px;
+            font-size: 11px;
+            line-height: 1.9;
+            margin-top: 18px;
+        }
+
+        .cancelled-notice strong {
+            display: block;
+            font-size: 15px;
+            margin-bottom: 5px;
+        }
+
+        /* PRODUCTS */
+
+        .product-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 17px;
+            padding: 18px 0;
+            border-bottom: 1px solid #F0EAE4;
+        }
+
+        .product-item:first-of-type { padding-top: 0; }
+
+        .product-item:last-child {
+            border-bottom: none;
+            padding-bottom: 0;
+        }
+
+        .product-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            min-width: 0;
+        }
+
+        .product-image,
+        .product-image-fallback {
+            width: 76px;
+            height: 84px;
+            object-fit: cover;
+            background: #F8F1E8;
+            flex-shrink: 0;
+        }
+
+        .product-image-fallback {
+            color: #76243B;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 25px;
+        }
+
+        .product-name {
+            color: #44353B;
+            font-size: 11px;
+            font-weight: 700;
+            line-height: 1.8;
+        }
+
+        .product-meta {
+            color: #999;
+            font-size: 9px;
+            line-height: 1.9;
+            margin-top: 5px;
+        }
+
+        .product-price {
+            color: #76243B;
+            font-size: 11px;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        /* ORDER SUMMARY */
+
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            padding: 12px 0;
+            font-size: 10px;
+            color: #777;
+        }
+
+        .summary-row strong {
+            color: #333;
+            white-space: nowrap;
+        }
+
+        .summary-row.total {
+            border-top: 1px solid #EDE3DB;
+            margin-top: 9px;
+            padding-top: 19px;
+            font-weight: 700;
+            color: #511629;
+            font-size: 12px;
+        }
+
+        .summary-row.total strong {
+            color: #511629;
+            font-size: 15px;
+        }
+
+        /* INFORMATION */
+
+        .information-row {
+            padding: 15px 0;
+            border-bottom: 1px solid #F0EAE4;
+        }
+
+        .information-row:first-of-type { padding-top: 5px; }
+
+        .information-row:last-child {
+            border-bottom: none;
+            padding-bottom: 0;
+        }
+
+        .information-label {
+            display: block;
+            color: #999;
+            font-size: 9px;
+            letter-spacing: 1px;
+            font-weight: 600;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+        }
+
+        .information-value {
+            color: #44353B;
+            font-size: 11px;
+            line-height: 1.9;
+            overflow-wrap: anywhere;
+        }
+
+        .payment-status-box {
+            margin-top: 17px;
+            background: #FFFCF8;
+            border: 1px solid #EEE5DE;
+            padding: 15px;
+        }
+
+        .payment-status-box .information-label { margin-bottom: 9px; }
+
+        .payment-explanation {
+            color: #777;
+            font-size: 10px;
+            line-height: 1.8;
+            margin-top: 12px;
+        }
+
+        .help-note {
+            background: #FFFCF8;
+            border: 1px solid #EEE5DE;
+            padding: 20px;
+            font-size: 10px;
+            line-height: 1.9;
+            color: #777;
+        }
+
+        .help-note strong {
+            color: #76243B;
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        .page-message {
+            background: white;
+            border: 1px solid #EEE5DE;
+            padding: 35px;
+            color: #777;
+            font-size: 11px;
+            line-height: 1.9;
+            text-align: center;
+        }
+
+        .page-message.error {
+            color: #9B263B;
+            background: #FFF0F1;
+            border-color: #F0CDD2;
+        }
+
+        .page-message a {
+            color: #76243B;
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+        .page-footer {
+            text-align: center;
+            padding: 32px 15px;
+            border-top: 1px solid #EEE5DE;
+            color: #888;
+            font-size: 10px;
+            line-height: 1.9;
+        }
+
+        .page-footer a {
+            color: #76243B;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        @media (max-width: 750px) {
+            .details-grid { grid-template-columns: 1fr; }
+            .page-main { margin-top: 30px; }
+            .page-heading h1 { font-size: 40px; }
+            .order-hero { padding: 27px; }
+            .item-editor-grid { grid-template-columns: 1fr 1fr; }
+        }
+
+        @media (max-width: 520px) {
+            .page-header { padding: 15px 5%; }
+            .header-links { gap: 12px; }
+            .header-links a { font-size: 8px; }
+            .page-main { width: 92%; }
+            .page-heading h1 { font-size: 36px; }
+            .order-hero { padding: 23px; }
+
+            .hero-total-area {
+                padding-left: 0;
+                border-left: none;
+                border-top: 1px solid rgba(255,255,255,.2);
+                padding-top: 17px;
+                width: 100%;
+            }
+
+            .hero-total { font-size: 35px; }
+
+            .status-overview {
+                grid-template-columns: 1fr;
+                gap: 12px;
+            }
+
+            .status-panel { padding: 17px; }
+            .detail-card { padding: 21px; }
+            .edit-panel { padding: 20px; }
+
+            .tracking-section { padding: 22px 7px; }
+
+            .tracking-circle {
+                width: 29px;
+                height: 29px;
+                font-size: 10px;
+            }
+
+            .tracking-step:not(:last-child)::after {
+                width: calc(100% - 29px);
+                left: calc(50% + 14.5px);
+                top: 13px;
+            }
+
+            .tracking-label { font-size: 8px; }
+
+            .product-image,
+            .product-image-fallback {
+                width: 63px;
+                height: 72px;
+            }
+
+            .product-info { gap: 11px; }
+            .product-name { font-size: 10px; }
+            .product-price { font-size: 10px; }
+
+            .form-grid { grid-template-columns: 1fr; }
+            .form-field.full { grid-column: auto; }
+            .item-editor-grid { grid-template-columns: 1fr 1fr; }
+        }
+    </style>
+</head>
+
+<body>
+
+<header class="page-header">
+    <a href="index.html">
+        <img src="images/amoire-logo.jpeg" alt="Amoire Luxury" class="logo">
+    </a>
+
+    <nav class="header-links" aria-label="Main navigation">
+        <a href="index.html">HOME</a>
+        <a href="shop.html">SHOP</a>
+        <a href="account.html">MY ACCOUNT</a>
+    </nav>
+</header>
+
+<main class="page-main">
+
+    <a href="account.html" class="back-link">← BACK TO MY ORDERS</a>
+
+    <div class="page-heading">
+        <span class="eyebrow">AMOIRE LUXURY</span>
+        <h1>Order Details</h1>
+        <p>Your purchase, delivery information and order progress, all in one place.</p>
+    </div>
+
+    <div id="order-content" aria-live="polite">
+        <div class="page-message">Loading your order details...</div>
+    </div>
+
+</main>
+
+<footer class="page-footer">
+    <p>© 2026 Amoire Luxury. Elegance in Every Detail.</p>
+    <a href="index.html">Return to Homepage</a>
+</footer>
+
+<script>
+"use strict";
+
+const SUPABASE_URL = "https://dnaonlfkleawalmxjmjk.supabase.co";
+
+const SUPABASE_PUBLISHABLE_KEY =
+    "sb_publishable_M2dTUO1VVp7to3b2Jdat_Q_aKSYAFoQ";
+
+const supabaseClient = window.supabase.createClient(
+    SUPABASE_URL,
+    SUPABASE_PUBLISHABLE_KEY
+);
+
+const orderContent = document.getElementById("order-content");
+const params = new URLSearchParams(window.location.search);
+const orderId = params.get("id");
+
+let redirecting = false;
+let currentOrder = null;
+let currentItems = [];
+let activeProducts = [];
+let editBusy = false;
+
+function escapeHTML(value) {
+    return String(value ?? "").replace(/[&<>"']/g, character => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#039;"
+    })[character]);
+}
+
+function formatMoney(value) {
+    const amount = Number(value);
+
+    if (value === null || value === undefined || value === "" ||
+        !Number.isFinite(amount)) {
+        return "Unavailable";
+    }
+
+    return new Intl.NumberFormat("en-NG", {
+        style: "currency",
+        currency: "NGN",
+        maximumFractionDigits: 0
+    }).format(amount);
+}
+
+function formatDate(value) {
+    if (!value) return "Date unavailable";
+
+    const date = new Date(value);
+
+    if (Number.isNaN(date.getTime())) {
+        return "Date unavailable";
+    }
+
+    return date.toLocaleString("en-NG", {
+        day: "numeric",
+        month: "long",
+        year: "numeric",
+        hour: "numeric",
+        minute: "2-digit"
+    });
+}
+
+function validQuantity(value) {
+    const quantity = Number(value);
+
+    if (!Number.isFinite(quantity) ||
+        !Number.isInteger(quantity) ||
+        quantity < 1 ||
+        quantity > 999) {
+        return null;
+    }
+
+    return quantity;
+}
+
+function validStatus(value, allowedStatuses) {
+    const status = String(value || "").trim().toLowerCase();
+
+    return allowedStatuses.includes(status) ? status : "unknown";
+}
+
+function showError(message) {
+    orderContent.innerHTML = `
+        <div class="page-message error">
+            <strong>Unable to display this order.</strong>
+            <br>
+            ${escapeHTML(message)}
+            <br><br>
+            <a href="account.html">Return to My Account</a>
+        </div>
+    `;
+}
+
+function redirectToLogin() {
+    if (redirecting) return;
+    redirecting = true;
+    window.location.replace("login.html");
+}
+
+function showActionMessage(message, type = "info") {
+    const box = document.getElementById("action-message");
+    if (!box) return;
+
+    box.className = "action-message " + type;
+    box.textContent = message;
+}
+
+function getPaymentExplanation(status) {
+    const messages = {
+        pending: "Your payment has not yet been confirmed. Please follow the payment instructions provided by Amoire Luxury when they are available.",
+        paid: "Your payment has been recorded as successful.",
+        failed: "The payment associated with this order was not successful. Please contact Amoire Luxury for assistance before making another payment.",
+        refunded: "This payment has been marked as refunded.",
+        unknown: "The payment status is currently unavailable. Please contact Amoire Luxury for clarification."
+    };
+
+    return messages[status] || messages.unknown;
+}
+
+/* DELIVERY TRACKER: FOUR NORMAL DELIVERY STAGES */
+
+function renderProgress(status) {
+    if (status === "cancelled") {
+        return `
+            <div class="cancelled-notice">
+                <strong>Order Cancelled</strong>
+                This order has been cancelled. Its normal delivery
+                progress has stopped. Please contact Amoire Luxury
+                support if you need further assistance.
+            </div>
+        `;
+    }
+
+    const steps = [
+        { key: "pending", label: "Received", number: "1" },
+        { key: "processing", label: "Processing", number: "2" },
+        { key: "shipped", label: "Shipped", number: "3" },
+        { key: "delivered", label: "Delivered", number: "4" }
+    ];
+
+    if (status === "unknown") {
+        return `
+            <div class="tracking-notice">
+                <strong>Order update unavailable</strong>
+                We could not determine the current delivery stage.
+                Please contact Amoire Luxury for an update.
+            </div>
+        `;
+    }
+
+    const activeIndex = steps.findIndex(step => step.key === status);
+
+    const messages = {
+        pending: "Your order has been received and is awaiting confirmation. You can still edit or cancel it while it remains pending.",
+        processing: "Your payment has been verified and your order is currently being prepared. Customer editing and cancellation are now closed.",
+        shipped: "Your order has been marked as shipped and is on its way to you.",
+        delivered: "Your order has been marked as delivered."
+    };
+
+    const stepsHTML = steps.map((step, index) => {
+        const completed = index < activeIndex;
+        const current = index === activeIndex;
+
+        const className = completed
+            ? "completed"
+            : current
+                ? "current"
+                : "";
+
+        return `
+            <div class="tracking-step ${className}">
+                <div class="tracking-circle">
+                    ${completed ? "✓" : step.number}
+                </div>
+                <span class="tracking-label">${step.label}</span>
+            </div>
+        `;
+    }).join("");
+
+    return `
+        <div class="tracking-section">
+            <div class="tracking-steps">
+                ${stepsHTML}
+            </div>
+
+            <div class="tracking-message">
+                <strong>Current update:</strong>
+                ${messages[status]}
+            </div>
+        </div>
+    `;
+}
+
+/* PRODUCT DISPLAY */
+
+function renderProducts(items) {
+    if (!items.length) {
+        return `
+            <div class="tracking-notice">
+                Product information is not available for this order.
+            </div>
+        `;
+    }
+
+    return items.map(item => {
+        const quantity = validQuantity(item.quantity);
+        const unitPrice = Number(item.unit_price);
+        const lineTotal = Number(item.line_total);
+
+        const validUnitPrice = Number.isFinite(unitPrice) && unitPrice >= 0;
+        const validLineTotal = Number.isFinite(lineTotal) && lineTotal >= 0;
+
+        const options = [
+            item.selected_size
+                ? "Size: " + escapeHTML(item.selected_size)
+                : "",
+            item.selected_colour
+                ? "Colour: " + escapeHTML(item.selected_colour)
+                : ""
+        ].filter(Boolean).join(" · ");
+
+        const imageUrl = String(item.product_image || "").trim();
+
+        const imageHTML = imageUrl
+            ? `
+                <img
+                    class="product-image"
+                    src="${escapeHTML(imageUrl)}"
+                    alt="${escapeHTML(item.product_name || "Product")}"
+                    onerror="this.hidden=true;this.nextElementSibling.hidden=false"
+                >
+                <div class="product-image-fallback" hidden>A</div>
+            `
+            : `<div class="product-image-fallback">A</div>`;
+
+        return `
+            <div class="product-item">
+                <div class="product-info">
+                    ${imageHTML}
+
+                    <div>
+                        <div class="product-name">
+                            ${escapeHTML(item.product_name || "Product")}
+                        </div>
+
+                        <div class="product-meta">
+                            Quantity: ${quantity === null ? "Unavailable" : quantity}
+                            ${options ? "<br>" + options : ""}
+                            ${validUnitPrice ? "<br>Unit price: " + formatMoney(unitPrice) : ""}
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product-price">
+                    ${validLineTotal ? formatMoney(lineTotal) : "Unavailable"}
+                </div>
+            </div>
+        `;
+    }).join("");
+}
+
+/* DELIVERY FEE ESTIMATE */
+
+function calculateDeliveryFee(city) {
+    const value = String(city || "").trim().toLowerCase();
+
+    if (value === "ikeja") return 1500;
+    if (["agege", "ogba"].includes(value)) return 2000;
+
+    if ([
+        "ojodu", "berger", "ojodu berger", "ojodu/berger",
+        "mushin", "maryland", "anthony", "anthony village",
+        "oshodi", "isolo", "oshodi-isolo"
+    ].includes(value)) return 2500;
+
+    if (["yaba", "surulere"].includes(value)) return 3000;
+
+    if (["lagos island", "victoria island", "vi"].includes(value)) {
+        return 4000;
+    }
+
+    if (value === "lekki") return 4500;
+    if (value === "ajah") return 5000;
+
+    return 5000;
+}
+
+/* EDIT FORM */
+
+function getProductOptions(selectedSlug = "") {
+    const options = activeProducts.map(product => {
+        const selected = product.slug === selectedSlug ? "selected" : "";
+
+        return `
+            <option value="${escapeHTML(product.slug)}" ${selected}>
+                ${escapeHTML(product.name)} — ${formatMoney(product.price)}
+            </option>
+        `;
+    }).join("");
+
+    return `
+        <option value="">Select a product</option>
+        ${options}
+    `;
+}
+
+function createItemEditor(item = {}) {
+    const selectedProduct = activeProducts.find(
+        product => product.id === item.product_id
+    );
+
+    const selectedSlug = selectedProduct ? selectedProduct.slug : "";
+
+    const quantity = validQuantity(item.quantity) || 1;
+
+    const size = item.selected_size || "";
+    const colour = item.selected_colour || "";
+
+    const editor = document.createElement("div");
+    editor.className = "item-editor";
+
+    editor.innerHTML = `
+        <div class="item-editor-top">
+            <span class="item-editor-title">ORDER ITEM</span>
+            <button type="button" class="remove-item">REMOVE</button>
+        </div>
+
+        <div class="item-editor-grid">
+            <div class="form-field">
+                <label>Product</label>
+                <select data-field="slug" required>
+                    ${getProductOptions(selectedSlug)}
+                </select>
+            </div>
+
+            <div class="form-field">
+                <label>Quantity</label>
+                <input
+                    type="number"
+                    data-field="quantity"
+                    min="1"
+                    max="999"
+                    step="1"
+                    value="${quantity}"
+                    required
+                >
+            </div>
+
+            <div class="form-field">
+                <label>Size</label>
+                <input
+                    type="text"
+                    data-field="size"
+                    maxlength="50"
+                    value="${escapeHTML(size)}"
+                    placeholder="Optional"
+                >
+            </div>
+
+            <div class="form-field">
+                <label>Colour</label>
+                <input
+                    type="text"
+                    data-field="colour"
+                    maxlength="50"
+                    value="${escapeHTML(colour)}"
+                    placeholder="Optional"
+                >
+            </div>
+        </div>
+
+        <div class="item-line-total">Estimated line total: ₦0</div>
+    `;
+
+    return editor;
+}
+
+function updateEditEstimate() {
+    const rows = document.querySelectorAll("#edit-items .item-editor");
+    let subtotal = 0;
+    let valid = true;
+
+    rows.forEach(row => {
+        const slug = row.querySelector('[data-field="slug"]').value;
+        const quantityInput = row.querySelector('[data-field="quantity"]');
+        const quantity = validQuantity(quantityInput.value);
+
+        const product = activeProducts.find(item => item.slug === slug);
+
+        if (!product || quantity === null) {
+            valid = false;
+            row.querySelector(".item-line-total").textContent =
+                "Please select a product and valid quantity";
+            return;
+        }
+
+        const lineTotal = Number(product.price) * quantity;
+        subtotal += lineTotal;
+
+        row.querySelector(".item-line-total").textContent =
+            "Estimated line total: " + formatMoney(lineTotal);
+    });
+
+    const city = document.getElementById("edit-city")?.value || "";
+    const deliveryFee = calculateDeliveryFee(city);
+    const total = subtotal + deliveryFee;
+
+    document.getElementById("edit-subtotal").textContent =
+        formatMoney(subtotal);
+
+    document.getElementById("edit-delivery").textContent =
+        formatMoney(deliveryFee);
+
+    document.getElementById("edit-total").textContent =
+        valid ? formatMoney(total) : "Complete the item details";
+
+    return valid;
+}
+
+function addEditorItem(item = {}) {
+    const container = document.getElementById("edit-items");
+    if (!container) return;
+
+    container.appendChild(createItemEditor(item));
+    updateEditEstimate();
+}
+
+function openEditForm() {
+    if (!currentOrder || currentOrder.order_status !== "pending") {
+        return;
+    }
+
+    const panel = document.getElementById("edit-panel");
+
+    if (!panel) return;
+
+    panel.classList.add("open");
+    panel.scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
+function closeEditForm() {
+    const panel = document.getElementById("edit-panel");
+
+    if (panel) panel.classList.remove("open");
+}
+
+function renderEditForm(order) {
+    const productUnavailable = activeProducts.length === 0;
+
+    const itemsHTML = `
+        <div id="edit-items"></div>
+
+        <button
+            type="button"
+            class="btn btn-secondary add-item-button"
+            id="add-order-item"
+            ${productUnavailable ? "disabled" : ""}
+        >
+            + ADD ANOTHER PRODUCT
+        </button>
+    `;
+
+    return `
+        <section class="edit-panel" id="edit-panel">
+            <h2>Edit Your Order</h2>
+
+            <p class="edit-intro">
+                You can update your order while it is pending.
+                Your changes will be saved only after you submit this form.
+                Product prices are retrieved from Amoire Luxury's catalogue.
+            </p>
+
+            <form id="edit-order-form">
+
+                <h3 class="edit-subheading">Customer Information</h3>
+
+                <div class="form-grid">
+                    <div class="form-field">
+                        <label for="edit-name">Full Name</label>
+                        <input
+                            id="edit-name"
+                            type="text"
+                            maxlength="150"
+                            value="${escapeHTML(order.customer_name)}"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-field">
+                        <label for="edit-email">Email Address</label>
+                        <input
+                            id="edit-email"
+                            type="email"
+                            maxlength="254"
+                            value="${escapeHTML(order.customer_email)}"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-field full">
+                        <label for="edit-phone">Phone Number</label>
+                        <input
+                            id="edit-phone"
+                            type="tel"
+                            maxlength="40"
+                            value="${escapeHTML(order.customer_phone)}"
+                            required
+                        >
+                    </div>
+                </div>
+
+                <h3 class="edit-subheading">Delivery Information</h3>
+
+                <div class="form-grid">
+                    <div class="form-field full">
+                        <label for="edit-address">Delivery Address</label>
+                        <input
+                            id="edit-address"
+                            type="text"
+                            maxlength="300"
+                            value="${escapeHTML(order.delivery_address)}"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-field">
+                        <label for="edit-city">Delivery City / Area</label>
+                        <input
+                            id="edit-city"
+                            type="text"
+                            maxlength="100"
+                            value="${escapeHTML(order.delivery_city)}"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-field">
+                        <label for="edit-state">State</label>
+                        <input
+                            id="edit-state"
+                            type="text"
+                            maxlength="100"
+                            value="${escapeHTML(order.delivery_state)}"
+                            required
+                        >
+                    </div>
+                </div>
+
+                <h3 class="edit-subheading">Products in Your Order</h3>
+
+                ${productUnavailable ? `
+                    <div class="tracking-notice">
+                        <strong>Product catalogue unavailable</strong>
+                        We could not load the active products. Please refresh the page before editing.
+                    </div>
+                ` : itemsHTML}
+
+                <div class="edit-estimate">
+                    <h3>Updated Order Estimate</h3>
+
+                    <div class="estimate-row">
+                        <span>Subtotal</span>
+                        <strong id="edit-subtotal">₦0</strong>
+                    </div>
+
+                    <div class="estimate-row">
+                        <span>Delivery Fee</span>
+                        <strong id="edit-delivery">₦0</strong>
+                    </div>
+
+                    <div class="estimate-row total">
+                        <span>Estimated Total</span>
+                        <strong id="edit-total">₦0</strong>
+                    </div>
+                </div>
+
+                <p class="edit-warning">
+                    Your payment method will remain unchanged. The final
+                    delivery fee and order total will be calculated again
+                    by the database when you submit your changes.
+                </p>
+
+                <div class="edit-submit-row">
+                    <button
+                        type="submit"
+                        class="btn btn-primary"
+                        id="save-order-changes"
+                        ${productUnavailable ? "disabled" : ""}
+                    >
+                        SAVE ORDER CHANGES
+                    </button>
+
+                    <button
+                        type="button"
+                        class="btn btn-secondary"
+                        id="close-edit-form"
+                    >
+                        CLOSE
+                    </button>
+                </div>
+
+            </form>
+        </section>
+    `;
+}
+
+/* CUSTOMER ORDER ACTIONS */
+
+function renderOrderActions(order) {
+    /*
+       Customer controls are rendered only for pending orders.
+       The database RPCs also enforce this restriction.
+    */
+
+    if (order.order_status === "pending") {
+        return `
+            <section class="order-actions">
+                <h2>Manage Your Order</h2>
+                <p>
+                    Your order has been received and is awaiting processing.
+                    You can edit your products and delivery details or cancel
+                    the order while it remains pending.
+                </p>
+
+                <div class="action-buttons">
+                    <button type="button" class="btn btn-primary" id="open-edit-order">
+                        EDIT ORDER
+                    </button>
+
+                    <button type="button" class="btn btn-danger" id="cancel-order">
+                        CANCEL ORDER
+                    </button>
+                </div>
+
+                <div id="action-message" class="action-message" role="status"></div>
+            </section>
+
+            ${renderEditForm(order)}
+        `;
+    }
+
+    if (order.order_status === "cancelled") {
+        return `
+            <section class="order-actions">
+                <h2>Order Cancelled</h2>
+                <p>
+                    This order is cancelled and can no longer be edited
+                    or changed by the customer.
+                </p>
+            </section>
+        `;
+    }
+
+    const descriptions = {
+        processing: "Your payment has been verified and your order is being prepared. Customer editing and cancellation are no longer available.",
+        shipped: "Your order has been shipped. Customer editing and cancellation are no longer available.",
+        delivered: "Your order has been delivered. Customer editing and cancellation are no longer available."
+    };
+
+    return `
+        <section class="order-actions">
+            <h2>Order ${escapeHTML(order.order_status)}</h2>
+            <p>
+                ${descriptions[order.order_status] ||
+                "Customer editing and cancellation are not available for this order status."}
+            </p>
+        </section>
+    `;
+}
+
+function attachOrderActionEvents(order, items) {
+    if (order.order_status !== "pending") {
+        return;
+    }
+
+    const openButton = document.getElementById("open-edit-order");
+    const cancelButton = document.getElementById("cancel-order");
+    const addButton = document.getElementById("add-order-item");
+    const closeButton = document.getElementById("close-edit-form");
+    const editForm = document.getElementById("edit-order-form");
+
+    openButton?.addEventListener("click", openEditForm);
+
+    closeButton?.addEventListener("click", closeEditForm);
+
+    addButton?.addEventListener("click", () => {
+        addEditorItem();
+    });
+
+    document.getElementById("edit-items")?.addEventListener("click", event => {
+        const removeButton = event.target.closest(".remove-item");
+
+        if (!removeButton) return;
+
+        const rows = document.querySelectorAll("#edit-items .item-editor");
+
+        if (rows.length <= 1) {
+            showActionMessage(
+                "An order must contain at least one product.",
+                "error"
+            );
+            return;
+        }
+
+        removeButton.closest(".item-editor").remove();
+        updateEditEstimate();
+    });
+
+    document.getElementById("edit-items")?.addEventListener("input", event => {
+        if (
+            event.target.matches('[data-field="quantity"]') ||
+            event.target.matches('[data-field="slug"]')
+        ) {
+            updateEditEstimate();
+        }
+    });
+
+    document.getElementById("edit-items")?.addEventListener("change", event => {
+        if (
+            event.target.matches('[data-field="quantity"]') ||
+            event.target.matches('[data-field="slug"]')
+        ) {
+            updateEditEstimate();
+        }
+    });
+
+    document.getElementById("edit-city")?.addEventListener(
+        "input",
+        updateEditEstimate
+    );
+
+    cancelButton?.addEventListener("click", cancelCustomerOrder);
+
+    editForm?.addEventListener("submit", saveCustomerOrderChanges);
+
+    const container = document.getElementById("edit-items");
+
+    if (container && activeProducts.length > 0) {
+        items.forEach(item => addEditorItem(item));
+    }
+}
+
+/* CUSTOMER CANCELLATION */
+
+async function cancelCustomerOrder() {
+    if (editBusy) return;
+
+    if (!currentOrder || currentOrder.order_status !== "pending") {
+        showActionMessage(
+            "This order is no longer available for cancellation.",
+            "error"
+        );
+        return;
+    }
+
+    const confirmed = window.confirm(
+        "Are you sure you want to cancel this order? This action cannot be undone."
+    );
+
+    if (!confirmed) return;
+
+    editBusy = true;
+
+    const button = document.getElementById("cancel-order");
+
+    if (button) {
+        button.disabled = true;
+        button.textContent = "CANCELLING...";
+    }
+
+    showActionMessage("Cancelling your order...", "info");
+
+    try {
+        const { error } = await supabaseClient.rpc(
+            "customer_cancel_order",
+            {
+                p_order_id: currentOrder.id
+            }
+        );
+
+        if (error) throw error;
+
+        await loadOrderDetails();
+
+    } catch (error) {
+        console.error("Order cancellation error:", error);
+
+        showActionMessage(
+            error.message || "We could not cancel your order. Please refresh and try again.",
+            "error"
+        );
+
+        if (button) {
+            button.disabled = false;
+            button.textContent = "CANCEL ORDER";
+        }
+    } finally {
+        editBusy = false;
+    }
+}
+
+/* CUSTOMER ORDER EDITING */
+
+async function saveCustomerOrderChanges(event) {
+    event.preventDefault();
+
+    if (editBusy) return;
+
+    if (!currentOrder || currentOrder.order_status !== "pending") {
+        showActionMessage(
+            "This order is no longer available for editing.",
+            "error"
+        );
+        return;
+    }
+
+    const itemRows = [
+        ...document.querySelectorAll("#edit-items .item-editor")
+    ];
+
+    if (itemRows.length === 0 || itemRows.length > 50) {
+        showActionMessage(
+            "Your order must contain between 1 and 50 products.",
+            "error"
+        );
+        return;
+    }
+
+    const items = [];
+
+    for (const row of itemRows) {
+        const slug = row.querySelector('[data-field="slug"]').value;
+
+        const quantity = validQuantity(
+            row.querySelector('[data-field="quantity"]').value
+        );
+
+        const size = row.querySelector('[data-field="size"]').value.trim();
+        const colour = row.querySelector('[data-field="colour"]').value.trim();
+
+        if (!slug || quantity === null) {
+            showActionMessage(
+                "Please select a product and enter a valid quantity between 1 and 999 for every item.",
+                "error"
+            );
+            return;
+        }
+
+        items.push({
+            slug,
+            quantity,
+            size,
+            colour
+        });
+    }
+
+    const customerName = document.getElementById("edit-name").value.trim();
+    const customerEmail = document.getElementById("edit-email").value.trim();
+    const customerPhone = document.getElementById("edit-phone").value.trim();
+    const deliveryAddress = document.getElementById("edit-address").value.trim();
+    const deliveryCity = document.getElementById("edit-city").value.trim();
+    const deliveryState = document.getElementById("edit-state").value.trim();
+
+    if (
+        !customerName ||
+        !customerEmail ||
+        !customerPhone ||
+        !deliveryAddress ||
+        !deliveryCity ||
+        !deliveryState
+    ) {
+        showActionMessage(
+            "Please complete all customer and delivery information.",
+            "error"
+        );
+        return;
+    }
+
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(customerEmail)) {
+        showActionMessage(
+            "Please enter a valid email address.",
+            "error"
+        );
+        return;
+    }
+
+    const normalizedState = deliveryState.trim().toLowerCase();
+
+    if (
+        normalizedState !== "lagos" &&
+        normalizedState !== "lagos state"
+    ) {
+        showActionMessage(
+            "Delivery is currently available in Lagos State only.",
+            "error"
+        );
+        return;
+    }
+
+    editBusy = true;
+
+    const saveButton = document.getElementById("save-order-changes");
+
+    if (saveButton) {
+        saveButton.disabled = true;
+        saveButton.textContent = "SAVING CHANGES...";
+    }
+
+    showActionMessage("Saving your order changes...", "info");
+
+    try {
+        /*
+           This RPC uses the exact eight-argument database signature:
+           order ID, customer name, email, phone, address, city, state, items.
+        */
+
+        const { error } = await supabaseClient.rpc(
+            "customer_edit_order",
+            {
+                p_order_id: currentOrder.id,
+                p_customer_name: customerName,
+                p_customer_email: customerEmail,
+                p_customer_phone: customerPhone,
+                p_delivery_address: deliveryAddress,
+                p_delivery_city: deliveryCity,
+                p_delivery_state: deliveryState,
+                p_items: items
+            }
+        );
+
+        if (error) throw error;
+
+        await loadOrderDetails();
+
+    } catch (error) {
+        console.error("Order editing error:", error);
+
+        showActionMessage(
+            error.message || "We could not save your changes. Please refresh and try again.",
+            "error"
+        );
+
+        if (saveButton) {
+            saveButton.disabled = false;
+            saveButton.textContent = "SAVE ORDER CHANGES";
+        }
+    } finally {
+        editBusy = false;
+    }
+}
+
+/* RENDER ORDER */
+
+function renderOrder(order, items) {
+    const orderStatus = validStatus(order.order_status, [
+        "pending",
+        "processing",
+        "shipped",
+        "delivered",
+        "cancelled"
+    ]);
+
+    const paymentStatus = validStatus(order.payment_status, [
+        "pending",
+        "paid",
+        "failed",
+        "refunded"
+    ]);
+
+    const addressParts = [
+        order.delivery_address,
+        order.delivery_city,
+        order.delivery_state
+    ].filter(value => value && String(value).trim());
+
+    const address = addressParts.length
+        ? addressParts.map(escapeHTML).join("<br>")
+        : "Not provided";
+
+    const paymentMethod = String(
+        order.payment_method || "Not specified"
+    ).replace(/[-_]/g, " ");
+
+    const validItems = Array.isArray(items) ? items : [];
+
+    const totalQuantity = validItems.reduce((sum, item) => {
+        const quantity = validQuantity(item.quantity);
+        return sum + (quantity === null ? 0 : quantity);
+    }, 0);
+
+    orderContent.innerHTML = `
+        <section class="order-hero">
+            <div>
+                <span class="hero-label">ORDER REFERENCE</span>
+                <div class="hero-reference">${escapeHTML(order.id)}</div>
+                <div class="hero-date">${formatDate(order.created_at)}</div>
+            </div>
+
+            <div class="hero-total-area">
+                <span class="hero-total-label">ORDER TOTAL</span>
+                <div class="hero-total">${formatMoney(order.total)}</div>
+            </div>
+        </section>
+
+        ${renderOrderActions(order)}
+
+        <div class="status-overview">
+
+            <div class="status-panel">
+                <div>
+                    <span class="status-panel-label">ORDER STATUS</span>
+                    <div class="status-panel-description">
+                        ${escapeHTML(orderStatus)}
+                    </div>
+                    <span class="status-badge ${orderStatus}">
+                        ${escapeHTML(orderStatus)}
+                    </span>
+                </div>
+
+                <div class="status-icon">◇</div>
+            </div>
+
+            <div class="status-panel">
+                <div>
+                    <span class="status-panel-label">PAYMENT STATUS</span>
+                    <div class="status-panel-description">
+                        ${escapeHTML(paymentStatus)}
+                    </div>
+                    <span class="status-badge ${paymentStatus}">
+                        ${escapeHTML(paymentStatus)}
+                    </span>
+                </div>
+
+                <div class="status-icon">₦</div>
+            </div>
+
+        </div>
+
+        <div class="details-grid">
+
+            <div class="details-column">
+
+                <section class="detail-card">
+                    <div class="section-top">
+                        <h2 class="section-heading">Delivery Progress</h2>
+                        <p class="section-description">
+                            Follow the current status of your order.
+                        </p>
+                    </div>
+
+                    ${renderProgress(orderStatus)}
+                </section>
+
+                <section class="detail-card">
+                    <h2 class="section-heading">Purchased Items</h2>
+                    <p class="section-description">
+                        ${totalQuantity} ${totalQuantity === 1 ? "item" : "items"} in this order.
+                    </p>
+
+                    ${renderProducts(validItems)}
+                </section>
+
+            </div>
+
+            <div class="details-column">
+
+                <section class="detail-card">
+                    <h2 class="section-heading">Order Summary</h2>
+
+                    <div class="summary-row">
+                        <span>Subtotal</span>
+                        <strong>${formatMoney(order.subtotal)}</strong>
+                    </div>
+
+                    <div class="summary-row">
+                        <span>Delivery Fee</span>
+                        <strong>${formatMoney(order.delivery_fee)}</strong>
+                    </div>
+
+                    <div class="summary-row total">
+                        <span>Total</span>
+                        <strong>${formatMoney(order.total)}</strong>
+                    </div>
+                </section>
+
+                <section class="detail-card">
+                    <h2 class="section-heading">Delivery Information</h2>
+
+                    <div class="information-row">
+                        <span class="information-label">Delivery Address</span>
+                        <div class="information-value">${address}</div>
+                    </div>
+
+                    <div class="information-row">
+                        <span class="information-label">Customer</span>
+                        <div class="information-value">
+                            ${escapeHTML(order.customer_name || "Not provided")}
+                        </div>
+                    </div>
+
+                    <div class="information-row">
+                        <span class="information-label">Contact Email</span>
+                        <div class="information-value">
+                            ${escapeHTML(order.customer_email || "Not provided")}
+                        </div>
+                    </div>
+
+                    <div class="information-row">
+                        <span class="information-label">Phone Number</span>
+                        <div class="information-value">
+                            ${escapeHTML(order.customer_phone || "Not provided")}
+                        </div>
+                    </div>
+                </section>
+
+                <section class="detail-card">
+                    <h2 class="section-heading">Payment Information</h2>
+
+                    <div class="information-row">
+                        <span class="information-label">Payment Method</span>
+                        <div class="information-value" style="text-transform:capitalize;">
+                            ${escapeHTML(paymentMethod)}
+                        </div>
+                    </div>
+
+                    <div class="payment-status-box">
+                        <span class="information-label">Payment Status</span>
+                        <span class="status-badge ${paymentStatus}">
+                            ${escapeHTML(paymentStatus)}
+                        </span>
+
+                        <div class="payment-explanation">
+                            ${getPaymentExplanation(paymentStatus)}
+                        </div>
+                    </div>
+                </section>
+
+                <div class="help-note">
+                    <strong>Need assistance?</strong>
+                    Keep your order reference available when contacting
+                    Amoire Luxury about this purchase.
+                </div>
+
+            </div>
+        </div>
+    `;
+
+    attachOrderActionEvents(order, validItems);
+}
+
+/* LOAD DATA */
+
+async function loadOrderDetails() {
+    try {
+        if (!orderId || orderId.length > 100) {
+            showError("No valid order reference was provided.");
+            return;
+        }
+
+        const { data: sessionData, error: sessionError } =
+            await supabaseClient.auth.getSession();
+
+        if (sessionError) throw sessionError;
+
+        if (!sessionData.session || !sessionData.session.user) {
+            redirectToLogin();
+            return;
+        }
+
+        const user = sessionData.session.user;
+
+        const { data: order, error: orderError } = await supabaseClient
+            .from("orders")
+            .select(`
+                id,
+                user_id,
+                created_at,
+                customer_name,
+                customer_email,
+                customer_phone,
+                delivery_address,
+                delivery_city,
+                delivery_state,
+                payment_method,
+                payment_status,
+                order_status,
+                subtotal,
+                delivery_fee,
+                total
+            `)
+            .eq("id", orderId)
+            .eq("user_id", user.id)
+            .maybeSingle();
+
+        if (orderError) throw orderError;
+
+        if (!order) {
+            showError(
+                "This order could not be found in your account. Please check your order reference."
+            );
+            return;
+        }
+
+        const { data: items, error: itemsError } = await supabaseClient
+            .from("order_items")
+            .select(`
+                product_id,
+                product_name,
+                product_image,
+                quantity,
+                unit_price,
+                line_total,
+                selected_size,
+                selected_colour
+            `)
+            .eq("order_id", order.id);
+
+        if (itemsError) throw itemsError;
+
+        currentOrder = order;
+        currentItems = items || [];
+
+        activeProducts = [];
+
+        /*
+           Only load the product catalogue when the order is pending,
+           because only pending orders can be edited by customers.
+        */
+
+        if (order.order_status === "pending") {
+            const { data: products, error: productsError } =
+                await supabaseClient
+                    .from("products")
+                    .select("id, slug, name, price, image_url, is_active")
+                    .eq("is_active", true)
+                    .order("name");
+
+            if (productsError) {
+                console.error("Product catalogue error:", productsError);
+            } else {
+                activeProducts = products || [];
+            }
+        }
+
+        renderOrder(currentOrder, currentItems);
+
+    } catch (error) {
+        console.error("Order details error:", error);
+
+        showError(
+            "We couldn't retrieve your order information. Please refresh the page or return to your account and try again."
+        );
+    }
+}
+
+supabaseClient.auth.onAuthStateChange(function(event) {
+    if (event === "SIGNED_OUT") {
+        redirectToLogin();
+    }
+});
+
+loadOrderDetails();
+</script>
+
+</body>
+</html>

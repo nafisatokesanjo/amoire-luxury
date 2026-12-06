@@ -1,0 +1,808 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Black Luxury Fashion Sneakers | Amoire Luxury</title>
+    <meta name="description" content="Discover the Black Luxury Fashion Sneakers at Amoire Luxury. Elegance in Every Detail.">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        :root {
+            --cream:#FFF9F2;--ivory:#F8F1E8;--burgundy:#76243B;
+            --dark-burgundy:#511629;--deep-burgundy:#32151F;
+            --gold:#C9A45C;--light-gold:#E5D2A9;--dark:#242020;
+            --grey:#77716D;--muted:#9A918B;--border:#E9E0D7;
+            --soft-border:#F0EAE4;
+        }
+        *{box-sizing:border-box}
+        html{scroll-behavior:smooth}
+        body{margin:0;background:#fff;color:var(--dark);font-family:'Montserrat',sans-serif}
+        a{color:inherit;text-decoration:none}
+        button,input{font:inherit}
+        button{-webkit-tap-highlight-color:transparent}
+
+        .product-announcement{background:var(--deep-burgundy);color:#fff;text-align:center;padding:9px 12px;font-size:9px;letter-spacing:2px;text-transform:uppercase}
+        .product-header{background:var(--cream);border-bottom:1px solid var(--border);position:sticky;top:0;z-index:1000}
+        .product-header-inner{max-width:1320px;min-height:76px;padding:10px 5%;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:25px}
+        .product-logo{width:120px;height:auto;display:block}
+        .product-nav{display:flex;align-items:center;gap:27px}
+        .product-nav a{font-size:9px;font-weight:500;letter-spacing:1.2px;text-transform:uppercase;transition:color .2s}
+        .product-nav a:hover,.product-nav a.active{color:var(--burgundy)}
+        .header-bag-link{color:var(--burgundy)!important}
+
+        .product-page{max-width:1250px;margin:auto;padding:28px 5% 75px}
+        .breadcrumbs{display:flex;align-items:center;flex-wrap:wrap;gap:9px;color:var(--muted);font-size:9px;margin-bottom:30px}
+        .breadcrumbs a:hover{color:var(--burgundy)}
+        .breadcrumb-current{color:var(--burgundy)}
+
+        .product-layout{display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,.98fr);gap:clamp(30px,5vw,65px);align-items:start}
+        .product-gallery{min-width:0}
+        .main-image-box{position:relative;height:460px;background:linear-gradient(145deg,#FAF7F3,#F5EFE8);border:1px solid var(--soft-border);display:flex;align-items:center;justify-content:center;padding:25px;overflow:hidden}
+        .main-product-image{width:100%;height:100%;max-width:420px;max-height:410px;object-fit:contain;mix-blend-mode:multiply;transition:transform .45s}
+        .main-image-box:hover .main-product-image{transform:scale(1.035)}
+        .gallery-label{position:absolute;top:17px;left:17px;background:var(--burgundy);color:white;font-size:8px;letter-spacing:1.5px;padding:8px 12px;z-index:2}
+        .thumbnail-list{display:flex;gap:11px;margin-top:13px}
+        .thumbnail{width:76px;height:76px;padding:6px;border:1px solid var(--border);background:#FAF7F3;cursor:pointer;transition:border-color .2s,background .2s}
+        .thumbnail:hover,.thumbnail.active{border-color:var(--burgundy);background:var(--cream)}
+        .thumbnail img{width:100%;height:100%;object-fit:contain}
+        .gallery-note{margin-top:12px;color:var(--muted);font-size:9px}
+
+        .product-information{padding-top:8px}
+        .product-category{color:var(--burgundy);font-size:9px;font-weight:600;letter-spacing:2.2px;text-transform:uppercase;margin-bottom:12px}
+        .product-title{font-family:'Cormorant Garamond',serif;font-size:clamp(34px,3.5vw,45px);font-weight:600;line-height:1.04;color:var(--deep-burgundy);margin:0 0 12px}
+        .product-rating{display:flex;align-items:center;flex-wrap:wrap;gap:9px;font-size:9px;color:var(--muted);margin-bottom:20px}
+        .product-price{font-size:25px;font-weight:600;color:var(--burgundy);margin-bottom:15px}
+        .product-short-description{font-size:11px;line-height:2;color:var(--grey);max-width:490px;margin:0 0 20px}
+        .product-divider{border:0;border-top:1px solid var(--border);margin:19px 0}
+        .option-label{display:block;font-size:10px;font-weight:600;color:var(--dark);margin-bottom:11px}
+
+        .size-options{display:flex;gap:9px;flex-wrap:wrap}
+        .size-option{width:41px;height:39px;border:1px solid var(--border);background:white;color:var(--dark);font-size:10px;cursor:pointer;transition:.2s}
+        .size-option:hover,.size-option.selected{border-color:var(--burgundy);background:var(--burgundy);color:white}
+
+        .colour-options{display:flex;gap:13px;align-items:center}
+        .colour-option{width:25px;height:25px;border:2px solid white;outline:1px solid var(--border);border-radius:50%;cursor:pointer;transition:outline .2s}
+        .colour-option.selected{outline:2px solid var(--burgundy);outline-offset:2px}
+        .black-colour{background:#171717}
+        .brown-colour{background:#79513C}
+
+        .quantity-row{display:flex;align-items:end;justify-content:space-between;gap:15px;margin:22px 0}
+        .quantity-control{display:flex;align-items:center;border:1px solid var(--border);height:39px}
+        .quantity-control button{width:35px;height:37px;border:0;background:white;color:var(--burgundy);font-size:17px;cursor:pointer}
+        .quantity-control button:hover{background:var(--cream)}
+        .quantity-control input{width:39px;height:37px;border:0;outline:0;text-align:center;font-size:11px;color:var(--dark);background:white}
+        .quantity-control input::-webkit-inner-spin-button,.quantity-control input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+        .quantity-control input[type=number]{appearance:textfield;-moz-appearance:textfield}
+        .stock-status{font-size:9px;color:#56805E;text-align:right;padding-bottom:9px}
+
+        .add-to-bag{width:100%;min-height:49px;padding:14px 20px;background:var(--burgundy);color:white;border:1px solid var(--burgundy);font-size:9px;font-weight:600;letter-spacing:1.7px;text-transform:uppercase;cursor:pointer;transition:background .25s,border-color .25s}
+        .add-to-bag:hover{background:var(--dark-burgundy);border-color:var(--dark-burgundy)}
+        .buy-information{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:22px}
+        .buy-information-item{display:flex;align-items:flex-start;gap:10px;font-size:9px;line-height:1.7;color:var(--muted)}
+        .buy-information-item strong{display:block;color:var(--dark);font-size:9px;margin-bottom:3px}
+        .info-symbol{color:var(--gold);font-size:18px;line-height:1}
+
+        .details-section{margin-top:75px}
+        .section-heading{font-family:'Cormorant Garamond',serif;font-size:32px;font-weight:600;color:var(--deep-burgundy);margin:0 0 23px}
+        .details-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+        .details-card{border:1px solid var(--border);padding:26px;background:white}
+        .details-card h3{font-family:'Cormorant Garamond',serif;font-size:23px;font-weight:600;color:var(--burgundy);margin:0 0 13px}
+        .details-card p{color:var(--grey);font-size:10px;line-height:2;margin:0}
+        .specification-list{list-style:none;padding:0;margin:0}
+        .specification-list li{display:flex;justify-content:space-between;gap:15px;padding:11px 0;border-bottom:1px solid var(--soft-border);font-size:10px}
+        .specification-list li:last-child{border:0}
+        .specification-list span{color:var(--muted)}
+        .specification-list strong{text-align:right;color:var(--dark)}
+
+        .delivery-section{margin-top:48px;padding:30px;background:var(--cream);border:1px solid var(--soft-border)}
+        .delivery-section .section-heading{font-size:29px}
+        .delivery-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:25px}
+        .delivery-item{padding-right:12px}
+        .delivery-item h4{font-size:10px;color:var(--burgundy);margin:0 0 9px}
+        .delivery-item p{color:var(--grey);font-size:9px;line-height:1.9;margin:0}
+
+        .reviews-section{margin-top:60px}
+        .review-placeholder{border:1px solid var(--border);padding:24px;font-size:10px;line-height:1.9;color:var(--muted)}
+        .review-placeholder p{margin:0}
+
+        .related-section{margin-top:70px}
+        .related-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+        .related-card{display:block;border:1px solid var(--soft-border);padding:13px;text-align:center;transition:border-color .25s,transform .25s}
+        .related-card:hover{border-color:var(--light-gold);transform:translateY(-3px)}
+        .related-image{width:100%;height:175px;object-fit:contain;background:#FAF7F3}
+        .related-card h3{font-family:'Cormorant Garamond',serif;font-size:21px;font-weight:600;color:var(--deep-burgundy);margin:13px 0 6px}
+        .related-card p{font-size:10px;font-weight:600;color:var(--burgundy);margin:0}
+        .related-link{display:inline-block;margin-top:10px;color:var(--muted);font-size:8px;letter-spacing:1px;text-transform:uppercase}
+
+        .product-footer{background:var(--deep-burgundy);color:white;text-align:center;padding:30px 15px;margin-top:75px}
+        .footer-brand{font-family:'Cormorant Garamond',serif;font-size:25px;letter-spacing:2px;margin:0 0 8px}
+        .product-footer p{font-size:8px;color:#D9C8CE;letter-spacing:1.5px;margin:0}
+
+        .product-toast{position:fixed;left:50%;bottom:100px;transform:translate(-50%,15px);width:max-content;max-width:calc(100% - 35px);background:var(--deep-burgundy);color:white;padding:13px 20px;font-size:10px;line-height:1.5;text-align:center;z-index:1000001;opacity:0;visibility:hidden;transition:.25s;box-shadow:0 6px 20px rgba(30,10,17,.15)}
+        .product-toast.show{opacity:1;visibility:visible;transform:translate(-50%,0)}
+
+        /* FLOATING BASKET - PRESERVED */
+        .floating-basket{position:fixed;top:auto;left:auto;right:15px;bottom:15px;z-index:999999;width:65px;height:65px;display:flex;align-items:center;justify-content:center;background:var(--burgundy);color:white;border:1px solid rgba(255,255,255,.2);border-radius:50%;box-shadow:0 7px 23px rgba(45,12,24,.25);cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-user-drag:none;-webkit-tap-highlight-color:transparent;will-change:left,top;transition:background-color .2s,box-shadow .2s}
+        .floating-basket:hover{background:var(--dark-burgundy);box-shadow:0 9px 27px rgba(45,12,24,.32)}
+        .floating-basket:active{cursor:grabbing}
+        .basket-icon{width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
+        .basket-count{position:absolute;top:-3px;right:-2px;min-width:21px;height:21px;padding:0 5px;display:flex;align-items:center;justify-content:center;background:var(--gold);color:var(--deep-burgundy);border:2px solid white;border-radius:50px;font-size:9px;font-weight:700;pointer-events:none}
+
+        @media(max-width:900px){
+            .product-header-inner{padding-left:4%;padding-right:4%}
+            .product-nav{gap:17px}
+            .product-page{padding-left:4%;padding-right:4%}
+            .product-layout{gap:30px}
+            .main-image-box{height:390px}
+            .main-product-image{max-height:350px}
+        }
+        @media(max-width:650px){
+            .product-announcement{font-size:8px;letter-spacing:1.3px}
+            .product-header{position:relative}
+            .product-header-inner{min-height:65px;padding:11px 5%;flex-wrap:wrap;justify-content:center;gap:12px}
+            .product-logo{width:105px}
+            .product-nav{width:100%;justify-content:center;flex-wrap:wrap;gap:17px}
+            .product-nav a{font-size:8px}
+            .product-page{padding:20px 5% 50px}
+            .breadcrumbs{margin-bottom:20px;font-size:8px}
+            .product-layout{grid-template-columns:1fr;gap:28px}
+            .main-image-box{height:340px}
+            .main-product-image{max-width:300px;max-height:300px}
+            .thumbnail{width:65px;height:65px}
+            .product-information{padding-top:0}
+            .product-title{font-size:36px}
+            .product-short-description{font-size:10px}
+            .details-section{margin-top:50px}
+            .section-heading{font-size:28px}
+            .details-grid{grid-template-columns:1fr;gap:14px}
+            .details-card{padding:21px}
+            .delivery-section{padding:22px;margin-top:35px}
+            .delivery-grid{grid-template-columns:1fr;gap:20px}
+            .related-section{margin-top:50px}
+            .related-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+            .related-image{height:125px}
+            .related-card{padding:9px}
+            .related-card h3{font-size:17px}
+            .related-card p{font-size:9px}
+            .product-footer{margin-top:50px}
+        }
+        @media(max-width:380px){
+            .product-nav{gap:11px}
+            .product-nav a{font-size:7px}
+            .main-image-box{height:290px}
+            .buy-information{grid-template-columns:1fr;gap:12px}
+            .quantity-row{align-items:flex-start;flex-direction:column}
+            .stock-status{text-align:left}
+            .floating-basket{width:59px;height:59px}
+        }
+        @media(prefers-reduced-motion:reduce){
+            html{scroll-behavior:auto}
+            *,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important}
+        }
+    </style>
+</head>
+
+<body>
+    <div class="product-announcement">THE AMOIRE COLLECTION · ELEGANCE IN EVERY DETAIL</div>
+
+    <header class="product-header">
+        <div class="product-header-inner">
+            <a href="index.html" aria-label="Amoire Luxury homepage">
+                <img src="images/amoire-logo.jpeg" alt="Amoire Luxury" class="product-logo">
+            </a>
+            <nav class="product-nav" aria-label="Main navigation">
+                <a href="index.html">Home</a>
+                <a href="shop.html" class="active">Shop</a>
+                <a href="cart.html" class="header-bag-link">Shopping Bag</a>
+                <a href="login.html">Sign In</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="product-page">
+        <div class="breadcrumbs">
+            <a href="index.html">Home</a><span>/</span>
+            <a href="shop.html">Shop</a><span>/</span>
+            <span class="breadcrumb-current">Black Luxury Fashion Sneakers</span>
+        </div>
+
+        <section class="product-layout">
+            <div class="product-gallery">
+                <div class="main-image-box">
+                    <span class="gallery-label">AMOIRE SELECTION</span>
+                    <img src="images/black-sneakers.jpeg"
+                         alt="Black Luxury Fashion Sneakers"
+                         class="main-product-image"
+                         id="main-product-image">
+                </div>
+
+                <div class="thumbnail-list">
+                    <button class="thumbnail active" type="button"
+                        data-image="images/black-sneakers.jpeg"
+                        data-colour="Black" aria-label="View black sneakers">
+                        <img src="images/black-sneakers.jpeg" alt="Black sneakers">
+                    </button>
+
+                    <button class="thumbnail" type="button"
+                        data-image="images/black-sneakers-side.jpeg"
+                        data-colour="Black" aria-label="View black sneakers side image">
+                        <img src="images/black-sneakers-side.jpeg" alt="Black sneakers side view">
+                    </button>
+
+                    <button class="thumbnail" type="button"
+                        data-image="images/brown-sneakers.png"
+                        data-colour="Brown" aria-label="View brown sneakers">
+                        <img src="images/brown-sneakers.png" alt="Brown sneakers">
+                    </button>
+                </div>
+
+                <p class="gallery-note">Select an image or colour to explore the product.</p>
+            </div>
+
+            <div class="product-information">
+                <div class="product-category">Shoes & Sneakers</div>
+                <h1 class="product-title">Black Luxury Fashion Sneakers</h1>
+
+                <div class="product-rating">
+                    <span>Customer reviews coming soon</span>
+                </div>
+
+                <div class="product-price">₦45,000</div>
+
+                <p class="product-short-description">
+                    Complete your everyday style with these fashion sneakers.
+                    Their versatile appearance makes them a stylish option for
+                    casual outings and relaxed everyday dressing.
+                </p>
+
+                <hr class="product-divider">
+
+                <label class="option-label">Select Size</label>
+                <div class="size-options">
+                    <button class="size-option" type="button">38</button>
+                    <button class="size-option" type="button">39</button>
+                    <button class="size-option selected" type="button">40</button>
+                    <button class="size-option" type="button">41</button>
+                    <button class="size-option" type="button">42</button>
+                    <button class="size-option" type="button">43</button>
+                </div>
+
+                <hr class="product-divider">
+
+                <label class="option-label">Available Colour</label>
+                <div class="colour-options">
+                    <button class="colour-option black-colour selected"
+                        type="button" data-colour="Black"
+                        aria-label="Black" title="Black"
+                        aria-pressed="true"></button>
+
+                    <button class="colour-option brown-colour"
+                        type="button" data-colour="Brown"
+                        aria-label="Brown" title="Brown"
+                        aria-pressed="false"></button>
+                </div>
+
+                <hr class="product-divider">
+
+                <div class="quantity-row">
+                    <div>
+                        <label class="option-label" for="product-quantity">Quantity</label>
+                        <div class="quantity-control">
+                            <button type="button" id="decrease-quantity" aria-label="Decrease quantity">−</button>
+                            <input type="number" id="product-quantity" value="1" min="1" max="99" inputmode="numeric">
+                            <button type="button" id="increase-quantity" aria-label="Increase quantity">+</button>
+                        </div>
+                    </div>
+                    <span class="stock-status">● Availability to be confirmed</span>
+                </div>
+
+                <button class="add-to-bag" id="add-to-bag" type="button">Add to Shopping Bag</button>
+
+                <div class="buy-information">
+                    <div class="buy-information-item">
+                        <span class="info-symbol">◇</span>
+                        <div><strong>Secure Shopping</strong>Shop with confidence</div>
+                    </div>
+                    <div class="buy-information-item">
+                        <span class="info-symbol">↗</span>
+                        <div><strong>Delivery Information</strong>Details provided at checkout</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="details-section">
+            <h2 class="section-heading">Product Information</h2>
+            <div class="details-grid">
+                <div class="details-card">
+                    <h3>About This Product</h3>
+                    <p>
+                        A versatile fashion choice for customers who appreciate
+                        simple, stylish footwear. Available in black and brown,
+                        these sneakers are easy to coordinate with different
+                        casual outfits.<br><br>
+                        Whether paired with jeans, casual trousers or relaxed
+                        weekend outfits, these sneakers offer a clean and
+                        adaptable look.
+                    </p>
+                </div>
+
+                <div class="details-card">
+                    <h3>Product Specifications</h3>
+                    <ul class="specification-list">
+                        <li><span>Product</span><strong>Fashion Sneakers</strong></li>
+                        <li><span>Category</span><strong>Shoes & Sneakers</strong></li>
+                        <li><span>Colour</span><strong>Black / Brown</strong></li>
+                        <li><span>Available Sizes</span><strong>38–43</strong></li>
+                        <li><span>Price</span><strong>₦45,000</strong></li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section class="delivery-section">
+            <h2 class="section-heading">Shopping With Amoire</h2>
+            <div class="delivery-grid">
+                <div class="delivery-item">
+                    <h4>Delivery Information</h4>
+                    <p>Delivery timelines and charges will be communicated based on your delivery location after order confirmation.</p>
+                </div>
+                <div class="delivery-item">
+                    <h4>Returns & Exchanges</h4>
+                    <p>Please contact Amoire Luxury customer support for assistance with product concerns and exchange enquiries.</p>
+                </div>
+                <div class="delivery-item">
+                    <h4>Payment Information</h4>
+                    <p>Available payment methods and payment instructions will be displayed during checkout.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="reviews-section">
+            <h2 class="section-heading">Customer Reviews</h2>
+            <div class="review-placeholder">
+                <p>Customer reviews for this product will appear here once verified purchases and the review feature are enabled.</p>
+            </div>
+        </section>
+
+        <section class="related-section">
+            <h2 class="section-heading">You May Also Like</h2>
+            <div class="related-grid">
+                <a href="office-wear-details.html" class="related-card">
+                    <img src="images/office-wear.jpeg" alt="Elegant Ladies Corporate Wear" class="related-image">
+                    <h3>Elegant Ladies Corporate Wear</h3>
+                    <p>₦65,000</p>
+                    <span class="related-link">Explore Product</span>
+                </a>
+
+                <a href="bag-details.html" class="related-card">
+                    <img src="images/luxury-tote-bag.jpeg" alt="Luxury Ladies Tote Bag" class="related-image">
+                    <h3>Luxury Ladies Tote Bag</h3>
+                    <p>₦55,000</p>
+                    <span class="related-link">Explore Product</span>
+                </a>
+
+                <a href="shop.html?category=shoes" class="related-card">
+                    <img src="images/black-sneakers.jpeg" alt="Explore Shoes and Sneakers" class="related-image">
+                    <h3>Explore More Shoes</h3>
+                    <p>View Collection</p>
+                    <span class="related-link">View Collection</span>
+                </a>
+            </div>
+        </section>
+    </main>
+
+    <footer class="product-footer">
+        <h2 class="footer-brand">AMOIRE LUXURY</h2>
+        <p>© 2026 AMOIRE LUXURY. ELEGANCE IN EVERY DETAIL.</p>
+    </footer>
+
+    <a href="cart.html" class="floating-basket" id="floating-basket" aria-label="Open shopping bag">
+        <svg class="basket-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M5 8h14l-1 12H6L5 8Z"></path>
+            <path d="M9 9V6a3 3 0 0 1 6 0v3"></path>
+        </svg>
+        <span class="basket-count" id="basket-count">0</span>
+    </a>
+
+    <div class="product-toast" id="product-toast" role="status" aria-live="polite">
+        Product added to your shopping bag.
+    </div>
+
+    <script>
+        /* PRODUCT OPTIONS */
+        let selectedSize = "40";
+        let selectedColour = "Black";
+
+        document.querySelectorAll(".size-option").forEach(button => {
+            button.addEventListener("click", function () {
+                document.querySelectorAll(".size-option").forEach(item => item.classList.remove("selected"));
+                this.classList.add("selected");
+                selectedSize = this.textContent.trim();
+            });
+        });
+
+        /* COLOUR AND IMAGE SELECTION */
+        const mainProductImage = document.getElementById("main-product-image");
+        const colourButtons = document.querySelectorAll(".colour-option");
+        const thumbnails = document.querySelectorAll(".thumbnail");
+
+        const colourImages = {
+            Black: "images/black-sneakers.jpeg",
+            Brown: "images/brown-sneakers.png"
+        };
+
+        function selectColour(colour) {
+            selectedColour = colour;
+            mainProductImage.src = colourImages[colour];
+            mainProductImage.alt = colour + " Luxury Fashion Sneakers";
+
+            colourButtons.forEach(button => {
+                const isSelected = button.dataset.colour === colour;
+                button.classList.toggle("selected", isSelected);
+                button.setAttribute("aria-pressed", String(isSelected));
+            });
+
+            thumbnails.forEach(button => {
+                button.classList.toggle(
+                    "active",
+                    button.dataset.colour === colour &&
+                    button.dataset.image === colourImages[colour]
+                );
+            });
+        }
+
+        colourButtons.forEach(button => {
+            button.addEventListener("click", function () {
+                selectColour(this.dataset.colour);
+            });
+        });
+
+        /* IMAGE GALLERY */
+        thumbnails.forEach(button => {
+            button.addEventListener("click", function () {
+                const image = this.dataset.image;
+                const colour = this.dataset.colour;
+
+                mainProductImage.src = image;
+                mainProductImage.alt = colour + " Luxury Fashion Sneakers";
+
+                document.querySelectorAll(".thumbnail").forEach(item => {
+                    item.classList.remove("active");
+                });
+                this.classList.add("active");
+
+                selectedColour = colour;
+                colourButtons.forEach(item => {
+                    const isSelected = item.dataset.colour === colour;
+                    item.classList.toggle("selected", isSelected);
+                    item.setAttribute("aria-pressed", String(isSelected));
+                });
+            });
+        });
+
+        /* QUANTITY CONTROL */
+        const quantityInput = document.getElementById("product-quantity");
+
+        document.getElementById("increase-quantity").addEventListener("click", function () {
+            let quantity = Number(quantityInput.value) || 1;
+            if (quantity < 99) quantityInput.value = quantity + 1;
+        });
+
+        document.getElementById("decrease-quantity").addEventListener("click", function () {
+            let quantity = Number(quantityInput.value) || 1;
+            if (quantity > 1) quantityInput.value = quantity - 1;
+        });
+
+        quantityInput.addEventListener("change", function () {
+            let quantity = Number(this.value);
+            if (!Number.isInteger(quantity) || quantity < 1) quantity = 1;
+            if (quantity > 99) quantity = 99;
+            this.value = quantity;
+        });
+
+        /* TOAST MESSAGE */
+        let toastTimer;
+
+        function showProductToast(message) {
+            const toast = document.getElementById("product-toast");
+            toast.textContent = message;
+            toast.classList.add("show");
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => toast.classList.remove("show"), 2500);
+        }
+
+        /* SHOPPING BAG STORAGE */
+        function getCart() {
+            try {
+                const savedCart = JSON.parse(localStorage.getItem("amoireCart"));
+                return Array.isArray(savedCart) ? savedCart : [];
+            } catch (error) {
+                return [];
+            }
+        }
+
+        /* UPDATE BASKET COUNT */
+        function updateBasketCount() {
+            const cart = getCart();
+            const totalQuantity = cart.reduce((total, item) => {
+                return total + (Number(item.quantity) || 0);
+            }, 0);
+
+            document.getElementById("basket-count").textContent =
+                totalQuantity > 99 ? "99+" : totalQuantity;
+        }
+
+        /* ADD PRODUCT TO SHOPPING BAG */
+        document.getElementById("add-to-bag").addEventListener("click", function () {
+            let quantity = Number(quantityInput.value);
+
+            if (!Number.isInteger(quantity) || quantity < 1 || quantity > 99) {
+                showProductToast("Please enter a quantity between 1 and 99.");
+                quantityInput.value = 1;
+                return;
+            }
+
+            const cart = getCart();
+            const productName = "Black Luxury Fashion Sneakers";
+            const productPrice = 45000;
+
+            const existingProduct = cart.find(item =>
+                item.name === productName &&
+                Number(item.price) === productPrice &&
+                item.size === selectedSize &&
+                item.colour === selectedColour
+            );
+
+            if (existingProduct) {
+                existingProduct.quantity =
+                    (Number(existingProduct.quantity) || 0) + quantity;
+            } else {
+                cart.push({
+                    name: productName,
+                    price: productPrice,
+                    quantity: quantity,
+                    size: selectedSize,
+                    colour: selectedColour
+                });
+            }
+
+            try {
+                localStorage.setItem("amoireCart", JSON.stringify(cart));
+                updateBasketCount();
+                showProductToast("Added to your shopping bag successfully.");
+            } catch (error) {
+                showProductToast("Unable to update your shopping bag. Please try again.");
+            }
+        });
+
+        /* FLOATING BASKET DRAG AND SNAP - PRESERVED */
+        const basket = document.getElementById("floating-basket");
+
+        const BASKET_STORAGE_KEY = "amoireBasketPosition";
+        const EDGE_GAP = 15;
+        const DRAG_THRESHOLD = 8;
+
+        let basketDrag = null;
+        let suppressBasketClick = false;
+        let basketClickResetTimer = null;
+
+        function clampBasketPosition(top) {
+            const maxTop = Math.max(
+                EDGE_GAP,
+                window.innerHeight - basket.offsetHeight - EDGE_GAP
+            );
+
+            return Math.min(Math.max(top, EDGE_GAP), maxTop);
+        }
+
+        function saveBasketPosition(side, top) {
+            try {
+                localStorage.setItem(
+                    BASKET_STORAGE_KEY,
+                    JSON.stringify({
+                        side: side,
+                        top: clampBasketPosition(top)
+                    })
+                );
+            } catch (error) {
+                // Basket remains usable without storage.
+            }
+        }
+
+        function applyBasketPosition(side, top) {
+            const safeTop = clampBasketPosition(top);
+
+            basket.style.top = safeTop + "px";
+            basket.style.bottom = "auto";
+
+            if (side === "left") {
+                basket.style.left = EDGE_GAP + "px";
+                basket.style.right = "auto";
+            } else {
+                basket.style.right = EDGE_GAP + "px";
+                basket.style.left = "auto";
+            }
+        }
+
+        function restoreBasketPosition() {
+            let savedPosition = null;
+
+            try {
+                savedPosition = JSON.parse(
+                    localStorage.getItem(BASKET_STORAGE_KEY)
+                );
+            } catch (error) {
+                savedPosition = null;
+            }
+
+            if (!savedPosition) return;
+
+            let side = savedPosition.side;
+
+            if (side !== "left" && side !== "right") {
+                if (typeof savedPosition.left === "number") {
+                    side = savedPosition.left < window.innerWidth / 2
+                        ? "left"
+                        : "right";
+                } else {
+                    side = "right";
+                }
+            }
+
+            const top = Number.isFinite(Number(savedPosition.top))
+                ? Number(savedPosition.top)
+                : window.innerHeight - basket.offsetHeight - EDGE_GAP;
+
+            applyBasketPosition(side, top);
+        }
+
+        basket.addEventListener("pointerdown", function (event) {
+            if (event.pointerType === "mouse" && event.button !== 0) return;
+            if (basketDrag) return;
+
+            const rect = basket.getBoundingClientRect();
+
+            basketDrag = {
+                pointerId: event.pointerId,
+                startX: event.clientX,
+                startY: event.clientY,
+                initialLeft: rect.left,
+                initialTop: rect.top,
+                currentLeft: rect.left,
+                currentTop: rect.top,
+                moved: false
+            };
+        });
+
+        window.addEventListener("pointermove", function (event) {
+            if (!basketDrag || event.pointerId !== basketDrag.pointerId) return;
+
+            const deltaX = event.clientX - basketDrag.startX;
+            const deltaY = event.clientY - basketDrag.startY;
+
+            if (
+                Math.abs(deltaX) > DRAG_THRESHOLD ||
+                Math.abs(deltaY) > DRAG_THRESHOLD
+            ) {
+                basketDrag.moved = true;
+            }
+
+            if (!basketDrag.moved) return;
+
+            event.preventDefault();
+
+            const maxLeft = Math.max(
+                EDGE_GAP,
+                window.innerWidth - basket.offsetWidth - EDGE_GAP
+            );
+
+            const maxTop = Math.max(
+                EDGE_GAP,
+                window.innerHeight - basket.offsetHeight - EDGE_GAP
+            );
+
+            const newLeft = Math.min(
+                Math.max(basketDrag.initialLeft + deltaX, EDGE_GAP),
+                maxLeft
+            );
+
+            const newTop = Math.min(
+                Math.max(basketDrag.initialTop + deltaY, EDGE_GAP),
+                maxTop
+            );
+
+            basketDrag.currentLeft = newLeft;
+            basketDrag.currentTop = newTop;
+
+            basket.style.left = newLeft + "px";
+            basket.style.top = newTop + "px";
+            basket.style.right = "auto";
+            basket.style.bottom = "auto";
+        }, { passive: false });
+
+        function finishBasketDrag(event) {
+            if (!basketDrag) return;
+
+            if (
+                event &&
+                event.pointerId !== undefined &&
+                event.pointerId !== basketDrag.pointerId
+            ) return;
+
+            const wasDragged = basketDrag.moved;
+
+            if (wasDragged) {
+                const basketCenter =
+                    basketDrag.currentLeft + basket.offsetWidth / 2;
+
+                const side = basketCenter < window.innerWidth / 2
+                    ? "left"
+                    : "right";
+
+                const top = clampBasketPosition(basketDrag.currentTop);
+
+                applyBasketPosition(side, top);
+                saveBasketPosition(side, top);
+
+                suppressBasketClick = true;
+
+                clearTimeout(basketClickResetTimer);
+
+                basketClickResetTimer = setTimeout(function () {
+                    suppressBasketClick = false;
+                }, 400);
+            }
+
+            basketDrag = null;
+        }
+
+        window.addEventListener("pointerup", finishBasketDrag);
+        window.addEventListener("pointercancel", finishBasketDrag);
+
+        basket.addEventListener("click", function (event) {
+            if (suppressBasketClick) {
+                event.preventDefault();
+                event.stopPropagation();
+                suppressBasketClick = false;
+                clearTimeout(basketClickResetTimer);
+            }
+        }, true);
+
+        window.addEventListener("resize", function () {
+            if (basketDrag) return;
+
+            if (!basket.style.top || basket.style.top === "auto") return;
+
+            const rect = basket.getBoundingClientRect();
+
+            const side = rect.left < window.innerWidth / 2
+                ? "left"
+                : "right";
+
+            const top = clampBasketPosition(rect.top);
+
+            applyBasketPosition(side, top);
+            saveBasketPosition(side, top);
+        });
+
+        /* INITIALISE */
+        updateBasketCount();
+        restoreBasketPosition();
+
+        window.addEventListener("storage", function (event) {
+            if (event.key === "amoireCart") updateBasketCount();
+        });
+
+        window.addEventListener("pageshow", function () {
+            updateBasketCount();
+        });
+    </script>
+</body>
+</html>

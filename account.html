@@ -1,0 +1,1163 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#76243B">
+    <meta name="description" content="Manage your Amoire Luxury account, profile and orders.">
+    <title>My Account | Amoire Luxury</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+    <style>
+        body {
+            margin: 0;
+            background: #FFF9F2;
+            color: #333;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        button, input {
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        .account-header {
+            background: #fff;
+            border-bottom: 1px solid #EEE5DE;
+            padding: 18px 6%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+        }
+
+        .account-logo {
+            width: 155px;
+            max-width: 45%;
+            height: auto;
+        }
+
+        .header-links {
+            display: flex;
+            align-items: center;
+            gap: 25px;
+        }
+
+        .header-links a {
+            color: #76243B;
+            text-decoration: none;
+            font-size: 11px;
+            font-weight: 600;
+        }
+
+        .header-links a:hover,
+        .account-footer a:hover {
+            color: #C9A45C;
+        }
+
+        .account-main {
+            max-width: 1100px;
+            width: 90%;
+            margin: 55px auto;
+        }
+
+        .welcome-section {
+            background: #76243B;
+            color: white;
+            padding: 45px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .welcome-section::after {
+            content: "A";
+            position: absolute;
+            right: 35px;
+            top: -70px;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 260px;
+            color: rgba(255,255,255,0.06);
+            pointer-events: none;
+        }
+
+        .welcome-label {
+            color: #E5C99B;
+            font-size: 10px;
+            letter-spacing: 3px;
+            font-weight: 600;
+        }
+
+        .welcome-section h1 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 48px;
+            font-weight: 500;
+            margin: 12px 0;
+            overflow-wrap: anywhere;
+        }
+
+        .welcome-section p {
+            font-size: 12px;
+            line-height: 1.8;
+            color: #F2E6E8;
+        }
+
+        .account-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 22px;
+            margin-top: 30px;
+        }
+
+        .account-card {
+            background: #fff;
+            border: 1px solid #EEE5DE;
+            padding: 30px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.03);
+            min-width: 0;
+        }
+
+        .account-card h2 {
+            color: #76243B;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 27px;
+            font-weight: 600;
+            margin: 0 0 12px;
+        }
+
+        .account-card p {
+            font-size: 11px;
+            line-height: 1.9;
+            color: #777;
+        }
+
+        .account-detail {
+            padding: 13px 0;
+            border-bottom: 1px solid #F0EAE4;
+        }
+
+        .detail-label {
+            display: block;
+            color: #999;
+            font-size: 9px;
+            font-weight: 600;
+            letter-spacing: 1.5px;
+            margin-bottom: 7px;
+            text-transform: uppercase;
+        }
+
+        .detail-value {
+            color: #333;
+            font-size: 12px;
+            overflow-wrap: anywhere;
+        }
+
+        .profile-form {
+            margin-top: 22px;
+            padding-top: 18px;
+            border-top: 1px solid #F0EAE4;
+        }
+
+        .profile-form label {
+            display: block;
+            color: #76243B;
+            font-size: 10px;
+            font-weight: 600;
+            margin-bottom: 9px;
+        }
+
+        .profile-form input {
+            width: 100%;
+            box-sizing: border-box;
+            padding: 13px;
+            border: 1px solid #E5DAD1;
+            background: #FFFCF8;
+            color: #333;
+            font-size: 12px;
+            outline: none;
+        }
+
+        .profile-form input:focus {
+            border-color: #76243B;
+        }
+
+        .account-action {
+            display: inline-block;
+            margin-top: 15px;
+            padding: 13px 22px;
+            background: #76243B;
+            color: #fff;
+            font-size: 10px;
+            font-weight: 600;
+            letter-spacing: 1px;
+            text-decoration: none;
+            border: none;
+            cursor: pointer;
+        }
+
+        .account-action:hover {
+            background: #511629;
+        }
+
+        .account-action:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .account-action.secondary {
+            background: transparent;
+            color: #76243B;
+            border: 1px solid #76243B;
+        }
+
+        .account-action.secondary:hover {
+            background: #76243B;
+            color: white;
+        }
+
+        .status-message {
+            display: none;
+            padding: 14px;
+            margin-top: 20px;
+            font-size: 11px;
+            line-height: 1.7;
+        }
+
+        .status-message.error {
+            display: block;
+            color: #9B263B;
+            background: #FFF0F1;
+            border: 1px solid #F0CDD2;
+        }
+
+        .status-message.success {
+            display: block;
+            color: #286443;
+            background: #EFF9F1;
+            border: 1px solid #CBE8D2;
+        }
+
+        /* ORDER HISTORY */
+
+        .orders-card {
+            grid-column: 1 / -1;
+            padding: 35px;
+        }
+
+        .orders-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #EEE5DE;
+        }
+
+        .orders-header h2 {
+            margin-bottom: 5px;
+        }
+
+        .orders-header p {
+            margin-bottom: 0;
+        }
+
+        .refresh-orders {
+            padding: 11px 17px;
+            background: #76243B;
+            color: white;
+            border: none;
+            font-size: 9px;
+            font-weight: 600;
+            letter-spacing: 1px;
+            cursor: pointer;
+        }
+
+        .refresh-orders:hover {
+            background: #511629;
+        }
+
+        .refresh-orders:disabled {
+            opacity: .6;
+            cursor: wait;
+        }
+
+        .orders-container {
+            margin-top: 22px;
+        }
+
+        .orders-loading,
+        .orders-empty {
+            background: #FFFCF8;
+            border: 1px solid #EEE5DE;
+            padding: 30px;
+            text-align: center;
+            font-size: 11px;
+            color: #777;
+            line-height: 1.9;
+        }
+
+        .order-list-card {
+            background: #FFFEFC;
+            border: 1px solid #EDE3DB;
+            margin-bottom: 18px;
+            transition: box-shadow .2s ease, border-color .2s ease;
+        }
+
+        .order-list-card:hover {
+            border-color: #D8C2B5;
+            box-shadow: 0 8px 24px rgba(81,22,41,.06);
+        }
+
+        .order-list-card.cancelled-order {
+            background: #FFFBFB;
+            border-color: #EED5D8;
+        }
+
+        .order-list-top {
+            padding: 22px 24px;
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 20px;
+            flex-wrap: wrap;
+            border-bottom: 1px solid #F0EAE4;
+        }
+
+        .order-reference-label {
+            font-size: 9px;
+            color: #999;
+            letter-spacing: 1.4px;
+            font-weight: 600;
+            margin-bottom: 7px;
+        }
+
+        .order-reference {
+            color: #76243B;
+            font-size: 11px;
+            font-weight: 700;
+            overflow-wrap: anywhere;
+        }
+
+        .order-date {
+            color: #999;
+            font-size: 10px;
+            margin-top: 8px;
+        }
+
+        .order-list-total {
+            text-align: right;
+        }
+
+        .order-total-label {
+            color: #999;
+            font-size: 9px;
+            letter-spacing: 1px;
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        .order-total-amount {
+            color: #511629;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 27px;
+            font-weight: 600;
+        }
+
+        .order-list-middle {
+            padding: 18px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .order-status-group {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .order-badge {
+            display: inline-block;
+            padding: 7px 11px;
+            border-radius: 30px;
+            font-size: 9px;
+            font-weight: 600;
+            text-transform: capitalize;
+            background: #F5EEDF;
+            color: #76591C;
+        }
+
+        .order-badge.processing,
+        .order-badge.shipped {
+            background: #EAF1FA;
+            color: #315D91;
+        }
+
+        .order-badge.delivered,
+        .order-badge.paid {
+            background: #EAF5EC;
+            color: #286443;
+        }
+
+        .order-badge.cancelled,
+        .order-badge.failed {
+            background: #FFF0F1;
+            color: #9B263B;
+        }
+
+        .order-badge.refunded {
+            background: #F1EAF7;
+            color: #69428A;
+        }
+
+        .order-product-preview {
+            padding: 0 24px 19px;
+            color: #777;
+            font-size: 10px;
+            line-height: 1.8;
+            overflow-wrap: anywhere;
+        }
+
+        .order-product-preview strong {
+            color: #44353B;
+        }
+
+        .order-list-bottom {
+            padding: 15px 24px;
+            background: #FAF6F1;
+            border-top: 1px solid #F0EAE4;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .order-list-note {
+            color: #999;
+            font-size: 9px;
+            line-height: 1.7;
+        }
+
+        .view-order-link {
+            display: inline-block;
+            padding: 12px 17px;
+            background: #76243B;
+            color: #fff;
+            text-decoration: none;
+            font-size: 9px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            transition: background .2s ease;
+        }
+
+        .view-order-link:hover {
+            background: #511629;
+        }
+
+        .cancelled-order .order-list-bottom {
+            background: #FFF4F4;
+        }
+
+        .orders-error {
+            color: #9B263B;
+            background: #FFF0F1;
+            border: 1px solid #F0CDD2;
+            padding: 15px;
+            font-size: 11px;
+            line-height: 1.8;
+        }
+
+        .account-footer {
+            text-align: center;
+            padding: 30px 15px;
+            border-top: 1px solid #EEE5DE;
+            color: #888;
+            font-size: 10px;
+            line-height: 1.8;
+        }
+
+        .account-footer a {
+            color: #76243B;
+            text-decoration: none;
+        }
+
+        @media (max-width: 650px) {
+            .account-header {
+                padding: 15px 5%;
+            }
+
+            .header-links {
+                gap: 12px;
+            }
+
+            .header-links a {
+                font-size: 9px;
+            }
+
+            .account-main {
+                margin: 30px auto;
+            }
+
+            .welcome-section {
+                padding: 30px 24px;
+            }
+
+            .welcome-section h1 {
+                font-size: 37px;
+            }
+
+            .account-content {
+                grid-template-columns: 1fr;
+            }
+
+            .account-card {
+                padding: 24px;
+            }
+
+            .orders-card {
+                grid-column: auto;
+                padding: 20px 15px;
+            }
+
+            .order-list-top,
+            .order-list-middle {
+                padding: 17px;
+            }
+
+            .order-product-preview {
+                padding: 0 17px 16px;
+            }
+
+            .order-list-bottom {
+                padding: 14px 17px;
+            }
+
+            .order-list-total {
+                text-align: left;
+            }
+
+            .order-total-amount {
+                font-size: 23px;
+            }
+
+            .view-order-link {
+                width: 100%;
+                text-align: center;
+                box-sizing: border-box;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header class="account-header">
+    <a href="index.html">
+        <img src="amoire-logo.jpeg" alt="Amoire Luxury" class="account-logo">
+    </a>
+
+    <nav class="header-links" aria-label="Main navigation">
+        <a href="index.html">HOME</a>
+        <a href="shop.html">SHOP</a>
+        <a href="cart.html">MY CART</a>
+    </nav>
+</header>
+
+<main class="account-main">
+
+    <section class="welcome-section">
+        <span class="welcome-label">YOUR PERSONAL SPACE</span>
+        <h1>Welcome, <span id="customer-name">Customer</span></h1>
+        <p>
+            Welcome to your Amoire Luxury account.
+            Manage your account details and explore our collections.
+        </p>
+    </section>
+
+    <div class="account-content">
+
+        <section class="account-card">
+            <h2>Account Overview</h2>
+            <p>Your registered account information.</p>
+
+            <div class="account-detail">
+                <span class="detail-label">Full Name</span>
+                <span class="detail-value" id="profile-name">Loading...</span>
+            </div>
+
+            <div class="account-detail">
+                <span class="detail-label">Email Address</span>
+                <span class="detail-value" id="profile-email">Loading...</span>
+            </div>
+
+            <div class="account-detail">
+                <span class="detail-label">Account Status</span>
+                <span class="detail-value" id="account-status">Checking...</span>
+            </div>
+
+            <form id="profile-form" class="profile-form">
+                <h2>My Profile</h2>
+                <p>Update your personal name as it appears on your account.</p>
+
+                <label for="edit-full-name">FULL NAME</label>
+                <input
+                    type="text"
+                    id="edit-full-name"
+                    placeholder="Enter your full name"
+                    maxlength="100"
+                    autocomplete="name"
+                    required
+                >
+
+                <button type="submit" class="account-action" id="save-profile-button">
+                    SAVE PROFILE
+                </button>
+
+                <div id="profile-message" class="status-message" role="status" aria-live="polite"></div>
+            </form>
+        </section>
+
+        <section class="account-card">
+            <h2>Explore Amoire</h2>
+            <p>
+                Discover carefully selected fashion, accessories,
+                footwear and lifestyle essentials.
+            </p>
+
+            <a href="shop.html" class="account-action">EXPLORE COLLECTION</a>
+            <br>
+            <a href="cart.html" class="account-action secondary">VIEW MY CART</a>
+        </section>
+
+        <section class="account-card orders-card">
+
+            <div class="orders-header">
+                <div>
+                    <h2>My Orders</h2>
+                    <p>Your purchases, order information and delivery updates.</p>
+                </div>
+
+                <button
+                    type="button"
+                    class="refresh-orders"
+                    id="refresh-orders-button"
+                >
+                    REFRESH ORDERS
+                </button>
+            </div>
+
+            <div id="orders-container" class="orders-container" aria-live="polite">
+                <div class="orders-loading">Loading your order history...</div>
+            </div>
+
+        </section>
+
+        <section class="account-card">
+            <h2>Account Security</h2>
+            <p>
+                You are signed in to your Amoire Luxury account.
+                Always sign out when using a shared device.
+            </p>
+
+            <button type="button" class="account-action secondary" id="logout-button">
+                SIGN OUT
+            </button>
+
+            <div id="account-message" class="status-message" role="status" aria-live="polite"></div>
+        </section>
+
+    </div>
+</main>
+
+<footer class="account-footer">
+    <p>© 2026 Amoire Luxury. Elegance in Every Detail.</p>
+    <a href="index.html">Return to Homepage</a>
+</footer>
+
+<script>
+    "use strict";
+
+    const SUPABASE_URL = "https://dnaonlfkleawalmxjmjk.supabase.co";
+
+    const SUPABASE_PUBLISHABLE_KEY =
+        "sb_publishable_M2dTUO1VVp7to3b2Jdat_Q_aKSYAFoQ";
+
+    const supabaseClient = window.supabase.createClient(
+        SUPABASE_URL,
+        SUPABASE_PUBLISHABLE_KEY
+    );
+
+    const customerName = document.getElementById("customer-name");
+    const profileName = document.getElementById("profile-name");
+    const profileEmail = document.getElementById("profile-email");
+    const accountStatus = document.getElementById("account-status");
+
+    const profileForm = document.getElementById("profile-form");
+    const editFullName = document.getElementById("edit-full-name");
+    const saveProfileButton = document.getElementById("save-profile-button");
+    const profileMessage = document.getElementById("profile-message");
+
+    const logoutButton = document.getElementById("logout-button");
+    const accountMessage = document.getElementById("account-message");
+
+    const ordersContainer = document.getElementById("orders-container");
+    const refreshOrdersButton = document.getElementById("refresh-orders-button");
+
+    let currentUser = null;
+    let isLoadingOrders = false;
+    let authRedirecting = false;
+
+    function formatMoney(amount) {
+        const numericAmount = Number(amount);
+
+        return new Intl.NumberFormat("en-NG", {
+            style: "currency",
+            currency: "NGN",
+            maximumFractionDigits: 0
+        }).format(Number.isFinite(numericAmount) ? numericAmount : 0);
+    }
+
+    function escapeHTML(value) {
+        return String(value ?? "").replace(/[&<>"']/g, character => ({
+            "&": "&amp;",
+            "<": "&lt;",
+            ">": "&gt;",
+            '"': "&quot;",
+            "'": "&#039;"
+        })[character]);
+    }
+
+    function formatOrderDate(dateValue) {
+        if (!dateValue) return "Date unavailable";
+
+        const date = new Date(dateValue);
+
+        if (Number.isNaN(date.getTime())) {
+            return "Date unavailable";
+        }
+
+        return date.toLocaleString("en-NG", {
+            day: "numeric",
+            month: "long",
+            year: "numeric",
+            hour: "numeric",
+            minute: "2-digit"
+        });
+    }
+
+    function getValidNumber(value) {
+        const number = Number(value);
+        return Number.isFinite(number) && number >= 0 ? number : 0;
+    }
+
+    function getValidQuantity(value) {
+        const quantity = Number(value);
+
+        if (!Number.isFinite(quantity) || quantity < 0) {
+            return 0;
+        }
+
+        return Math.floor(quantity);
+    }
+
+    function showProfileMessage(message, type) {
+        profileMessage.textContent = message;
+        profileMessage.className = "status-message " + type;
+    }
+
+    function showAccountMessage(message, type) {
+        accountMessage.textContent = message;
+        accountMessage.className = "status-message " + type;
+    }
+
+    function setAccountDetails(user) {
+        if (!user) return;
+
+        const fullName = String(
+            user.user_metadata?.full_name || ""
+        ).trim();
+
+        customerName.textContent = fullName || "Customer";
+        profileName.textContent = fullName || "Not provided";
+        profileEmail.textContent = user.email || "Not available";
+        editFullName.value = fullName;
+
+        accountStatus.textContent = user.email_confirmed_at
+            ? "Verified"
+            : "Not verified";
+    }
+
+    function redirectToLogin() {
+        if (authRedirecting) return;
+
+        authRedirecting = true;
+        window.location.replace("login.html");
+    }
+
+    async function loadAccount() {
+        try {
+            const { data, error } = await supabaseClient.auth.getSession();
+
+            if (error) {
+                throw error;
+            }
+
+            if (!data.session || !data.session.user) {
+                redirectToLogin();
+                return;
+            }
+
+            currentUser = data.session.user;
+
+            setAccountDetails(currentUser);
+
+            await loadCustomerOrders();
+
+        } catch (error) {
+            console.error("Account loading error:", error);
+
+            accountStatus.textContent = "Unable to verify";
+
+            showAccountMessage(
+                "We couldn't load your account information. Please refresh the page or sign in again.",
+                "error"
+            );
+
+            ordersContainer.innerHTML = `
+                <div class="orders-error">
+                    Your account information could not be loaded.
+                    Please refresh the page and try again.
+                </div>
+            `;
+        }
+    }
+
+    async function loadCustomerOrders() {
+        if (!currentUser || isLoadingOrders) return;
+
+        isLoadingOrders = true;
+
+        ordersContainer.innerHTML = `
+            <div class="orders-loading">Retrieving your order history...</div>
+        `;
+
+        refreshOrdersButton.disabled = true;
+        refreshOrdersButton.textContent = "LOADING...";
+
+        try {
+            /*
+             * Retrieve only the order fields displayed on this page.
+             * The user ID filter ensures customers see only their own orders.
+             */
+
+            const { data: orders, error } = await supabaseClient
+                .from("orders")
+                .select("id, created_at, total, order_status, payment_status")
+                .eq("user_id", currentUser.id)
+                .order("created_at", { ascending: false });
+
+            if (error) throw error;
+
+            const customerOrders = orders || [];
+
+            if (customerOrders.length === 0) {
+                ordersContainer.innerHTML = `
+                    <div class="orders-empty">
+                        <strong>No orders yet.</strong>
+                        <br>
+                        Your purchases will appear here after you successfully
+                        place an order.
+                        <br><br>
+                        <a href="shop.html" style="color:#76243B;font-weight:600;">
+                            Explore our collection
+                        </a>
+                    </div>
+                `;
+                return;
+            }
+
+            const orderIds = customerOrders.map(order => order.id);
+
+            /*
+             * Retrieve only the item fields needed for order previews
+             * and quantity calculations.
+             */
+
+            const { data: orderItems, error: itemsError } = await supabaseClient
+                .from("order_items")
+                .select("order_id, product_name, quantity")
+                .in("order_id", orderIds);
+
+            if (itemsError) throw itemsError;
+
+            const itemsByOrder = new Map();
+
+            (orderItems || []).forEach(item => {
+                if (!itemsByOrder.has(item.order_id)) {
+                    itemsByOrder.set(item.order_id, []);
+                }
+
+                itemsByOrder.get(item.order_id).push(item);
+            });
+
+            const completeOrders = customerOrders.map(order => ({
+                ...order,
+                items: itemsByOrder.get(order.id) || []
+            }));
+
+            renderCustomerOrders(completeOrders);
+
+        } catch (error) {
+            console.error("Order history error:", error);
+
+            ordersContainer.innerHTML = `
+                <div class="orders-error">
+                    We couldn't retrieve your order history at this time.
+                    Your orders have not been deleted.
+                    <br>
+                    Please refresh the page and try again.
+                </div>
+            `;
+
+        } finally {
+            isLoadingOrders = false;
+            refreshOrdersButton.disabled = false;
+            refreshOrdersButton.textContent = "REFRESH ORDERS";
+        }
+    }
+
+    function renderCustomerOrders(orders) {
+        const allowedOrderStatuses = [
+            "pending",
+            "processing",
+            "shipped",
+            "delivered",
+            "cancelled"
+        ];
+
+        const allowedPaymentStatuses = [
+            "pending",
+            "paid",
+            "failed",
+            "refunded"
+        ];
+
+        ordersContainer.innerHTML = orders.map(order => {
+            const rawOrderStatus = String(
+                order.order_status || "pending"
+            ).toLowerCase();
+
+            const rawPaymentStatus = String(
+                order.payment_status || "pending"
+            ).toLowerCase();
+
+            const orderStatus = allowedOrderStatuses.includes(rawOrderStatus)
+                ? rawOrderStatus
+                : "pending";
+
+            const paymentStatus = allowedPaymentStatuses.includes(rawPaymentStatus)
+                ? rawPaymentStatus
+                : "pending";
+
+            const items = Array.isArray(order.items) ? order.items : [];
+
+            const productNames = items.map(item =>
+                escapeHTML(item.product_name || "Product")
+            );
+
+            const preview = productNames.length
+                ? productNames.slice(0, 2).join(" · ") +
+                    (productNames.length > 2
+                        ? ` and ${productNames.length - 2} more`
+                        : "")
+                : "Product information unavailable";
+
+            const totalQuantity = items.reduce(
+                (sum, item) => sum + getValidQuantity(item.quantity),
+                0
+            );
+
+            const cancelled = orderStatus === "cancelled";
+
+            const detailsUrl =
+                "order-details.html?id=" + encodeURIComponent(order.id);
+
+            return `
+                <article class="order-list-card ${cancelled ? "cancelled-order" : ""}">
+
+                    <div class="order-list-top">
+                        <div>
+                            <div class="order-reference-label">ORDER REFERENCE</div>
+                            <div class="order-reference">${escapeHTML(order.id)}</div>
+                            <div class="order-date">${formatOrderDate(order.created_at)}</div>
+                        </div>
+
+                        <div class="order-list-total">
+                            <span class="order-total-label">ORDER TOTAL</span>
+                            <div class="order-total-amount">
+                                ${formatMoney(getValidNumber(order.total))}
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="order-list-middle">
+                        <div class="order-status-group">
+                            <span class="order-badge ${orderStatus}">
+                                Order: ${escapeHTML(orderStatus)}
+                            </span>
+
+                            <span class="order-badge ${paymentStatus}">
+                                Payment: ${escapeHTML(paymentStatus)}
+                            </span>
+                        </div>
+
+                        <span style="font-size:10px;color:#999;">
+                            ${totalQuantity} item(s)
+                        </span>
+                    </div>
+
+                    <div class="order-product-preview">
+                        <strong>Purchased:</strong> ${preview}
+                    </div>
+
+                    <div class="order-list-bottom">
+                        <span class="order-list-note">
+                            ${cancelled
+                                ? "This order has been cancelled."
+                                : "View your order information and delivery progress."}
+                        </span>
+
+                        <a class="view-order-link" href="${detailsUrl}">
+                            VIEW ORDER DETAILS
+                        </a>
+                    </div>
+
+                </article>
+            `;
+        }).join("");
+    }
+
+    refreshOrdersButton.addEventListener("click", function() {
+        loadCustomerOrders();
+    });
+
+    profileForm.addEventListener("submit", async function(event) {
+        event.preventDefault();
+
+        if (!currentUser) {
+            showProfileMessage(
+                "Your session has expired. Please sign in again.",
+                "error"
+            );
+            return;
+        }
+
+        const updatedName = editFullName.value.trim();
+
+        if (updatedName.length < 2 || updatedName.length > 100) {
+            showProfileMessage(
+                "Please enter a name between 2 and 100 characters.",
+                "error"
+            );
+            return;
+        }
+
+        const currentName = String(
+            currentUser.user_metadata?.full_name || ""
+        ).trim();
+
+        if (updatedName === currentName) {
+            showProfileMessage(
+                "Your profile name is already up to date.",
+                "success"
+            );
+            return;
+        }
+
+        saveProfileButton.disabled = true;
+        saveProfileButton.textContent = "SAVING...";
+
+        try {
+            const { data, error } = await supabaseClient.auth.updateUser({
+                data: {
+                    ...currentUser.user_metadata,
+                    full_name: updatedName
+                }
+            });
+
+            if (error) throw error;
+
+            if (!data.user) {
+                throw new Error("The updated profile could not be confirmed.");
+            }
+
+            currentUser = data.user;
+
+            setAccountDetails(currentUser);
+
+            showProfileMessage(
+                "Your profile has been updated successfully.",
+                "success"
+            );
+
+        } catch (error) {
+            console.error("Profile update error:", error);
+
+            showProfileMessage(
+                error.message || "We couldn't update your profile. Please try again.",
+                "error"
+            );
+
+        } finally {
+            saveProfileButton.disabled = false;
+            saveProfileButton.textContent = "SAVE PROFILE";
+        }
+    });
+
+    logoutButton.addEventListener("click", async function() {
+        logoutButton.disabled = true;
+        logoutButton.textContent = "SIGNING OUT...";
+
+        try {
+            const { error } = await supabaseClient.auth.signOut();
+
+            if (error) throw error;
+
+            redirectToLogin();
+
+        } catch (error) {
+            console.error("Sign out error:", error);
+
+            showAccountMessage(
+                "We couldn't sign you out. Please try again.",
+                "error"
+            );
+
+            logoutButton.disabled = false;
+            logoutButton.textContent = "SIGN OUT";
+        }
+    });
+
+    /*
+     * If the user signs out in another tab, return them to the login page.
+     */
+
+    supabaseClient.auth.onAuthStateChange(function(event) {
+        if (event === "SIGNED_OUT") {
+            redirectToLogin();
+        }
+    });
+
+    loadAccount();
+</script>
+
+</body>
+</html>

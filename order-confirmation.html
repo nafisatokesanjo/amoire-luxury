@@ -1,0 +1,1128 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Order Confirmation | Amoire Luxury</title>
+    <meta name="description" content="View your Amoire Luxury order confirmation.">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+    <style>
+        :root {
+            --cream:#FFF9F2;
+            --ivory:#F8F1E8;
+            --burgundy:#76243B;
+            --dark-burgundy:#511629;
+            --deep:#32151F;
+            --gold:#C9A45C;
+            --dark:#242020;
+            --grey:#77716D;
+            --muted:#9A918B;
+            --border:#E9E0D7;
+            --white:#FFFFFF;
+        }
+
+        * {
+            box-sizing:border-box;
+            margin:0;
+            padding:0;
+        }
+
+        body {
+            min-height:100vh;
+            background:
+                radial-gradient(ellipse at 8% 12%,rgba(201,164,92,.08),transparent 32%),
+                var(--cream);
+            color:var(--dark);
+            font-family:'Montserrat',sans-serif;
+        }
+
+        a {
+            text-decoration:none;
+        }
+
+        .confirmation-header {
+            min-height:78px;
+            padding:0 6%;
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+            border-bottom:1px solid rgba(118,36,59,.10);
+            background:rgba(255,249,242,.96);
+        }
+
+        .brand {
+            display:flex;
+            align-items:center;
+            gap:11px;
+        }
+
+        .brand img {
+            width:41px;
+            height:41px;
+            object-fit:contain;
+        }
+
+        .brand-name strong {
+            display:block;
+            color:var(--burgundy);
+            font-family:'Cormorant Garamond',serif;
+            font-size:28px;
+            letter-spacing:2px;
+            line-height:1;
+        }
+
+        .brand-name small {
+            display:block;
+            margin-top:3px;
+            color:var(--gold);
+            font-size:7px;
+            font-weight:700;
+            letter-spacing:3px;
+        }
+
+        .header-link {
+            color:var(--burgundy);
+            font-size:9px;
+            font-weight:700;
+            letter-spacing:1px;
+            text-transform:uppercase;
+        }
+
+        .confirmation-wrapper {
+            width:min(900px,calc(100% - 40px));
+            margin:55px auto 65px;
+        }
+
+        .confirmation-card {
+            background:white;
+            border:1px solid var(--border);
+            box-shadow:0 15px 55px rgba(50,21,31,.055);
+        }
+
+        .confirmation-hero {
+            padding:48px 35px 40px;
+            text-align:center;
+            background:var(--deep);
+            color:white;
+            position:relative;
+            overflow:hidden;
+        }
+
+        .confirmation-hero::before {
+            content:"A";
+            position:absolute;
+            top:-75px;
+            right:15px;
+            color:rgba(255,255,255,.035);
+            font-family:'Cormorant Garamond',serif;
+            font-size:240px;
+            pointer-events:none;
+        }
+
+        .success-icon {
+            width:57px;
+            height:57px;
+            margin:0 auto 20px;
+            display:grid;
+            place-items:center;
+            border:1px solid rgba(201,164,92,.7);
+            border-radius:50%;
+            color:var(--gold);
+            font-size:25px;
+        }
+
+        .hero-eyebrow {
+            color:var(--gold);
+            font-size:8px;
+            font-weight:700;
+            letter-spacing:3px;
+            text-transform:uppercase;
+            margin-bottom:13px;
+        }
+
+        .confirmation-hero h1 {
+            position:relative;
+            font-family:'Cormorant Garamond',serif;
+            font-size:clamp(42px,6vw,60px);
+            font-weight:500;
+            line-height:1;
+        }
+
+        .confirmation-hero h1 em {
+            color:var(--gold);
+            font-weight:400;
+        }
+
+        .confirmation-hero p {
+            max-width:430px;
+            margin:15px auto 0;
+            color:rgba(255,255,255,.68);
+            font-size:10px;
+            line-height:1.9;
+        }
+
+        .confirmation-body {
+            padding:35px 42px 40px;
+        }
+
+        .reference-panel {
+            padding:17px 20px;
+            background:var(--ivory);
+            border:1px solid var(--border);
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+            gap:15px;
+            margin-bottom:35px;
+        }
+
+        .reference-panel small {
+            display:block;
+            color:var(--muted);
+            font-size:8px;
+            font-weight:700;
+            letter-spacing:1.3px;
+            text-transform:uppercase;
+            margin-bottom:5px;
+        }
+
+        .reference-panel strong {
+            color:var(--burgundy);
+            font-size:12px;
+            letter-spacing:1px;
+            overflow-wrap:anywhere;
+        }
+
+        .reference-status {
+            color:var(--burgundy);
+            font-size:8px;
+            font-weight:700;
+            text-transform:uppercase;
+            letter-spacing:1px;
+            text-align:right;
+        }
+
+        .section-heading {
+            margin-bottom:18px;
+        }
+
+        .section-heading small {
+            color:var(--gold);
+            font-size:8px;
+            font-weight:700;
+            letter-spacing:2px;
+            text-transform:uppercase;
+        }
+
+        .section-heading h2 {
+            margin-top:5px;
+            color:var(--deep);
+            font-family:'Cormorant Garamond',serif;
+            font-size:28px;
+            font-weight:600;
+        }
+
+        .order-items {
+            display:flex;
+            flex-direction:column;
+            gap:14px;
+        }
+
+        .order-item {
+            display:grid;
+            grid-template-columns:65px minmax(0,1fr) auto;
+            align-items:center;
+            gap:14px;
+            padding-bottom:14px;
+            border-bottom:1px solid #F0EAE4;
+        }
+
+        .order-item img {
+            width:65px;
+            height:72px;
+            object-fit:cover;
+            background:var(--ivory);
+        }
+
+        .item-details h3 {
+            color:var(--deep);
+            font-family:'Cormorant Garamond',serif;
+            font-size:19px;
+            line-height:1.2;
+        }
+
+        .item-details p {
+            margin-top:4px;
+            color:var(--muted);
+            font-size:8px;
+            line-height:1.6;
+        }
+
+        .item-price {
+            color:var(--burgundy);
+            font-size:10px;
+            font-weight:700;
+            text-align:right;
+        }
+
+        .price-breakdown {
+            margin-top:23px;
+            padding-top:18px;
+            border-top:1px solid var(--deep);
+        }
+
+        .price-row {
+            display:flex;
+            justify-content:space-between;
+            gap:15px;
+            margin-bottom:13px;
+            color:var(--grey);
+            font-size:9px;
+        }
+
+        .price-row strong {
+            color:var(--dark);
+            text-align:right;
+        }
+
+        .grand-total {
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+            gap:15px;
+            padding:17px 0;
+            margin-top:17px;
+            border-top:1px solid var(--border);
+            border-bottom:1px solid var(--border);
+        }
+
+        .grand-total span:first-child {
+            color:var(--deep);
+            font-size:10px;
+            font-weight:700;
+            letter-spacing:.8px;
+            text-transform:uppercase;
+        }
+
+        .grand-total strong {
+            color:var(--burgundy);
+            font-family:'Cormorant Garamond',serif;
+            font-size:28px;
+        }
+
+        .details-grid {
+            display:grid;
+            grid-template-columns:1fr 1fr;
+            gap:14px;
+            margin-top:35px;
+        }
+
+        .detail-box {
+            padding:19px;
+            background:#FFFCF9;
+            border:1px solid var(--border);
+            min-width:0;
+        }
+
+        .detail-box small {
+            display:block;
+            color:var(--gold);
+            font-size:8px;
+            font-weight:700;
+            letter-spacing:1.5px;
+            text-transform:uppercase;
+            margin-bottom:10px;
+        }
+
+        .detail-box p {
+            color:var(--grey);
+            font-size:9px;
+            line-height:1.9;
+            overflow-wrap:anywhere;
+        }
+
+        .detail-box strong {
+            color:var(--deep);
+        }
+
+        .delivery-message {
+            margin-top:25px;
+            padding:20px;
+            background:#F7F0E7;
+            border-left:2px solid var(--gold);
+        }
+
+        .delivery-message h3 {
+            color:var(--deep);
+            font-family:'Cormorant Garamond',serif;
+            font-size:21px;
+            margin-bottom:6px;
+        }
+
+        .delivery-message p {
+            color:var(--grey);
+            font-size:9px;
+            line-height:1.9;
+        }
+
+        .confirmation-actions {
+            display:flex;
+            justify-content:center;
+            flex-wrap:wrap;
+            gap:12px;
+            margin-top:30px;
+        }
+
+        .action-button {
+            min-height:46px;
+            padding:14px 23px;
+            display:inline-flex;
+            align-items:center;
+            justify-content:center;
+            background:var(--burgundy);
+            color:white;
+            font-size:8px;
+            font-weight:700;
+            letter-spacing:1.2px;
+            text-transform:uppercase;
+            transition:background .2s;
+            border:1px solid var(--burgundy);
+        }
+
+        .action-button:hover {
+            background:var(--deep);
+        }
+
+        .action-button.secondary {
+            background:white;
+            color:var(--burgundy);
+        }
+
+        .action-button.secondary:hover {
+            background:var(--ivory);
+        }
+
+        .page-footer {
+            padding:22px 20px;
+            text-align:center;
+            color:var(--muted);
+            font-size:8px;
+            letter-spacing:.5px;
+        }
+
+        .page-footer strong {
+            color:var(--burgundy);
+            letter-spacing:1px;
+        }
+
+        .hidden {
+            display:none !important;
+        }
+
+        .message-state {
+            padding:45px 25px;
+            text-align:center;
+            background:white;
+            border:1px solid var(--border);
+        }
+
+        .message-state h2 {
+            color:var(--deep);
+            font-family:'Cormorant Garamond',serif;
+            font-size:32px;
+            font-weight:500;
+        }
+
+        .message-state p {
+            max-width:500px;
+            margin:10px auto 20px;
+            color:var(--grey);
+            font-size:10px;
+            line-height:1.9;
+            overflow-wrap:anywhere;
+        }
+
+        .message-state .action-button {
+            margin:5px;
+        }
+
+        .loading-indicator {
+            width:34px;
+            height:34px;
+            margin:0 auto 18px;
+            border:3px solid var(--ivory);
+            border-top-color:var(--burgundy);
+            border-radius:50%;
+            animation:spin .8s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform:rotate(360deg); }
+        }
+
+        @media(max-width:600px) {
+            .confirmation-header {
+                min-height:68px;
+                padding:0 17px;
+            }
+
+            .brand img {
+                width:35px;
+                height:35px;
+            }
+
+            .brand-name strong {
+                font-size:24px;
+            }
+
+            .header-link {
+                font-size:8px;
+            }
+
+            .confirmation-wrapper {
+                width:calc(100% - 24px);
+                margin:25px auto 35px;
+            }
+
+            .confirmation-hero {
+                padding:37px 20px 32px;
+            }
+
+            .confirmation-body {
+                padding:24px 19px 28px;
+            }
+
+            .reference-panel {
+                padding:14px;
+            }
+
+            .order-item {
+                grid-template-columns:55px minmax(0,1fr);
+                gap:11px;
+            }
+
+            .order-item img {
+                width:55px;
+                height:62px;
+            }
+
+            .item-price {
+                grid-column:2;
+                text-align:left;
+            }
+
+            .details-grid {
+                grid-template-columns:1fr;
+                gap:10px;
+            }
+
+            .confirmation-actions {
+                flex-direction:column;
+            }
+
+            .action-button {
+                width:100%;
+            }
+        }
+
+        @media(prefers-reduced-motion:reduce) {
+            *,*::before,*::after {
+                animation:none !important;
+                transition:none !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header class="confirmation-header">
+    <a href="index.html" class="brand">
+        <img
+            src="images/amoire-logo.jpeg"
+            alt="Amoire Luxury"
+            onerror="this.onerror=null;this.src='amoire-logo.jpeg';"
+        >
+        <div class="brand-name">
+            <strong>AMOIRE</strong>
+            <small>L U X U R Y</small>
+        </div>
+    </a>
+
+    <a href="shop.html" class="header-link">Continue Shopping →</a>
+</header>
+
+<main class="confirmation-wrapper">
+
+    <section id="loading-state" class="message-state">
+        <div class="loading-indicator"></div>
+        <h2>Retrieving Your Order</h2>
+        <p>Please wait while we securely retrieve your order details.</p>
+    </section>
+
+    <section id="error-state" class="message-state hidden">
+        <h2 id="error-title">Order Not Available</h2>
+        <p id="error-message">
+            We could not retrieve your order details.
+        </p>
+        <a href="login.html" id="signin-link" class="action-button hidden">Sign In</a>
+        <a href="account.html" class="action-button secondary">My Account</a>
+        <a href="shop.html" class="action-button secondary">Continue Shopping</a>
+    </section>
+
+    <section id="confirmation-card" class="confirmation-card hidden">
+
+        <div class="confirmation-hero">
+            <div class="success-icon">✓</div>
+            <div class="hero-eyebrow">Amoire Luxury · Order Received</div>
+            <h1>Thank You. <em>Beautifully.</em></h1>
+            <p>
+                Your order has been received and recorded.
+                We appreciate your choice and look forward to delivering
+                your Amoire experience.
+            </p>
+        </div>
+
+        <div class="confirmation-body">
+
+            <div class="reference-panel">
+                <div>
+                    <small>Order Reference</small>
+                    <strong id="order-reference">—</strong>
+                </div>
+                <span class="reference-status" id="order-status">Pending</span>
+            </div>
+
+            <div class="section-heading">
+                <small>Your Selection</small>
+                <h2>Order Details</h2>
+            </div>
+
+            <div class="order-items" id="confirmation-items"></div>
+
+            <div class="price-breakdown">
+                <div class="price-row">
+                    <span>Subtotal</span>
+                    <strong id="confirmation-subtotal">₦0</strong>
+                </div>
+
+                <div class="price-row">
+                    <span>Delivery</span>
+                    <strong id="confirmation-delivery">—</strong>
+                </div>
+
+                <div class="grand-total">
+                    <span>Order Total</span>
+                    <strong id="confirmation-total">₦0</strong>
+                </div>
+            </div>
+
+            <div class="details-grid">
+
+                <div class="detail-box">
+                    <small>Customer Information</small>
+                    <p id="customer-information"></p>
+                </div>
+
+                <div class="detail-box">
+                    <small>Delivery Address</small>
+                    <p id="delivery-information"></p>
+                </div>
+
+                <div class="detail-box">
+                    <small>Payment Preference</small>
+                    <p id="payment-information"></p>
+                </div>
+
+                <div class="detail-box">
+                    <small>Payment Status</small>
+                    <p id="payment-status"></p>
+                </div>
+
+                <div class="detail-box">
+                    <small>Order Date</small>
+                    <p id="order-date"></p>
+                </div>
+
+            </div>
+
+            <div class="delivery-message">
+                <h3>What Happens Next?</h3>
+                <p>
+                    Our team will review your order and contact you with
+                    delivery arrangements and any outstanding information.
+                    Please note that selecting a payment preference does not
+                    mean that payment has been completed. Payment confirmation
+                    will be reflected separately once verified.
+                </p>
+            </div>
+
+            <div class="confirmation-actions">
+                <a href="shop.html" class="action-button">Continue Shopping →</a>
+                <a href="account.html" class="action-button secondary">View My Account</a>
+                <a href="index.html" class="action-button secondary">Return Home</a>
+            </div>
+
+        </div>
+    </section>
+
+</main>
+
+<footer class="page-footer">
+    © <span id="current-year"></span>
+    <strong>AMOIRE LUXURY</strong>
+    · Elegance in Every Detail.
+</footer>
+
+<script>
+/* =========================================
+   AMOIRE LUXURY
+   DATABASE-VERIFIED ORDER CONFIRMATION
+========================================= */
+
+const SUPABASE_URL = "https://dnaonlfkleawalmxjmjk.supabase.co";
+const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_M2dTUO1VVp7to3b2Jdat_Q_aKSYAFoQ";
+
+const CONFIRMATION_KEY = "amoireConfirmedOrder";
+
+const supabaseClient = window.supabase.createClient(
+    SUPABASE_URL,
+    SUPABASE_PUBLISHABLE_KEY
+);
+
+const PRODUCT_IMAGES = {
+    "Black Luxury Fashion Sneakers": "images/black-sneakers.jpeg",
+    "Elegant Ladies Corporate Wear": "images/office-wear.jpeg",
+    "Luxury Ladies Tote Bag": "images/luxury-tote-bag.jpeg"
+};
+
+const loadingState = document.getElementById("loading-state");
+const errorState = document.getElementById("error-state");
+const confirmationCard = document.getElementById("confirmation-card");
+
+document.getElementById("current-year").textContent =
+    new Date().getFullYear();
+
+/* BASIC HELPERS */
+
+function formatPrice(amount) {
+    const value = Number(amount);
+
+    if (!Number.isFinite(value)) {
+        return "Not available";
+    }
+
+    return new Intl.NumberFormat("en-NG", {
+        style: "currency",
+        currency: "NGN",
+        maximumFractionDigits: 0
+    }).format(value);
+}
+
+function safeText(value) {
+    return value === null || value === undefined
+        ? ""
+        : String(value);
+}
+
+function hideAllStates() {
+    loadingState.classList.add("hidden");
+    errorState.classList.add("hidden");
+    confirmationCard.classList.add("hidden");
+}
+
+function showError(title, message, needsSignIn = false) {
+    hideAllStates();
+
+    document.getElementById("error-title").textContent = title;
+    document.getElementById("error-message").textContent = message;
+
+    document.getElementById("signin-link").classList.toggle(
+        "hidden",
+        !needsSignIn
+    );
+
+    errorState.classList.remove("hidden");
+}
+
+/*
+    The order UUID is saved by checkout as:
+    amoireConfirmedOrder.reference
+
+    The URL parameter is also supported:
+    order-confirmation.html?order=UUID
+*/
+
+function getOrderReference() {
+    const url = new URL(window.location.href);
+    const urlReference = url.searchParams.get("order");
+
+    if (urlReference) {
+        return urlReference.trim();
+    }
+
+    try {
+        const saved = JSON.parse(
+            localStorage.getItem(CONFIRMATION_KEY) || "null"
+        );
+
+        if (
+            saved &&
+            saved.confirmed === true &&
+            typeof saved.reference === "string"
+        ) {
+            return saved.reference.trim();
+        }
+
+    } catch (error) {
+        console.warn("Local confirmation record could not be read.");
+    }
+
+    return null;
+}
+
+function isValidUUID(value) {
+    return typeof value === "string" &&
+        /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(value);
+}
+
+/* FORMAT DATABASE STATUS VALUES */
+
+function formatOrderStatus(status) {
+    const value = safeText(status).trim().toLowerCase();
+
+    const labels = {
+        pending: "Pending",
+        processing: "Processing",
+        confirmed: "Confirmed",
+        shipped: "Shipped",
+        delivered: "Delivered",
+        cancelled: "Cancelled"
+    };
+
+    return labels[value] || (value
+        ? value.replace(/[-_]/g, " ").replace(/\b\w/g, char => char.toUpperCase())
+        : "Pending");
+}
+
+function formatPaymentStatus(status) {
+    const value = safeText(status).trim().toLowerCase();
+
+    const labels = {
+        pending: "Payment Pending",
+        paid: "Paid",
+        failed: "Payment Failed",
+        refunded: "Refunded",
+        partially_refunded: "Partially Refunded"
+    };
+
+    return labels[value] || (value
+        ? value.replace(/[-_]/g, " ").replace(/\b\w/g, char => char.toUpperCase())
+        : "Not available");
+}
+
+function formatPaymentMethod(method) {
+    const value = safeText(method).trim().toLowerCase();
+
+    if (value === "bank-transfer") {
+        return "Bank Transfer";
+    }
+
+    if (value === "card") {
+        return "Card Payment";
+    }
+
+    return "Not available";
+}
+
+/* BUILD PRODUCT ROWS FROM DATABASE RECORDS */
+
+function addOrderItem(item) {
+    const row = document.createElement("div");
+    row.className = "order-item";
+
+    const nameText = safeText(item.product_name) || "Amoire Product";
+
+    const image = document.createElement("img");
+    image.src = PRODUCT_IMAGES[nameText] || "images/amoire-logo.jpeg";
+    image.alt = nameText;
+
+    image.onerror = function() {
+        this.onerror = null;
+        this.src = "images/amoire-logo.jpeg";
+        this.style.objectFit = "contain";
+    };
+
+    const details = document.createElement("div");
+    details.className = "item-details";
+
+    const name = document.createElement("h3");
+    name.textContent = nameText;
+
+    const quantity = document.createElement("p");
+    quantity.textContent = "Quantity: " + safeText(item.quantity);
+
+    const unitPrice = document.createElement("p");
+    unitPrice.textContent =
+        "Unit Price: " + formatPrice(item.unit_price);
+
+    details.append(name, quantity, unitPrice);
+
+    if (item.selected_size) {
+        const size = document.createElement("p");
+        size.textContent = "Size: " + safeText(item.selected_size);
+        details.appendChild(size);
+    }
+
+    if (item.selected_colour) {
+        const colour = document.createElement("p");
+        colour.textContent = "Colour: " + safeText(item.selected_colour);
+        details.appendChild(colour);
+    }
+
+    const price = document.createElement("div");
+    price.className = "item-price";
+    price.textContent = formatPrice(item.line_total);
+
+    row.append(image, details, price);
+
+    document.getElementById("confirmation-items").appendChild(row);
+}
+
+/* DISPLAY CUSTOMER DETAILS */
+
+function displayCustomer(order) {
+    const customerInformation =
+        document.getElementById("customer-information");
+
+    customerInformation.replaceChildren();
+
+    const name = document.createElement("strong");
+    name.textContent = safeText(order.customer_name) || "Customer";
+
+    const email = document.createElement("span");
+    email.textContent = safeText(order.customer_email);
+
+    const phone = document.createElement("span");
+    phone.textContent = safeText(order.customer_phone);
+
+    customerInformation.append(
+        name,
+        document.createElement("br"),
+        email,
+        document.createElement("br"),
+        phone
+    );
+}
+
+/* DISPLAY DATABASE ORDER */
+
+function displayConfirmation(order, items) {
+    hideAllStates();
+
+    confirmationCard.classList.remove("hidden");
+
+    document.getElementById("order-reference").textContent =
+        safeText(order.id);
+
+    document.getElementById("order-status").textContent =
+        formatOrderStatus(order.order_status);
+
+    const itemsContainer = document.getElementById("confirmation-items");
+    itemsContainer.replaceChildren();
+
+    items.forEach(addOrderItem);
+
+    document.getElementById("confirmation-subtotal").textContent =
+        formatPrice(order.subtotal);
+
+    document.getElementById("confirmation-delivery").textContent =
+        formatPrice(order.delivery_fee);
+
+    document.getElementById("confirmation-total").textContent =
+        formatPrice(order.total);
+
+    displayCustomer(order);
+
+    const addressParts = [
+        safeText(order.delivery_address).trim(),
+        safeText(order.delivery_city).trim(),
+        safeText(order.delivery_state).trim()
+    ].filter(Boolean);
+
+    document.getElementById("delivery-information").textContent =
+        addressParts.join(", ") || "Not available";
+
+    document.getElementById("payment-information").textContent =
+        formatPaymentMethod(order.payment_method);
+
+    document.getElementById("payment-status").textContent =
+        formatPaymentStatus(order.payment_status);
+
+    const date = order.created_at
+        ? new Date(order.created_at)
+        : null;
+
+    document.getElementById("order-date").textContent =
+        date && !Number.isNaN(date.getTime())
+            ? date.toLocaleString("en-NG", {
+                dateStyle: "medium",
+                timeStyle: "short"
+            })
+            : "Not available";
+}
+
+/* RETRIEVE AND VERIFY THE ORDER */
+
+async function loadOrderConfirmation() {
+    const reference = getOrderReference();
+
+    if (!reference || !isValidUUID(reference)) {
+        showError(
+            "No Order Reference Found",
+            "We could not find a valid order reference in this browser. If you recently placed an order, sign in to your account and check your order history."
+        );
+        return;
+    }
+
+    let user;
+
+    try {
+        const { data, error } = await supabaseClient.auth.getUser();
+
+        if (error) {
+            throw error;
+        }
+
+        user = data.user;
+
+    } catch (error) {
+        console.error("Customer authentication check failed:", error);
+
+        showError(
+            "Sign In Required",
+            "Please sign in to the Amoire account used to place this order so we can verify and retrieve your confirmation.",
+            true
+        );
+
+        return;
+    }
+
+    if (!user) {
+        showError(
+            "Sign In Required",
+            "Please sign in to the Amoire account used to place this order so we can verify and retrieve your confirmation.",
+            true
+        );
+        return;
+    }
+
+    try {
+        /*
+            Fetch the order using both its UUID and the
+            authenticated customer's user ID.
+
+            This prevents another signed-in customer from
+            viewing an order they do not own.
+        */
+
+        const { data: order, error: orderError } = await supabaseClient
+            .from("orders")
+            .select(`
+                id,
+                user_id,
+                customer_name,
+                customer_email,
+                customer_phone,
+                delivery_address,
+                delivery_city,
+                delivery_state,
+                payment_method,
+                payment_status,
+                order_status,
+                subtotal,
+                delivery_fee,
+                total,
+                created_at
+            `)
+            .eq("id", reference)
+            .eq("user_id", user.id)
+            .maybeSingle();
+
+        if (orderError) {
+            console.error("Order retrieval error:", orderError);
+
+            throw new Error(
+                "We could not retrieve your order from the database. Please try again from your account."
+            );
+        }
+
+        if (!order) {
+            showError(
+                "Order Not Found",
+                "We could not find an order matching this reference under the signed-in account. Please check that you are using the same account used during checkout."
+            );
+            return;
+        }
+
+        /*
+            Retrieve the individual order items.
+            Prices and line totals come from the database.
+        */
+
+        const { data: items, error: itemsError } = await supabaseClient
+            .from("order_items")
+            .select(`
+                product_name,
+                product_image,
+                quantity,
+                unit_price,
+                line_total,
+                selected_size,
+                selected_colour
+            `)
+            .eq("order_id", order.id);
+
+        if (itemsError) {
+            console.error("Order items retrieval error:", itemsError);
+
+            throw new Error(
+                "Your order was found, but we could not retrieve its product details. Please visit your account or try again."
+            );
+        }
+
+        if (!Array.isArray(items) || items.length === 0) {
+            throw new Error(
+                "Your order was found, but its product details are not currently available. Please contact Amoire support."
+            );
+        }
+
+        displayConfirmation(order, items);
+
+    } catch (error) {
+        console.error("Order confirmation error:", error);
+
+        showError(
+            "Unable to Load Order",
+            error.message ||
+            "Something went wrong while retrieving your order. Please try again from your account."
+        );
+    }
+}
+
+/* INITIALISE */
+
+loadOrderConfirmation();
+
+</script>
+
+</body>
+</html>

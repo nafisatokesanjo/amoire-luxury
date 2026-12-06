@@ -1,0 +1,1486 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Shopping Bag | Amoire Luxury</title>
+<meta name="description" content="Review your selected Amoire Luxury pieces and continue to checkout.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --cream:#FFF9F2;
+    --ivory:#F8F1E8;
+    --burgundy:#76243B;
+    --dark-burgundy:#511629;
+    --deep-burgundy:#32151F;
+    --gold:#C9A45C;
+    --light-gold:#E5D2A9;
+    --dark:#242020;
+    --grey:#77716D;
+    --muted:#9A918B;
+    --light-border:#E9E0D7;
+    --white:#FFFFFF;
+    --soft-border:#F0EAE4;
+}
+
+* {
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html { scroll-behavior:smooth; }
+
+body {
+    background:var(--cream);
+    color:var(--dark);
+    font-family:'Montserrat',sans-serif;
+    font-size:12px;
+    line-height:1.65;
+}
+
+a { text-decoration:none; color:inherit; }
+button { font:inherit; }
+
+/* HEADER */
+
+.site-header {
+    background:var(--cream);
+    border-bottom:1px solid var(--light-border);
+    position:sticky;
+    top:0;
+    z-index:1000;
+}
+
+.header-inner {
+    width:min(1200px,92%);
+    min-height:70px;
+    margin:auto;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:20px;
+}
+
+.brand {
+    display:flex;
+    align-items:center;
+    gap:9px;
+    flex-shrink:0;
+}
+
+.brand img {
+    width:40px;
+    height:40px;
+    object-fit:contain;
+}
+
+.brand-name {
+    font-family:'Cormorant Garamond',serif;
+    font-size:25px;
+    font-weight:700;
+    letter-spacing:1.4px;
+    color:var(--burgundy);
+}
+
+.main-nav {
+    display:flex;
+    align-items:center;
+    gap:25px;
+}
+
+.main-nav a {
+    font-size:9px;
+    font-weight:600;
+    letter-spacing:1px;
+    text-transform:uppercase;
+    white-space:nowrap;
+    transition:color .2s;
+}
+
+.main-nav a:hover { color:var(--burgundy); }
+
+.header-action {
+    border:1px solid var(--burgundy);
+    padding:9px 14px;
+    color:var(--burgundy);
+    font-size:9px;
+    font-weight:700;
+    letter-spacing:.8px;
+    text-transform:uppercase;
+    white-space:nowrap;
+    transition:.2s;
+}
+
+.header-action:hover {
+    background:var(--burgundy);
+    color:white;
+}
+
+/* PAGE */
+
+.cart-section {
+    width:min(1120px,91%);
+    margin:43px auto 75px;
+}
+
+.page-heading {
+    text-align:center;
+    margin-bottom:31px;
+}
+
+.eyebrow {
+    color:var(--gold);
+    font-size:9px;
+    font-weight:700;
+    letter-spacing:3px;
+    text-transform:uppercase;
+}
+
+.page-heading h1 {
+    font-family:'Cormorant Garamond',serif;
+    font-size:clamp(36px,5vw,47px);
+    font-weight:600;
+    line-height:1.05;
+    color:var(--deep-burgundy);
+}
+
+.page-heading p {
+    color:var(--grey);
+    font-size:10px;
+    margin-top:8px;
+}
+
+/* CART LAYOUT */
+
+.cart-container {
+    display:grid;
+    grid-template-columns:minmax(0,1fr) 315px;
+    align-items:start;
+    gap:25px;
+}
+
+.cart-items {
+    display:flex;
+    flex-direction:column;
+    gap:12px;
+    min-width:0;
+}
+
+.cart-item {
+    background:white;
+    border:1px solid var(--soft-border);
+    display:grid;
+    grid-template-columns:105px minmax(0,1fr) auto;
+    gap:17px;
+    align-items:center;
+    padding:14px;
+    transition:border-color .2s;
+}
+
+.cart-item:hover { border-color:var(--light-gold); }
+
+.cart-item-image {
+    width:105px;
+    height:112px;
+    background:var(--ivory);
+    overflow:hidden;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+}
+
+.cart-item-image img {
+    width:100%;
+    height:100%;
+    object-fit:contain;
+    mix-blend-mode:multiply;
+}
+
+.cart-item-info { min-width:0; }
+
+.cart-item-info h3 {
+    font-family:'Cormorant Garamond',serif;
+    font-size:22px;
+    line-height:1.2;
+    font-weight:600;
+    color:var(--deep-burgundy);
+}
+
+.item-option {
+    color:var(--grey);
+    font-size:9px;
+    margin-top:3px;
+}
+
+.item-price {
+    color:var(--burgundy);
+    font-size:12px;
+    font-weight:700;
+    margin-top:8px;
+}
+
+.item-subtotal {
+    color:var(--muted);
+    font-size:9px;
+    margin-top:3px;
+}
+
+.cart-item-actions {
+    display:flex;
+    flex-direction:column;
+    align-items:flex-end;
+    gap:11px;
+}
+
+.quantity-control {
+    height:32px;
+    display:flex;
+    align-items:center;
+    border:1px solid var(--light-border);
+}
+
+.quantity-control button {
+    width:30px;
+    height:30px;
+    border:0;
+    background:transparent;
+    color:var(--burgundy);
+    font-size:16px;
+    cursor:pointer;
+    transition:background .2s;
+}
+
+.quantity-control button:hover:not(:disabled) {
+    background:var(--ivory);
+}
+
+.quantity-control button:disabled {
+    opacity:.35;
+    cursor:not-allowed;
+}
+
+.quantity-control span {
+    min-width:25px;
+    text-align:center;
+    font-size:10px;
+    font-weight:600;
+}
+
+.remove-item {
+    background:none;
+    border:none;
+    color:var(--muted);
+    font-size:8px;
+    font-weight:600;
+    text-transform:uppercase;
+    letter-spacing:1px;
+    cursor:pointer;
+    transition:color .2s;
+}
+
+.remove-item:hover { color:var(--burgundy); }
+
+/* EMPTY CART */
+
+.empty-cart {
+    background:white;
+    border:1px solid var(--soft-border);
+    padding:55px 20px;
+    text-align:center;
+}
+
+.empty-cart-icon {
+    width:48px;
+    height:48px;
+    margin:0 auto 14px;
+    border:1px solid var(--light-border);
+    border-radius:50%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    color:var(--burgundy);
+    font-size:20px;
+}
+
+.empty-cart h2 {
+    font-family:'Cormorant Garamond',serif;
+    font-size:30px;
+    font-weight:600;
+    color:var(--deep-burgundy);
+}
+
+.empty-cart p {
+    font-size:10px;
+    color:var(--grey);
+    margin:8px 0 20px;
+}
+
+.primary-button {
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    padding:12px 22px;
+    background:var(--burgundy);
+    color:white;
+    border:1px solid var(--burgundy);
+    font-size:9px;
+    font-weight:700;
+    letter-spacing:1px;
+    text-transform:uppercase;
+    transition:.2s;
+}
+
+.primary-button:hover { background:var(--dark-burgundy); }
+
+/* SUMMARY */
+
+.cart-summary {
+    background:white;
+    border:1px solid var(--soft-border);
+    padding:22px;
+    position:sticky;
+    top:92px;
+}
+
+.summary-heading {
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:10px;
+    padding-bottom:13px;
+    border-bottom:1px solid var(--light-border);
+}
+
+.summary-heading h2 {
+    font-family:'Cormorant Garamond',serif;
+    font-size:26px;
+    font-weight:600;
+    color:var(--deep-burgundy);
+}
+
+.summary-count {
+    color:var(--muted);
+    font-size:9px;
+}
+
+.summary-row {
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:10px;
+    margin-top:15px;
+    font-size:10px;
+    color:var(--grey);
+}
+
+.summary-row strong {
+    color:var(--dark);
+    font-weight:600;
+    text-align:right;
+}
+
+.summary-total {
+    border-top:1px solid var(--light-border);
+    margin-top:18px;
+    padding-top:15px;
+}
+
+.summary-total span {
+    color:var(--deep-burgundy);
+    font-weight:700;
+}
+
+.summary-total strong {
+    color:var(--burgundy);
+    font-size:17px;
+}
+
+.delivery-note {
+    font-size:8px;
+    line-height:1.8;
+    color:var(--muted);
+    margin-top:10px;
+}
+
+.checkout-button {
+    width:100%;
+    min-height:45px;
+    margin-top:20px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    background:var(--burgundy);
+    border:1px solid var(--burgundy);
+    color:white;
+    font-size:9px;
+    font-weight:700;
+    letter-spacing:1px;
+    text-transform:uppercase;
+    transition:.2s;
+}
+
+.checkout-button:hover:not(.disabled) {
+    background:var(--dark-burgundy);
+}
+
+.checkout-button.disabled {
+    background:#C9BFC0;
+    border-color:#C9BFC0;
+    pointer-events:none;
+    cursor:not-allowed;
+}
+
+.continue-shopping {
+    display:block;
+    text-align:center;
+    color:var(--burgundy);
+    font-size:9px;
+    font-weight:700;
+    letter-spacing:1px;
+    text-transform:uppercase;
+    margin-top:16px;
+}
+
+.continue-shopping:hover { color:var(--dark-burgundy); }
+
+.shopping-assurance {
+    margin-top:15px;
+    padding-top:14px;
+    border-top:1px solid var(--soft-border);
+    display:flex;
+    flex-direction:column;
+    gap:8px;
+}
+
+.assurance-item {
+    display:flex;
+    align-items:center;
+    gap:8px;
+    color:var(--muted);
+    font-size:8px;
+}
+
+.assurance-symbol {
+    color:var(--gold);
+    font-size:13px;
+}
+
+/* FOOTER */
+
+.site-footer {
+    background:var(--deep-burgundy);
+    padding:25px 5%;
+    text-align:center;
+    color:white;
+}
+
+.site-footer p {
+    font-size:8px;
+    color:rgba(255,255,255,.75);
+    letter-spacing:.5px;
+}
+
+.site-footer span { color:var(--light-gold); }
+
+/* FLOATING BASKET */
+
+#floating-basket {
+    position:fixed;
+    width:65px;
+    height:65px;
+    right:22px;
+    bottom:25px;
+    border-radius:50%;
+    background:var(--burgundy);
+    color:white;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    z-index:999999;
+    box-shadow:0 7px 24px rgba(50,21,31,.25);
+    cursor:grab;
+    touch-action:none;
+    user-select:none;
+    -webkit-user-select:none;
+    transition:background .2s,box-shadow .2s;
+}
+
+#floating-basket:hover { background:var(--dark-burgundy); }
+
+#floating-basket.dragging {
+    cursor:grabbing;
+    transition:none!important;
+}
+
+#floating-basket svg {
+    width:27px;
+    height:27px;
+    pointer-events:none;
+}
+
+#basket-count {
+    position:absolute;
+    top:-3px;
+    right:-3px;
+    min-width:21px;
+    height:21px;
+    padding:0 5px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    background:var(--gold);
+    color:var(--deep-burgundy);
+    border:2px solid var(--cream);
+    border-radius:50px;
+    font-size:9px;
+    font-weight:700;
+    pointer-events:none;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:850px) {
+    .cart-container {
+        grid-template-columns:1fr;
+        gap:20px;
+    }
+
+    .cart-summary { position:static; }
+}
+
+@media(max-width:600px) {
+    .header-inner {
+        min-height:65px;
+        width:94%;
+    }
+
+    .brand img {
+        width:34px;
+        height:34px;
+    }
+
+    .brand-name { font-size:21px; }
+
+    .main-nav { gap:12px; }
+
+    .main-nav a {
+        font-size:8px;
+        letter-spacing:.5px;
+    }
+
+    .header-action { display:none; }
+
+    .cart-section {
+        width:92%;
+        margin:33px auto 50px;
+    }
+
+    .page-heading { margin-bottom:24px; }
+
+    .cart-item {
+        grid-template-columns:76px minmax(0,1fr) auto;
+        gap:10px;
+        padding:10px;
+    }
+
+    .cart-item-image {
+        width:76px;
+        height:90px;
+    }
+
+    .cart-item-info h3 { font-size:17px; }
+
+    .cart-item-actions { gap:10px; }
+
+    .quantity-control { height:29px; }
+
+    .quantity-control button {
+        width:25px;
+        height:27px;
+    }
+
+    .quantity-control span { min-width:21px; }
+
+    .cart-summary { padding:19px; }
+
+    #floating-basket {
+        width:58px;
+        height:58px;
+        right:15px;
+        bottom:18px;
+    }
+}
+
+@media(max-width:380px) {
+    .main-nav { gap:8px; }
+    .main-nav a { font-size:7px; }
+
+    .cart-item {
+        grid-template-columns:65px minmax(0,1fr) auto;
+        gap:8px;
+    }
+
+    .cart-item-image {
+        width:65px;
+        height:80px;
+    }
+
+    .cart-item-info h3 { font-size:15px; }
+
+    .quantity-control button { width:22px; }
+    .remove-item { font-size:7px; }
+}
+
+@media(prefers-reduced-motion:reduce) {
+    *,*::before,*::after {
+        scroll-behavior:auto!important;
+        transition:none!important;
+        animation:none!important;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header class="site-header">
+    <div class="header-inner">
+
+        <a href="index.html" class="brand" aria-label="Amoire Luxury homepage">
+            <img
+                src="images/amoire-logo.jpeg"
+                alt="Amoire Luxury Logo"
+                onerror="this.style.display='none'"
+            >
+            <span class="brand-name">AMOIRE</span>
+        </a>
+
+        <nav class="main-nav" aria-label="Main navigation">
+            <a href="index.html">Home</a>
+            <a href="shop.html">Shop</a>
+            <a href="index.html#collections">Collections</a>
+            <a href="index.html#contact">Contact</a>
+        </nav>
+
+        <a href="shop.html" class="header-action">Continue Shopping</a>
+
+    </div>
+</header>
+
+<main class="cart-section">
+
+    <div class="page-heading">
+        <span class="eyebrow">Your Selection</span>
+        <h1>My Shopping Bag</h1>
+        <p>Review your selected pieces before proceeding to checkout.</p>
+    </div>
+
+    <div class="cart-container">
+
+        <section
+            class="cart-items"
+            id="cart-items"
+            aria-label="Shopping bag items"
+        ></section>
+
+        <aside class="cart-summary">
+
+            <div class="summary-heading">
+                <h2>Order Summary</h2>
+                <span class="summary-count" id="summary-count">0 items</span>
+            </div>
+
+            <div class="summary-row">
+                <span>Subtotal</span>
+                <strong id="cart-subtotal">₦0</strong>
+            </div>
+
+            <div class="summary-row">
+                <span>Delivery</span>
+                <strong>Calculated at checkout</strong>
+            </div>
+
+            <div class="summary-row summary-total">
+                <span>Subtotal Before Delivery</span>
+                <strong id="cart-total">₦0</strong>
+            </div>
+
+            <p class="delivery-note">
+                This amount excludes delivery charges. Your delivery fee
+                and final order total will be calculated at checkout
+                based on your delivery location.
+            </p>
+
+            <a
+                href="checkout.html"
+                class="checkout-button disabled"
+                id="checkout-button"
+                aria-disabled="true"
+                tabindex="-1"
+            >
+                Proceed to Checkout
+            </a>
+
+            <a href="shop.html" class="continue-shopping">
+                Continue Shopping
+            </a>
+
+            <div class="shopping-assurance">
+                <div class="assurance-item">
+                    <span class="assurance-symbol">◇</span>
+                    <span>Carefully selected pieces</span>
+                </div>
+
+                <div class="assurance-item">
+                    <span class="assurance-symbol">◇</span>
+                    <span>Delivery details confirmed before finalisation</span>
+                </div>
+            </div>
+
+        </aside>
+
+    </div>
+
+</main>
+
+<a href="cart.html" id="floating-basket" aria-label="View shopping bag">
+
+    <svg viewBox="0 0 24 24" fill="none"
+         stroke="currentColor" stroke-width="1.6"
+         stroke-linecap="round" stroke-linejoin="round"
+         aria-hidden="true">
+        <path d="M5 8h14l1 13H4L5 8Z"></path>
+        <path d="M9 8a3 3 0 0 1 6 0"></path>
+    </svg>
+
+    <span id="basket-count" aria-live="polite">0</span>
+</a>
+
+<footer class="site-footer">
+    <p>
+        © <span id="current-year"></span>
+        <span>AMOIRE LUXURY</span>.
+        Elegance in Every Detail.
+    </p>
+</footer>
+
+<script>
+/* =========================================
+   AMOIRE LUXURY CART
+========================================= */
+
+const CART_KEY = "amoireCart";
+const BASKET_POSITION_KEY = "amoireBasketPosition";
+const MAX_QUANTITY = 999;
+
+/* =========================================
+   PRODUCT CATALOGUE
+
+   These slugs match the products in Supabase.
+   Checkout remains responsible for verifying
+   prices against the database.
+========================================= */
+
+const PRODUCT_CATALOGUE = {
+    "black-luxury-fashion-sneakers": {
+        name: "Black Luxury Fashion Sneakers",
+        price: 45000,
+        image: "images/black-sneakers.jpeg"
+    },
+
+    "elegant-ladies-corporate-wear": {
+        name: "Elegant Ladies Corporate Wear",
+        price: 65000,
+        image: "images/office-wear.jpeg"
+    },
+
+    "luxury-ladies-tote-bag": {
+        name: "Luxury Ladies Tote Bag",
+        price: 55000,
+        image: "images/luxury-tote-bag.jpeg"
+    }
+};
+
+/* =========================================
+   PRODUCT IDENTIFICATION
+========================================= */
+
+function identifyProduct(item) {
+    if (!item || typeof item !== "object") return null;
+
+    const suppliedSlug = String(item.slug || "").trim().toLowerCase();
+
+    if (PRODUCT_CATALOGUE[suppliedSlug]) {
+        return suppliedSlug;
+    }
+
+    const name = String(item.name || "").trim().toLowerCase();
+
+    const nameToSlug = {
+        "black luxury fashion sneakers":
+            "black-luxury-fashion-sneakers",
+
+        "elegant ladies corporate wear":
+            "elegant-ladies-corporate-wear",
+
+        "luxury ladies tote bag":
+            "luxury-ladies-tote-bag"
+    };
+
+    return nameToSlug[name] || null;
+}
+
+/* =========================================
+   CART NORMALISATION
+
+   Supports older cart records that do not
+   contain product slugs.
+
+   Identical product selections are combined.
+   Different sneaker sizes or colours remain
+   separate cart entries.
+========================================= */
+
+function normaliseCart(cart) {
+    if (!Array.isArray(cart)) return [];
+
+    const normalised = [];
+
+    cart.forEach(item => {
+        if (!item || typeof item !== "object") return;
+
+        const slug = identifyProduct(item);
+
+        // Ignore products that cannot be identified
+        // against the current Amoire catalogue.
+        if (!slug) {
+            console.warn("Unrecognised cart product was skipped:", item);
+            return;
+        }
+
+        const product = PRODUCT_CATALOGUE[slug];
+
+        const rawQuantity = Number(item.quantity);
+
+        const quantity = Number.isFinite(rawQuantity)
+            ? Math.min(MAX_QUANTITY, Math.max(1, Math.floor(rawQuantity)))
+            : 1;
+
+        const size = item.size
+            ? String(item.size).trim()
+            : "";
+
+        const colour = item.colour
+            ? String(item.colour).trim()
+            : "";
+
+        const normalisedItem = {
+            slug: slug,
+            name: product.name,
+            price: product.price,
+            quantity: quantity
+        };
+
+        if (size) normalisedItem.size = size;
+        if (colour) normalisedItem.colour = colour;
+
+        const existing = normalised.find(existingItem =>
+            existingItem.slug === slug &&
+            String(existingItem.size || "").toLowerCase() === size.toLowerCase() &&
+            String(existingItem.colour || "").toLowerCase() === colour.toLowerCase()
+        );
+
+        if (existing) {
+            existing.quantity = Math.min(
+                MAX_QUANTITY,
+                existing.quantity + quantity
+            );
+        } else {
+            normalised.push(normalisedItem);
+        }
+    });
+
+    return normalised;
+}
+
+/* =========================================
+   CART STORAGE
+========================================= */
+
+function getCart() {
+    try {
+        const stored = JSON.parse(
+            localStorage.getItem(CART_KEY) || "[]"
+        );
+
+        return normaliseCart(stored);
+
+    } catch (error) {
+        console.error("Unable to read shopping bag:", error);
+        return [];
+    }
+}
+
+function saveCart(cart) {
+    try {
+        const cleanCart = normaliseCart(cart);
+
+        localStorage.setItem(
+            CART_KEY,
+            JSON.stringify(cleanCart)
+        );
+
+        return true;
+
+    } catch (error) {
+        console.error("Unable to save shopping bag:", error);
+
+        alert("Unable to update your shopping bag. Please try again.");
+
+        return false;
+    }
+}
+
+/* =========================================
+   FORMATTING AND VALIDATION
+========================================= */
+
+function formatPrice(amount) {
+    return new Intl.NumberFormat("en-NG", {
+        style: "currency",
+        currency: "NGN",
+        maximumFractionDigits: 0
+    }).format(amount);
+}
+
+function validQuantity(value) {
+    const quantity = Number(value);
+
+    if (!Number.isFinite(quantity)) return 1;
+
+    return Math.min(
+        MAX_QUANTITY,
+        Math.max(1, Math.floor(quantity))
+    );
+}
+
+/* =========================================
+   CART COUNTS
+========================================= */
+
+function updateCartCount(cart = getCart()) {
+    const count = cart.reduce(
+        (total, item) => total + validQuantity(item.quantity),
+        0
+    );
+
+    document.getElementById("basket-count").textContent = count;
+
+    document.getElementById("summary-count").textContent =
+        count + (count === 1 ? " item" : " items");
+}
+
+/* =========================================
+   CHECKOUT BUTTON
+========================================= */
+
+function setCheckoutState(active) {
+    const button = document.getElementById("checkout-button");
+
+    if (active) {
+        button.href = "checkout.html";
+        button.classList.remove("disabled");
+        button.setAttribute("aria-disabled", "false");
+        button.removeAttribute("tabindex");
+    } else {
+        button.removeAttribute("href");
+        button.classList.add("disabled");
+        button.setAttribute("aria-disabled", "true");
+        button.setAttribute("tabindex", "-1");
+    }
+}
+
+/* =========================================
+   CART RENDERING
+========================================= */
+
+function displayCart() {
+    const container = document.getElementById("cart-items");
+
+    let cart = getCart();
+
+    // Save the migrated and normalised cart.
+    try {
+        localStorage.setItem(CART_KEY, JSON.stringify(cart));
+    } catch (error) {
+        console.warn("Cart migration could not be saved:", error);
+    }
+
+    container.replaceChildren();
+
+    let subtotal = 0;
+
+    if (cart.length === 0) {
+        container.innerHTML = `
+            <div class="empty-cart">
+                <div class="empty-cart-icon">◇</div>
+                <h2>Your bag is waiting</h2>
+                <p>You haven't added any pieces to your shopping bag yet.</p>
+                <a href="shop.html" class="primary-button">
+                    Explore Collection
+                </a>
+            </div>
+        `;
+
+        document.getElementById("cart-subtotal").textContent =
+            formatPrice(0);
+
+        document.getElementById("cart-total").textContent =
+            formatPrice(0);
+
+        setCheckoutState(false);
+        updateCartCount(cart);
+
+        return;
+    }
+
+    cart.forEach((item, index) => {
+        const product = PRODUCT_CATALOGUE[item.slug];
+
+        if (!product) return;
+
+        const name = product.name;
+        const price = product.price;
+        const quantity = validQuantity(item.quantity);
+        const itemSubtotal = price * quantity;
+
+        subtotal += itemSubtotal;
+
+        const article = document.createElement("article");
+        article.className = "cart-item";
+
+        /* PRODUCT IMAGE */
+
+        const imageBox = document.createElement("div");
+        imageBox.className = "cart-item-image";
+
+        const image = document.createElement("img");
+        image.src = product.image;
+        image.alt = name;
+        image.loading = "lazy";
+
+        image.onerror = function() {
+            this.onerror = null;
+            this.src = "images/amoire-logo.jpeg";
+            this.style.objectFit = "contain";
+        };
+
+        imageBox.appendChild(image);
+
+        /* PRODUCT INFORMATION */
+
+        const info = document.createElement("div");
+        info.className = "cart-item-info";
+
+        const heading = document.createElement("h3");
+        heading.textContent = name;
+
+        info.appendChild(heading);
+
+        if (item.size) {
+            const size = document.createElement("p");
+            size.className = "item-option";
+            size.textContent = "Size: " + item.size;
+            info.appendChild(size);
+        }
+
+        if (item.colour) {
+            const colour = document.createElement("p");
+            colour.className = "item-option";
+            colour.textContent = "Colour: " + item.colour;
+            info.appendChild(colour);
+        }
+
+        const priceLabel = document.createElement("p");
+        priceLabel.className = "item-price";
+        priceLabel.textContent = formatPrice(price);
+
+        info.appendChild(priceLabel);
+
+        const subtotalLabel = document.createElement("p");
+        subtotalLabel.className = "item-subtotal";
+        subtotalLabel.textContent =
+            "Item total: " + formatPrice(itemSubtotal);
+
+        info.appendChild(subtotalLabel);
+
+        /* ITEM ACTIONS */
+
+        const actions = document.createElement("div");
+        actions.className = "cart-item-actions";
+
+        const quantityBox = document.createElement("div");
+        quantityBox.className = "quantity-control";
+
+        const minus = document.createElement("button");
+        minus.type = "button";
+        minus.textContent = "−";
+        minus.setAttribute(
+            "aria-label",
+            "Decrease quantity of " + name
+        );
+
+        minus.onclick = () => changeQuantity(index, -1);
+
+        const quantityLabel = document.createElement("span");
+        quantityLabel.textContent = quantity;
+
+        const plus = document.createElement("button");
+        plus.type = "button";
+        plus.textContent = "+";
+        plus.setAttribute(
+            "aria-label",
+            "Increase quantity of " + name
+        );
+
+        plus.disabled = quantity >= MAX_QUANTITY;
+        plus.onclick = () => changeQuantity(index, 1);
+
+        quantityBox.append(minus, quantityLabel, plus);
+
+        const remove = document.createElement("button");
+        remove.type = "button";
+        remove.className = "remove-item";
+        remove.textContent = "Remove";
+
+        remove.setAttribute(
+            "aria-label",
+            "Remove " + name + " from shopping bag"
+        );
+
+        remove.onclick = () => removeItem(index);
+
+        actions.append(quantityBox, remove);
+
+        article.append(imageBox, info, actions);
+
+        container.appendChild(article);
+    });
+
+    document.getElementById("cart-subtotal").textContent =
+        formatPrice(subtotal);
+
+    document.getElementById("cart-total").textContent =
+        formatPrice(subtotal);
+
+    setCheckoutState(subtotal > 0);
+    updateCartCount(cart);
+}
+
+/* =========================================
+   QUANTITY UPDATE
+========================================= */
+
+function changeQuantity(index, change) {
+    const cart = getCart();
+
+    if (!cart[index]) return;
+
+    const currentQuantity = validQuantity(cart[index].quantity);
+
+    const newQuantity = currentQuantity + change;
+
+    if (newQuantity <= 0) {
+        cart.splice(index, 1);
+    } else if (newQuantity <= MAX_QUANTITY) {
+        cart[index].quantity = newQuantity;
+    } else {
+        return;
+    }
+
+    if (saveCart(cart)) {
+        displayCart();
+    }
+}
+
+/* =========================================
+   REMOVE PRODUCT
+========================================= */
+
+function removeItem(index) {
+    const cart = getCart();
+
+    if (index < 0 || index >= cart.length) return;
+
+    cart.splice(index, 1);
+
+    if (saveCart(cart)) {
+        displayCart();
+    }
+}
+
+/* =========================================
+   FLOATING BASKET DRAG
+========================================= */
+
+const floatingBasket = document.getElementById("floating-basket");
+
+const EDGE_GAP = 15;
+const DRAG_THRESHOLD = 5;
+
+let basketDragging = false;
+let basketMoved = false;
+let activePointer = null;
+
+let pointerStartX = 0;
+let pointerStartY = 0;
+let basketStartX = 0;
+let basketStartY = 0;
+
+let suppressClick = false;
+
+function clamp(value, min, max) {
+    return Math.min(Math.max(value, min), max);
+}
+
+function getBasketBounds() {
+    return {
+        minX: EDGE_GAP,
+        maxX: Math.max(
+            EDGE_GAP,
+            window.innerWidth - floatingBasket.offsetWidth - EDGE_GAP
+        ),
+        minY: EDGE_GAP,
+        maxY: Math.max(
+            EDGE_GAP,
+            window.innerHeight - floatingBasket.offsetHeight - EDGE_GAP
+        )
+    };
+}
+
+function saveBasketPosition(side, top) {
+    try {
+        localStorage.setItem(
+            BASKET_POSITION_KEY,
+            JSON.stringify({
+                side: side,
+                top: top
+            })
+        );
+    } catch (error) {
+        console.warn("Basket position could not be saved.");
+    }
+}
+
+function restoreBasketPosition() {
+    let saved = null;
+
+    try {
+        saved = JSON.parse(
+            localStorage.getItem(BASKET_POSITION_KEY)
+        );
+    } catch {
+        saved = null;
+    }
+
+    const bounds = getBasketBounds();
+
+    let x;
+    let y;
+
+    if (saved && saved.side) {
+        x = saved.side === "left"
+            ? bounds.minX
+            : bounds.maxX;
+
+        y = clamp(
+            Number(saved.top) || bounds.maxY,
+            bounds.minY,
+            bounds.maxY
+        );
+
+    } else if (saved && saved.left !== undefined) {
+        x = clamp(
+            Number(saved.left),
+            bounds.minX,
+            bounds.maxX
+        );
+
+        y = clamp(
+            Number(saved.top) || bounds.maxY,
+            bounds.minY,
+            bounds.maxY
+        );
+
+    } else {
+        x = bounds.maxX;
+        y = bounds.maxY;
+    }
+
+    floatingBasket.style.left = x + "px";
+    floatingBasket.style.top = y + "px";
+    floatingBasket.style.right = "auto";
+    floatingBasket.style.bottom = "auto";
+}
+
+/* POINTER DOWN */
+
+floatingBasket.addEventListener("pointerdown", function(event) {
+    if (event.pointerType === "mouse" && event.button !== 0) return;
+
+    basketDragging = true;
+    basketMoved = false;
+    activePointer = event.pointerId;
+
+    pointerStartX = event.clientX;
+    pointerStartY = event.clientY;
+
+    const rect = floatingBasket.getBoundingClientRect();
+
+    basketStartX = rect.left;
+    basketStartY = rect.top;
+
+    floatingBasket.style.left = rect.left + "px";
+    floatingBasket.style.top = rect.top + "px";
+    floatingBasket.style.right = "auto";
+    floatingBasket.style.bottom = "auto";
+
+    floatingBasket.classList.add("dragging");
+
+    try {
+        floatingBasket.setPointerCapture(event.pointerId);
+    } catch (error) {}
+
+});
+
+/* POINTER MOVE */
+
+window.addEventListener("pointermove", function(event) {
+    if (!basketDragging || event.pointerId !== activePointer) return;
+
+    const dx = event.clientX - pointerStartX;
+    const dy = event.clientY - pointerStartY;
+
+    if (!basketMoved && Math.hypot(dx, dy) < DRAG_THRESHOLD) return;
+
+    basketMoved = true;
+
+    const bounds = getBasketBounds();
+
+    floatingBasket.style.left = clamp(
+        basketStartX + dx,
+        bounds.minX,
+        bounds.maxX
+    ) + "px";
+
+    floatingBasket.style.top = clamp(
+        basketStartY + dy,
+        bounds.minY,
+        bounds.maxY
+    ) + "px";
+
+    event.preventDefault();
+
+}, { passive:false });
+
+/* POINTER RELEASE */
+
+function finishDrag(event) {
+    if (!basketDragging) return;
+
+    if (event && event.pointerId !== activePointer) return;
+
+    basketDragging = false;
+    floatingBasket.classList.remove("dragging");
+
+    if (basketMoved) {
+        const rect = floatingBasket.getBoundingClientRect();
+        const bounds = getBasketBounds();
+
+        const side = rect.left + rect.width / 2 <
+            window.innerWidth / 2
+            ? "left"
+            : "right";
+
+        const finalX = side === "left"
+            ? bounds.minX
+            : bounds.maxX;
+
+        const finalY = clamp(
+            rect.top,
+            bounds.minY,
+            bounds.maxY
+        );
+
+        floatingBasket.style.left = finalX + "px";
+        floatingBasket.style.top = finalY + "px";
+
+        saveBasketPosition(side, finalY);
+
+        suppressClick = true;
+
+        setTimeout(() => {
+            suppressClick = false;
+        }, 350);
+    }
+
+    activePointer = null;
+    basketMoved = false;
+}
+
+window.addEventListener("pointerup", finishDrag);
+window.addEventListener("pointercancel", finishDrag);
+
+/* PREVENT CLICK AFTER DRAG */
+
+floatingBasket.addEventListener("click", function(event) {
+    if (suppressClick) {
+        event.preventDefault();
+        event.stopPropagation();
+    }
+});
+
+/* RESIZE */
+
+window.addEventListener("resize", restoreBasketPosition);
+
+/* =========================================
+   STORAGE SYNCHRONISATION
+========================================= */
+
+window.addEventListener("storage", function(event) {
+    if (event.key === CART_KEY) {
+        displayCart();
+    }
+
+    if (event.key === BASKET_POSITION_KEY) {
+        restoreBasketPosition();
+    }
+});
+
+/* =========================================
+   INITIALISE
+========================================= */
+
+document.getElementById("current-year").textContent =
+    new Date().getFullYear();
+
+displayCart();
+restoreBasketPosition();
+
+window.addEventListener("pageshow", function() {
+    displayCart();
+    restoreBasketPosition();
+});
+
+</script>
+
+</body>
+</html>

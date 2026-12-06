@@ -1,0 +1,2204 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Amoire Luxury | Elegance in Every Detail</title>
+    <meta name="description" content="Discover thoughtfully selected fashion, accessories, shoes and lifestyle essentials at Amoire Luxury.">
+    <meta name="theme-color" content="#F9F6F0">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        :root {
+            --luxury-cream: #F9F6F0;
+            --luxury-white: #FFFFFF;
+            --luxury-ivory: #F1ECE4;
+            --luxury-burgundy: #76243B;
+            --luxury-dark: #35151F;
+            --luxury-gold: #B99A61;
+            --luxury-gold-light: #E4D3AE;
+            --luxury-text: #282321;
+            --luxury-muted: #77716C;
+            --luxury-border: #E7E0D7;
+            --luxury-serif: 'Cormorant Garamond', Georgia, serif;
+            --luxury-sans: 'Montserrat', sans-serif;
+        }
+
+        body.home-page {
+            margin: 0;
+            background: var(--luxury-cream);
+            color: var(--luxury-text);
+            font-family: var(--luxury-sans);
+            overflow-x: hidden;
+        }
+
+        .home-page *,
+        .home-page *::before,
+        .home-page *::after {
+            box-sizing: border-box;
+        }
+
+        .home-page a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        .home-page img {
+            max-width: 100%;
+        }
+
+        .home-page button {
+            font: inherit;
+        }
+
+        .home-page section {
+            scroll-margin-top: 85px;
+        }
+
+        .home-container {
+            width: min(1380px, 90%);
+            margin: 0 auto;
+        }
+
+        /* ANNOUNCEMENT */
+
+        .announcement-bar {
+            min-height: 29px;
+            padding: 7px 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--luxury-dark);
+            color: var(--luxury-gold-light);
+            text-align: center;
+            font-size: 8px;
+            font-weight: 500;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        /* HEADER */
+
+        .home-header {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            min-height: 69px;
+            padding: 5px 5.5%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 24px;
+            background: rgba(249, 246, 240, 0.97);
+            border-bottom: 1px solid rgba(118, 36, 59, 0.09);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+        }
+
+        .home-logo {
+            display: flex;
+            align-items: center;
+            flex-shrink: 0;
+        }
+
+        .home-logo img {
+            display: block;
+            width: 140px;
+            height: 55px;
+            object-fit: contain;
+        }
+
+        .home-nav {
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            gap: clamp(14px, 2vw, 27px);
+        }
+
+        .home-nav a {
+            position: relative;
+            color: var(--luxury-text);
+            font-size: 9px;
+            font-weight: 600;
+            letter-spacing: 0.7px;
+            text-transform: uppercase;
+            white-space: nowrap;
+            transition: color 0.25s ease;
+        }
+
+        .home-nav a:hover,
+        .home-nav a.active {
+            color: var(--luxury-burgundy);
+        }
+
+        .home-nav a:not(.home-nav-register)::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            bottom: -6px;
+            width: 0;
+            height: 1px;
+            background: var(--luxury-gold);
+            transition: width 0.25s ease;
+        }
+
+        .home-nav a:hover::after,
+        .home-nav a.active::after {
+            width: 100%;
+        }
+
+        .home-nav .home-nav-register {
+            padding: 11px 16px;
+            background: var(--luxury-burgundy);
+            color: #FFFFFF;
+            transition: background 0.25s ease, transform 0.25s ease;
+        }
+
+        .home-nav .home-nav-register:hover {
+            background: var(--luxury-dark);
+            transform: translateY(-2px);
+        }
+
+        .home-menu-button {
+            display: none;
+            width: 41px;
+            height: 41px;
+            align-items: center;
+            justify-content: center;
+            background: transparent;
+            border: 1px solid var(--luxury-border);
+            color: var(--luxury-burgundy);
+            cursor: pointer;
+        }
+
+        .home-menu-button svg {
+            width: 21px;
+            height: 21px;
+        }
+
+        /* HERO */
+
+        .home-hero {
+            position: relative;
+            min-height: 490px;
+            height: min(52vw, 610px);
+            display: flex;
+            align-items: center;
+            overflow: hidden;
+            isolation: isolate;
+            background: var(--luxury-dark);
+        }
+
+        .home-hero-image {
+            position: absolute;
+            inset: 0;
+            z-index: -2;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+            animation: heroReveal 1.2s ease both;
+        }
+
+        .home-hero::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            z-index: -1;
+            background: linear-gradient(
+                90deg,
+                rgba(30, 12, 19, 0.83) 0%,
+                rgba(30, 12, 19, 0.62) 40%,
+                rgba(30, 12, 19, 0.16) 100%
+            );
+        }
+
+        .home-hero-content {
+            width: min(640px, 62%);
+            margin-left: 9%;
+            padding: 48px 0;
+            color: #FFFFFF;
+            animation: contentReveal 1s ease both;
+        }
+
+        .home-hero-eyebrow {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+            margin-bottom: 18px;
+            color: var(--luxury-gold-light);
+            font-size: 9px;
+            font-weight: 600;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+        }
+
+        .home-hero-eyebrow::before {
+            content: "";
+            width: 32px;
+            height: 1px;
+            background: var(--luxury-gold);
+        }
+
+        .home-hero h1 {
+            max-width: 620px;
+            margin: 0 0 18px;
+            color: #FFFFFF;
+            font-family: var(--luxury-serif);
+            font-size: clamp(64px, 7.2vw, 96px);
+            font-weight: 500;
+            line-height: 0.9;
+            letter-spacing: -1.5px;
+        }
+
+        .home-hero h1 em {
+            color: var(--luxury-gold-light);
+            font-weight: 400;
+        }
+
+        .home-hero-description {
+            max-width: 425px;
+            margin: 0 0 25px;
+            color: rgba(255, 255, 255, 0.83);
+            font-size: 11px;
+            line-height: 1.9;
+        }
+
+        .home-hero-actions {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 23px;
+        }
+
+        .home-primary-button {
+            min-height: 47px;
+            padding: 0 23px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--luxury-gold-light);
+            border: 1px solid var(--luxury-gold-light);
+            color: var(--luxury-dark);
+            font-size: 8px;
+            font-weight: 700;
+            letter-spacing: 1.3px;
+            transition: all 0.3s ease;
+        }
+
+        .home-primary-button:hover {
+            background: transparent;
+            color: #FFFFFF;
+            border-color: #FFFFFF;
+            transform: translateY(-2px);
+        }
+
+        .home-secondary-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+            color: #FFFFFF;
+            font-size: 8px;
+            font-weight: 600;
+            letter-spacing: 1.2px;
+            text-transform: uppercase;
+        }
+
+        .home-secondary-link span {
+            color: var(--luxury-gold-light);
+            font-size: 18px;
+            transition: transform 0.25s ease;
+        }
+
+        .home-secondary-link:hover span {
+            transform: translateX(5px);
+        }
+
+        .home-hero-caption {
+            position: absolute;
+            right: 5.5%;
+            bottom: 22px;
+            color: rgba(255, 255, 255, 0.75);
+            font-size: 8px;
+            letter-spacing: 2px;
+        }
+
+        .home-hero-index {
+            position: absolute;
+            right: 5.5%;
+            top: 50%;
+            color: rgba(255, 255, 255, 0.7);
+            font-family: var(--luxury-serif);
+            font-size: 16px;
+            letter-spacing: 2px;
+            writing-mode: vertical-rl;
+        }
+
+        /* INTRODUCTION */
+
+        .home-intro {
+            width: min(1120px, 86%);
+            margin: 0 auto;
+            padding: 63px 0;
+            display: grid;
+            grid-template-columns: 0.9fr 1.3fr;
+            align-items: center;
+            gap: 65px;
+        }
+
+        .home-intro-label {
+            display: block;
+            margin-bottom: 11px;
+            color: var(--luxury-gold);
+            font-size: 9px;
+            font-weight: 700;
+            letter-spacing: 2.5px;
+            text-transform: uppercase;
+        }
+
+        .home-intro h2 {
+            margin: 0;
+            color: var(--luxury-burgundy);
+            font-family: var(--luxury-serif);
+            font-size: clamp(40px, 4.5vw, 57px);
+            font-weight: 500;
+            line-height: 0.98;
+        }
+
+        .home-intro h2 em {
+            color: var(--luxury-gold);
+            font-weight: 400;
+        }
+
+        .home-intro-copy p {
+            margin: 0 0 17px;
+            color: var(--luxury-muted);
+            font-size: 11px;
+            line-height: 1.95;
+        }
+
+        .home-text-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding-bottom: 6px;
+            border-bottom: 1px solid var(--luxury-gold);
+            color: var(--luxury-burgundy);
+            font-size: 8px;
+            font-weight: 700;
+            letter-spacing: 1.2px;
+            text-transform: uppercase;
+        }
+
+        .home-text-link span {
+            color: var(--luxury-gold);
+            transition: transform 0.2s ease;
+        }
+
+        .home-text-link:hover span {
+            transform: translateX(5px);
+        }
+
+        /* SECTION HEADINGS */
+
+        .home-section-heading {
+            max-width: 1380px;
+            width: 89%;
+            margin: 0 auto 27px;
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-between;
+            gap: 18px;
+        }
+
+        .home-section-eyebrow {
+            display: block;
+            margin-bottom: 7px;
+            color: var(--luxury-gold);
+            font-size: 8px;
+            font-weight: 700;
+            letter-spacing: 2.5px;
+            text-transform: uppercase;
+        }
+
+        .home-section-heading h2 {
+            margin: 0;
+            color: var(--luxury-burgundy);
+            font-family: var(--luxury-serif);
+            font-size: clamp(37px, 4.5vw, 51px);
+            font-weight: 500;
+            line-height: 1;
+        }
+
+        .home-view-all {
+            padding-bottom: 6px;
+            border-bottom: 1px solid var(--luxury-gold);
+            color: var(--luxury-burgundy);
+            font-size: 8px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            white-space: nowrap;
+            transition: color 0.2s ease;
+        }
+
+        .home-view-all:hover {
+            color: var(--luxury-gold);
+        }
+
+        /* COLLECTIONS */
+
+        .home-collections {
+            padding: 62px 0 68px;
+            background: var(--luxury-ivory);
+        }
+
+        .home-collection-grid {
+            width: 89%;
+            max-width: 1380px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 16px;
+        }
+
+        .home-collection-card {
+            min-width: 0;
+            background: var(--luxury-white);
+            border: 1px solid rgba(118, 36, 59, 0.06);
+            transition: transform 0.35s ease, box-shadow 0.35s ease;
+        }
+
+        .home-collection-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 14px 30px rgba(48, 26, 30, 0.09);
+        }
+
+        .home-collection-image {
+            height: 245px;
+            overflow: hidden;
+            background: #EAE2D9;
+        }
+
+        .home-collection-image img {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.65s ease;
+        }
+
+        .home-collection-card:hover .home-collection-image img {
+            transform: scale(1.06);
+        }
+
+        .home-collection-info {
+            padding: 15px 16px 17px;
+        }
+
+        .home-collection-number {
+            display: block;
+            margin-bottom: 6px;
+            color: var(--luxury-gold);
+            font-size: 7px;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+        }
+
+        .home-collection-info h3 {
+            min-height: 28px;
+            margin: 0 0 11px;
+            color: var(--luxury-burgundy);
+            font-family: var(--luxury-serif);
+            font-size: 23px;
+            font-weight: 600;
+            line-height: 1.1;
+        }
+
+        .home-collection-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--luxury-text);
+            font-size: 7px;
+            font-weight: 700;
+            letter-spacing: 0.8px;
+            text-transform: uppercase;
+            transition: color 0.2s ease;
+        }
+
+        .home-collection-link:hover {
+            color: var(--luxury-gold);
+        }
+
+        /* FEATURED PRODUCTS */
+
+        .home-featured {
+            padding: 67px 0 72px;
+            background: var(--luxury-cream);
+        }
+
+        .home-product-grid {
+            width: 89%;
+            max-width: 1380px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 19px;
+        }
+
+        .home-product-card {
+            min-width: 0;
+            overflow: hidden;
+            background: #FFFFFF;
+            border: 1px solid var(--luxury-border);
+            transition: transform 0.35s ease, box-shadow 0.35s ease;
+        }
+
+        .home-product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 14px 30px rgba(48, 26, 30, 0.08);
+        }
+
+        .home-product-image {
+            position: relative;
+            height: 300px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            overflow: hidden;
+            background: #F1ECE5;
+        }
+
+        .home-product-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            transition: transform 0.5s ease;
+        }
+
+        .home-product-card:hover .home-product-image img {
+            transform: scale(1.05);
+        }
+
+        .home-product-tag {
+            position: absolute;
+            top: 13px;
+            left: 13px;
+            padding: 7px 9px;
+            background: var(--luxury-burgundy);
+            color: #FFFFFF;
+            font-size: 7px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .home-product-info {
+            padding: 17px 18px 19px;
+        }
+
+        .home-product-category {
+            margin: 0 0 6px;
+            color: var(--luxury-gold);
+            font-size: 7px;
+            font-weight: 700;
+            letter-spacing: 1.3px;
+            text-transform: uppercase;
+        }
+
+        .home-product-info h3 {
+            min-height: 31px;
+            margin: 0 0 12px;
+            color: var(--luxury-text);
+            font-family: var(--luxury-serif);
+            font-size: 25px;
+            font-weight: 600;
+            line-height: 1.1;
+        }
+
+        .home-product-bottom {
+            padding-top: 11px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            border-top: 1px solid var(--luxury-border);
+        }
+
+        .home-product-price {
+            color: var(--luxury-burgundy);
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .home-product-link {
+            color: var(--luxury-burgundy);
+            font-size: 7px;
+            font-weight: 700;
+            letter-spacing: 0.8px;
+            text-transform: uppercase;
+        }
+
+        .home-product-link:hover {
+            color: var(--luxury-gold);
+        }
+
+        /* EDITORIAL */
+
+        .home-editorial {
+            position: relative;
+            min-height: 345px;
+            padding: 58px 7%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            background:
+                radial-gradient(circle at 85% 15%, rgba(201, 164, 92, 0.18), transparent 32%),
+                linear-gradient(135deg, #35151F, #511D30);
+            text-align: center;
+        }
+
+        .home-editorial::before,
+        .home-editorial::after {
+            content: "";
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            border: 1px solid rgba(229, 210, 169, 0.16);
+            border-radius: 50%;
+            pointer-events: none;
+        }
+
+        .home-editorial::before {
+            top: -220px;
+            left: -130px;
+        }
+
+        .home-editorial::after {
+            right: -170px;
+            bottom: -230px;
+        }
+
+        .home-editorial-content {
+            position: relative;
+            z-index: 1;
+            max-width: 760px;
+        }
+
+        .home-editorial-content .home-section-eyebrow {
+            color: var(--luxury-gold-light);
+        }
+
+        .home-editorial-content h2 {
+            margin: 0 0 14px;
+            color: #FFFFFF;
+            font-family: var(--luxury-serif);
+            font-size: clamp(42px, 5.5vw, 65px);
+            font-weight: 500;
+            line-height: 0.98;
+        }
+
+        .home-editorial-content h2 em {
+            color: var(--luxury-gold-light);
+            font-weight: 400;
+        }
+
+        .home-editorial-content p {
+            max-width: 510px;
+            margin: 0 auto 23px;
+            color: rgba(255, 255, 255, 0.76);
+            font-size: 10px;
+            line-height: 1.9;
+        }
+
+        .home-editorial-button {
+            min-height: 44px;
+            padding: 0 23px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--luxury-gold-light);
+            border: 1px solid var(--luxury-gold-light);
+            color: var(--luxury-dark);
+            font-size: 8px;
+            font-weight: 700;
+            letter-spacing: 1.3px;
+            transition: all 0.25s ease;
+        }
+
+        .home-editorial-button:hover {
+            background: transparent;
+            color: #FFFFFF;
+            border-color: #FFFFFF;
+            transform: translateY(-2px);
+        }
+
+        /* SPONSORED FEATURE */
+
+        .home-sponsored-slot {
+            display: none;
+            padding: 25px 5.5%;
+            background: var(--luxury-ivory);
+        }
+
+        .home-sponsored-slot.is-active {
+            display: block;
+        }
+
+        .home-sponsored-slot[hidden] {
+            display: none !important;
+        }
+
+        .home-sponsored-inner {
+            max-width: 1380px;
+            min-height: 115px;
+            margin: 0 auto;
+            padding: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            background: #FFFFFF;
+            border: 1px solid var(--luxury-border);
+        }
+
+        .home-sponsored-label {
+            display: block;
+            margin-bottom: 6px;
+            color: var(--luxury-gold);
+            font-size: 7px;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+        }
+
+        .home-sponsored-inner h3 {
+            margin: 0 0 5px;
+            color: var(--luxury-burgundy);
+            font-family: var(--luxury-serif);
+            font-size: 27px;
+        }
+
+        .home-sponsored-inner p {
+            margin: 0;
+            color: var(--luxury-muted);
+            font-size: 9px;
+            line-height: 1.7;
+        }
+
+        .home-sponsored-inner img {
+            width: 145px;
+            max-height: 75px;
+            object-fit: contain;
+        }
+
+        /* FOOTER */
+
+        .home-footer {
+            padding: 52px 5.5% 19px;
+            background: #28131B;
+            color: #FFFFFF;
+        }
+
+        .home-footer-inner {
+            max-width: 1380px;
+            margin: 0 auto;
+            padding-bottom: 34px;
+            display: grid;
+            grid-template-columns: 1.7fr 1fr 1fr 1fr;
+            gap: 32px;
+        }
+
+        .home-footer-brand h2 {
+            margin: 0 0 7px;
+            color: var(--luxury-gold-light);
+            font-family: var(--luxury-serif);
+            font-size: 38px;
+            font-weight: 500;
+        }
+
+        .home-footer-brand p {
+            margin: 0;
+            color: rgba(255, 255, 255, 0.62);
+            font-size: 8px;
+            letter-spacing: 1.2px;
+        }
+
+        .home-footer-column h3 {
+            margin: 6px 0 14px;
+            color: var(--luxury-gold-light);
+            font-size: 8px;
+            font-weight: 700;
+            letter-spacing: 1.6px;
+            text-transform: uppercase;
+        }
+
+        .home-footer-column a {
+            display: block;
+            width: fit-content;
+            margin-bottom: 10px;
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 9px;
+            transition: color 0.2s ease, transform 0.2s ease;
+        }
+
+        .home-footer-column a:hover {
+            color: var(--luxury-gold-light);
+            transform: translateX(3px);
+        }
+
+        .home-footer-bottom {
+            max-width: 1380px;
+            margin: 0 auto;
+            padding-top: 16px;
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+            border-top: 1px solid rgba(255, 255, 255, 0.14);
+        }
+
+        .home-footer-bottom p {
+            margin: 0;
+            color: rgba(255, 255, 255, 0.48);
+            font-size: 7px;
+            letter-spacing: 1px;
+        }
+
+        /* FLOATING BASKET */
+
+        /* Do not add transforms or change the drag positioning logic. */
+
+        .home-page .floating-basket {
+            position: fixed;
+            top: auto;
+            left: auto;
+            right: 18px;
+            bottom: 18px;
+            z-index: 999999;
+            width: 62px;
+            height: 62px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--luxury-burgundy);
+            color: #FFFFFF;
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            border-radius: 50%;
+            box-shadow: 0 9px 28px rgba(45, 12, 24, 0.25);
+            cursor: grab;
+            touch-action: none;
+            user-select: none;
+            -webkit-user-select: none;
+            -webkit-tap-highlight-color: transparent;
+            will-change: left, top;
+            transition: background-color 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .home-page .floating-basket:hover {
+            background: var(--luxury-dark);
+            box-shadow: 0 12px 32px rgba(45, 12, 24, 0.32);
+        }
+
+        .home-page .floating-basket:active {
+            cursor: grabbing;
+        }
+
+        .home-page .floating-basket.dragging {
+            transition: none !important;
+            cursor: grabbing;
+        }
+
+        .home-page .floating-basket svg,
+        .home-page .floating-basket .basket-count {
+            pointer-events: none;
+        }
+
+        .home-page .basket-count {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            min-width: 22px;
+            height: 22px;
+            padding: 0 5px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--luxury-gold-light);
+            color: var(--luxury-dark);
+            border: 2px solid var(--luxury-cream);
+            border-radius: 50px;
+            font-size: 9px;
+            font-weight: 700;
+        }
+
+        /* ACCESSIBILITY */
+
+        .home-page a:focus-visible,
+        .home-page button:focus-visible {
+            outline: 2px solid var(--luxury-gold);
+            outline-offset: 4px;
+        }
+
+        /* ANIMATIONS */
+
+        @keyframes contentReveal {
+            from {
+                opacity: 0;
+                transform: translateY(18px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes heroReveal {
+            from {
+                opacity: 0.65;
+                transform: scale(1.025);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        /* TABLET */
+
+        @media (max-width: 1050px) {
+            .home-header {
+                padding-left: 4%;
+                padding-right: 4%;
+            }
+
+            .home-logo img {
+                width: 125px;
+            }
+
+            .home-nav {
+                gap: 13px;
+            }
+
+            .home-nav a {
+                font-size: 8px;
+            }
+
+            .home-collection-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .home-collection-image {
+                height: 270px;
+            }
+
+            .home-footer-inner {
+                grid-template-columns: 1.5fr 1fr 1fr;
+            }
+        }
+
+        /* MOBILE */
+
+        @media (max-width: 760px) {
+            .home-header {
+                min-height: 65px;
+                padding: 4px 18px;
+            }
+
+            .home-logo img {
+                width: 120px;
+                height: 51px;
+            }
+
+            .home-menu-button {
+                display: flex;
+            }
+
+            .home-nav {
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                z-index: 1000;
+                display: none;
+                align-items: stretch;
+                flex-direction: column;
+                gap: 0;
+                padding: 10px 21px 17px;
+                background: var(--luxury-cream);
+                border-bottom: 1px solid var(--luxury-border);
+                box-shadow: 0 15px 25px rgba(48, 26, 30, 0.08);
+            }
+
+            .home-nav.is-open {
+                display: flex;
+            }
+
+            .home-nav a {
+                width: 100%;
+                padding: 12px 3px;
+                font-size: 9px;
+                border-bottom: 1px solid rgba(118, 36, 59, 0.08);
+            }
+
+            .home-nav a::after {
+                display: none;
+            }
+
+            .home-nav .home-nav-register {
+                width: fit-content;
+                margin-top: 10px;
+                padding: 12px 16px;
+                border: none;
+            }
+
+            .home-hero {
+                min-height: 490px;
+                height: 78vw;
+                max-height: 610px;
+            }
+
+            .home-hero-image {
+                object-position: 58% center;
+            }
+
+            .home-hero::after {
+                background: linear-gradient(
+                    90deg,
+                    rgba(30, 12, 19, 0.86),
+                    rgba(30, 12, 19, 0.48)
+                );
+            }
+
+            .home-hero-content {
+                width: 84%;
+                margin-left: 7%;
+                padding: 35px 0;
+            }
+
+            .home-hero h1 {
+                font-size: clamp(57px, 10vw, 78px);
+            }
+
+            .home-hero-description {
+                max-width: 370px;
+                font-size: 10px;
+            }
+
+            .home-hero-index {
+                display: none;
+            }
+
+            .home-intro {
+                width: 86%;
+                grid-template-columns: 1fr;
+                gap: 17px;
+                padding: 49px 0;
+            }
+
+            .home-intro h2 {
+                max-width: 500px;
+                font-size: 48px;
+            }
+
+            .home-collections,
+            .home-featured {
+                padding: 49px 0 53px;
+            }
+
+            .home-section-heading {
+                width: 89%;
+                margin-bottom: 23px;
+            }
+
+            .home-collection-grid,
+            .home-product-grid {
+                width: 89%;
+            }
+
+            .home-collection-image {
+                height: 220px;
+            }
+
+            .home-product-image {
+                height: 245px;
+            }
+
+            .home-editorial {
+                min-height: 310px;
+                padding: 45px 22px;
+            }
+
+            .home-footer-inner {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 28px 18px;
+            }
+        }
+
+        /* SMALL MOBILE */
+
+        @media (max-width: 480px) {
+            .announcement-bar {
+                min-height: 28px;
+                font-size: 7px;
+                letter-spacing: 1.2px;
+            }
+
+            .home-hero {
+                min-height: 465px;
+                height: 118vw;
+                max-height: 540px;
+            }
+
+            .home-hero-content {
+                width: 88%;
+                margin-left: 6%;
+            }
+
+            .home-hero h1 {
+                font-size: 55px;
+                letter-spacing: -1px;
+            }
+
+            .home-hero-eyebrow {
+                font-size: 7px;
+                letter-spacing: 1.8px;
+            }
+
+            .home-hero-description {
+                max-width: 330px;
+                font-size: 9px;
+                line-height: 1.85;
+            }
+
+            .home-hero-actions {
+                gap: 14px;
+            }
+
+            .home-primary-button {
+                min-height: 43px;
+                padding: 0 14px;
+                font-size: 7px;
+            }
+
+            .home-secondary-link {
+                font-size: 7px;
+            }
+
+            .home-hero-caption {
+                right: 13px;
+                bottom: 13px;
+                font-size: 6px;
+            }
+
+            .home-intro {
+                padding: 42px 0;
+            }
+
+            .home-intro h2 {
+                font-size: 41px;
+            }
+
+            .home-intro-copy p {
+                font-size: 9px;
+            }
+
+            .home-section-heading {
+                align-items: flex-end;
+                gap: 8px;
+            }
+
+            .home-section-heading h2 {
+                font-size: 34px;
+            }
+
+            .home-section-eyebrow {
+                font-size: 7px;
+            }
+
+            .home-view-all {
+                font-size: 6px;
+                letter-spacing: 0.4px;
+            }
+
+            .home-collection-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 10px;
+            }
+
+            .home-collection-image {
+                height: 165px;
+            }
+
+            .home-collection-info {
+                padding: 12px 10px 14px;
+            }
+
+            .home-collection-info h3 {
+                min-height: 36px;
+                font-size: 19px;
+            }
+
+            .home-collection-link {
+                font-size: 6px;
+                letter-spacing: 0.3px;
+            }
+
+            .home-product-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 11px;
+            }
+
+            .home-product-image {
+                height: 165px;
+                padding: 10px;
+            }
+
+            .home-product-info {
+                padding: 12px 10px 13px;
+            }
+
+            .home-product-info h3 {
+                min-height: 43px;
+                font-size: 19px;
+            }
+
+            .home-product-price {
+                font-size: 10px;
+            }
+
+            .home-product-link {
+                font-size: 6px;
+            }
+
+            .home-product-tag {
+                top: 8px;
+                left: 8px;
+                padding: 5px 6px;
+                font-size: 5px;
+            }
+
+            .home-product-bottom {
+                align-items: flex-start;
+                flex-direction: column;
+                gap: 8px;
+            }
+
+            .home-editorial {
+                min-height: 290px;
+                padding: 40px 20px;
+            }
+
+            .home-editorial-content h2 {
+                font-size: 43px;
+            }
+
+            .home-editorial-content p {
+                font-size: 9px;
+            }
+
+            .home-sponsored-inner {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .home-footer {
+                padding: 42px 20px 18px;
+            }
+
+            .home-footer-inner {
+                gap: 25px 13px;
+            }
+
+            .home-footer-brand h2 {
+                font-size: 30px;
+            }
+
+            .home-footer-bottom {
+                flex-direction: column;
+                gap: 8px;
+            }
+
+            .home-page .floating-basket {
+                width: 55px;
+                height: 55px;
+            }
+        }
+
+        /* REDUCED MOTION */
+
+        @media (prefers-reduced-motion: reduce) {
+            .home-page *,
+            .home-page *::before,
+            .home-page *::after {
+                scroll-behavior: auto !important;
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+    </style>
+</head>
+
+<body class="home-page">
+
+    <div class="announcement-bar">
+        THE AMOIRE COLLECTION · ELEGANCE IN EVERY DETAIL
+    </div>
+
+    <!-- HEADER -->
+
+    <header class="home-header">
+
+        <a href="index.html" class="home-logo" aria-label="Amoire Luxury Home">
+            <img src="amoire-logo.jpeg" alt="Amoire Luxury" width="155" height="62">
+        </a>
+
+        <button
+            type="button"
+            class="home-menu-button"
+            id="home-menu-button"
+            aria-label="Open navigation menu"
+            aria-expanded="false"
+            aria-controls="home-navigation"
+        >
+            <svg
+                id="home-menu-icon"
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                aria-hidden="true"
+            >
+                <path d="M4 7h16M4 12h16M4 17h16"/>
+            </svg>
+        </button>
+
+        <nav class="home-nav" id="home-navigation" aria-label="Main navigation">
+            <a href="index.html" class="active">Home</a>
+            <a href="shop.html">Shop</a>
+            <a href="#categories">Collections</a>
+            <a href="#featured">Featured</a>
+            <a href="#contact">Contact</a>
+            <a href="login.html">Sign In</a>
+            <a href="register.html" class="home-nav-register">Create Account</a>
+        </nav>
+
+    </header>
+
+    <main>
+
+        <!-- HERO -->
+
+        <section class="home-hero" aria-label="Welcome to Amoire Luxury">
+
+            <img
+                src="boutique-banner.png"
+                alt="Amoire Luxury fashion and lifestyle collection"
+                class="home-hero-image"
+                fetchpriority="high"
+                width="1600"
+                height="900"
+            >
+
+            <div class="home-hero-content">
+
+                <span class="home-hero-eyebrow">
+                    THE ART OF ELEGANT LIVING
+                </span>
+
+                <h1>
+                    Elegance in<br>
+                    <em>Every Detail.</em>
+                </h1>
+
+                <p class="home-hero-description">
+                    Discover thoughtfully selected fashion, accessories
+                    and lifestyle essentials that bring a little more
+                    elegance into every moment.
+                </p>
+
+                <div class="home-hero-actions">
+
+                    <a href="shop.html" class="home-primary-button">
+                        DISCOVER THE COLLECTION
+                    </a>
+
+                    <a href="#categories" class="home-secondary-link">
+                        EXPLORE CATEGORIES
+                        <span>→</span>
+                    </a>
+
+                </div>
+
+            </div>
+
+            <span class="home-hero-index">01 / AMOIRE</span>
+
+            <span class="home-hero-caption">
+                AMOIRE LUXURY · EST. 2026
+            </span>
+
+        </section>
+
+        <!-- BRAND INTRODUCTION -->
+
+        <section class="home-intro">
+
+            <div>
+                <span class="home-intro-label">
+                    WELCOME TO AMOIRE
+                </span>
+
+                <h2>
+                    More Than a Store.
+                    <em>A Way of Living.</em>
+                </h2>
+            </div>
+
+            <div class="home-intro-copy">
+
+                <p>
+                    At Amoire Luxury, we believe that elegance lives
+                    in the details. Our collections bring together
+                    fashion, accessories, shoes and lifestyle essentials
+                    for people who appreciate thoughtful choices.
+                </p>
+
+                <a href="shop.html" class="home-text-link">
+                    DISCOVER AMOIRE
+                    <span>→</span>
+                </a>
+
+            </div>
+
+        </section>
+
+        <!-- COLLECTIONS -->
+
+        <section class="home-collections" id="categories">
+
+            <div class="home-section-heading">
+
+                <div>
+                    <span class="home-section-eyebrow">
+                        CURATED FOR YOU
+                    </span>
+
+                    <h2>Explore Our Collections</h2>
+                </div>
+
+                <a href="shop.html" class="home-view-all">
+                    VIEW ALL COLLECTIONS →
+                </a>
+
+            </div>
+
+            <div class="home-collection-grid">
+
+                <article class="home-collection-card">
+                    <a href="shop.html?category=fashion">
+                        <div class="home-collection-image">
+                            <img src="images/fashion.jpeg" alt="Fashion and clothing collection" loading="lazy" width="500" height="500">
+                        </div>
+                        <div class="home-collection-info">
+                            <span class="home-collection-number">01 / COLLECTION</span>
+                            <h3>Fashion &amp; Clothing</h3>
+                            <span class="home-collection-link">EXPLORE COLLECTION →</span>
+                        </div>
+                    </a>
+                </article>
+
+                <article class="home-collection-card">
+                    <a href="shop.html?category=accessories">
+                        <div class="home-collection-image">
+                            <img src="images/accessories.jpeg" alt="Accessories collection" loading="lazy" width="500" height="500">
+                        </div>
+                        <div class="home-collection-info">
+                            <span class="home-collection-number">02 / COLLECTION</span>
+                            <h3>Accessories</h3>
+                            <span class="home-collection-link">EXPLORE COLLECTION →</span>
+                        </div>
+                    </a>
+                </article>
+
+                <article class="home-collection-card">
+                    <a href="shop.html?category=shoes">
+                        <div class="home-collection-image">
+                            <img src="images/shoes.jpeg" alt="Shoes and sneakers collection" loading="lazy" width="500" height="500">
+                        </div>
+                        <div class="home-collection-info">
+                            <span class="home-collection-number">03 / COLLECTION</span>
+                            <h3>Shoes &amp; Sneakers</h3>
+                            <span class="home-collection-link">EXPLORE COLLECTION →</span>
+                        </div>
+                    </a>
+                </article>
+
+                <article class="home-collection-card">
+                    <a href="shop.html">
+                        <div class="home-collection-image">
+                            <img src="images/kitchen.jpeg" alt="Kitchen and lifestyle essentials" loading="lazy" width="500" height="500">
+                        </div>
+                        <div class="home-collection-info">
+                            <span class="home-collection-number">04 / COLLECTION</span>
+                            <h3>Kitchen Essentials</h3>
+                            <span class="home-collection-link">EXPLORE COLLECTION →</span>
+                        </div>
+                    </a>
+                </article>
+
+            </div>
+
+        </section>
+
+        <!-- FEATURED PRODUCTS -->
+
+        <section class="home-featured" id="featured">
+
+            <div class="home-section-heading">
+
+                <div>
+                    <span class="home-section-eyebrow">
+                        THE AMOIRE EDIT
+                    </span>
+
+                    <h2>Selected for You</h2>
+                </div>
+
+                <a href="shop.html" class="home-view-all">
+                    SHOP ALL PRODUCTS →
+                </a>
+
+            </div>
+
+            <div class="home-product-grid">
+
+                <article class="home-product-card">
+
+                    <a href="product-details.html">
+                        <div class="home-product-image">
+                            <span class="home-product-tag">FEATURED</span>
+                            <img src="images/black-sneakers.jpeg" alt="Black Luxury Fashion Sneakers" loading="lazy" width="500" height="500">
+                        </div>
+                    </a>
+
+                    <div class="home-product-info">
+                        <p class="home-product-category">Shoes &amp; Sneakers</p>
+                        <h3>Black Luxury Fashion Sneakers</h3>
+
+                        <div class="home-product-bottom">
+                            <span class="home-product-price">₦45,000</span>
+                            <a href="product-details.html" class="home-product-link">VIEW PRODUCT →</a>
+                        </div>
+                    </div>
+
+                </article>
+
+                <article class="home-product-card">
+
+                    <a href="office-wear-details.html">
+                        <div class="home-product-image">
+                            <span class="home-product-tag">FEATURED</span>
+                            <img src="images/office-wear.jpeg" alt="Elegant Ladies Corporate Wear" loading="lazy" width="500" height="500">
+                        </div>
+                    </a>
+
+                    <div class="home-product-info">
+                        <p class="home-product-category">Fashion &amp; Clothing</p>
+                        <h3>Elegant Ladies Corporate Wear</h3>
+
+                        <div class="home-product-bottom">
+                            <span class="home-product-price">₦65,000</span>
+                            <a href="office-wear-details.html" class="home-product-link">VIEW PRODUCT →</a>
+                        </div>
+                    </div>
+
+                </article>
+
+                <article class="home-product-card">
+
+                    <a href="bag-details.html">
+                        <div class="home-product-image">
+                            <span class="home-product-tag">FEATURED</span>
+                            <img src="images/luxury-tote-bag.jpeg" alt="Luxury Ladies Tote Bag" loading="lazy" width="500" height="500">
+                        </div>
+                    </a>
+
+                    <div class="home-product-info">
+                        <p class="home-product-category">Accessories</p>
+                        <h3>Luxury Ladies Tote Bag</h3>
+
+                        <div class="home-product-bottom">
+                            <span class="home-product-price">₦55,000</span>
+                            <a href="bag-details.html" class="home-product-link">VIEW PRODUCT →</a>
+                        </div>
+                    </div>
+
+                </article>
+
+            </div>
+
+        </section>
+
+        <!-- BRAND EDITORIAL -->
+
+        <section class="home-editorial">
+
+            <div class="home-editorial-content">
+
+                <span class="home-section-eyebrow">
+                    THE AMOIRE EXPERIENCE
+                </span>
+
+                <h2>
+                    Thoughtfully Chosen.
+                    <em>Beautifully Presented.</em>
+                </h2>
+
+                <p>
+                    Explore a considered collection of pieces that
+                    celebrate personal style and the beauty of everyday living.
+                </p>
+
+                <a href="shop.html" class="home-editorial-button">
+                    SHOP AMOIRE
+                </a>
+
+            </div>
+
+        </section>
+
+        <!-- SPONSORED FEATURE -->
+
+        <section
+            class="home-sponsored-slot"
+            id="sponsored-feature"
+            aria-label="Sponsored feature"
+            hidden
+        >
+
+            <div class="home-sponsored-inner">
+
+                <div>
+                    <span class="home-sponsored-label">SPONSORED FEATURE</span>
+                    <h3>Featured Brand</h3>
+                    <p>Discover this featured partner of Amoire Luxury.</p>
+                </div>
+
+                <a href="#" aria-label="Visit featured sponsor">
+                    <img src="images/sponsor-placeholder.png" alt="Featured sponsor" loading="lazy">
+                </a>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+
+    <footer class="home-footer" id="contact">
+
+        <div class="home-footer-inner">
+
+            <div class="home-footer-brand">
+                <h2>Amoire Luxury</h2>
+                <p>Elegance in Every Detail.</p>
+            </div>
+
+            <div class="home-footer-column">
+                <h3>Explore</h3>
+                <a href="index.html">Home</a>
+                <a href="shop.html">Shop</a>
+                <a href="#categories">Collections</a>
+                <a href="#featured">Featured Products</a>
+            </div>
+
+            <div class="home-footer-column">
+                <h3>Your Account</h3>
+                <a href="login.html">Sign In</a>
+                <a href="register.html">Create Account</a>
+                <a href="forgot-password.html">Forgot Password</a>
+                <a href="cart.html">Shopping Bag</a>
+            </div>
+
+            <div class="home-footer-column">
+                <h3>Discover</h3>
+                <a href="shop.html?category=fashion">Fashion</a>
+                <a href="shop.html?category=shoes">Shoes</a>
+                <a href="shop.html?category=accessories">Accessories</a>
+                <a href="#contact">Contact</a>
+            </div>
+
+        </div>
+
+        <div class="home-footer-bottom">
+            <p>&copy; 2026 Amoire Luxury. All Rights Reserved.</p>
+            <p>MADE FOR THE LOVE OF ELEGANCE.</p>
+        </div>
+
+    </footer>
+
+    <!-- FLOATING SHOPPING BASKET -->
+
+    <a
+        href="cart.html"
+        class="floating-basket"
+        id="floating-basket"
+        aria-label="Open shopping basket"
+        title="Drag to reposition or click to open your basket"
+    >
+
+        <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="26"
+            height="26"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+        >
+            <path d="M5 8h14l1 13H4L5 8Z"/>
+            <path d="M9 8a3 3 0 0 1 6 0"/>
+        </svg>
+
+        <span id="cart-count" class="basket-count" aria-live="polite">0</span>
+
+    </a>
+
+    <!-- JAVASCRIPT -->
+
+    <script>
+    document.addEventListener("DOMContentLoaded", function () {
+
+        /* MOBILE NAVIGATION */
+
+        const menuButton = document.getElementById("home-menu-button");
+        const navigation = document.getElementById("home-navigation");
+
+        if (menuButton && navigation) {
+
+            menuButton.addEventListener("click", function () {
+
+                const isOpen = navigation.classList.toggle("is-open");
+
+                menuButton.setAttribute("aria-expanded", String(isOpen));
+
+                menuButton.setAttribute(
+                    "aria-label",
+                    isOpen ? "Close navigation menu" : "Open navigation menu"
+                );
+
+            });
+
+            navigation.querySelectorAll("a").forEach(function (link) {
+
+                link.addEventListener("click", function () {
+
+                    navigation.classList.remove("is-open");
+                    menuButton.setAttribute("aria-expanded", "false");
+                    menuButton.setAttribute("aria-label", "Open navigation menu");
+
+                });
+
+            });
+
+            document.addEventListener("click", function (event) {
+
+                if (
+                    !navigation.contains(event.target) &&
+                    !menuButton.contains(event.target)
+                ) {
+
+                    navigation.classList.remove("is-open");
+                    menuButton.setAttribute("aria-expanded", "false");
+                    menuButton.setAttribute("aria-label", "Open navigation menu");
+
+                }
+
+            });
+
+        }
+
+        /* SHOPPING CART COUNTER */
+
+        const counter = document.getElementById("cart-count");
+
+        function updateCartCount() {
+
+            if (!counter) return;
+
+            try {
+
+                const cart = JSON.parse(
+                    localStorage.getItem("amoireCart") || "[]"
+                );
+
+                const total = Array.isArray(cart)
+                    ? cart.reduce(function (sum, item) {
+
+                        const quantity = Number(item.quantity);
+
+                        return sum + (
+                            Number.isFinite(quantity) && quantity > 0
+                                ? quantity
+                                : 0
+                        );
+
+                    }, 0)
+                    : 0;
+
+                counter.textContent = total;
+
+            } catch (error) {
+
+                console.error("Unable to read shopping cart:", error);
+                counter.textContent = "0";
+
+            }
+
+        }
+
+        /* FLOATING BASKET DRAG AND SNAP SYSTEM */
+
+        const basket = document.getElementById("floating-basket");
+
+        if (!basket) {
+            updateCartCount();
+            return;
+        }
+
+        const STORAGE_KEY = "amoireBasketPosition";
+        const EDGE_GAP = 15;
+        const DRAG_THRESHOLD = 8;
+        const DRAG_SPEED = 1;
+
+        let dragging = false;
+        let moved = false;
+        let suppressClick = false;
+        let activePointer = null;
+
+        let startX = 0;
+        let startY = 0;
+        let startLeft = 0;
+        let startTop = 0;
+
+        let savedSide = "right";
+        let savedTop = null;
+        let clickResetTimer = null;
+
+        function clampTop(top) {
+
+            const maxTop = Math.max(
+                EDGE_GAP,
+                window.innerHeight - basket.offsetHeight - EDGE_GAP
+            );
+
+            return Math.max(
+                EDGE_GAP,
+                Math.min(Number(top) || 0, maxTop)
+            );
+
+        }
+
+        function clampLeft(left) {
+
+            const maxLeft = Math.max(
+                EDGE_GAP,
+                window.innerWidth - basket.offsetWidth - EDGE_GAP
+            );
+
+            return Math.max(
+                EDGE_GAP,
+                Math.min(Number(left) || 0, maxLeft)
+            );
+
+        }
+
+        function setPosition(left, top) {
+
+            const safeLeft = clampLeft(left);
+            const safeTop = clampTop(top);
+
+            basket.style.setProperty("position", "fixed");
+            basket.style.left = safeLeft + "px";
+            basket.style.top = safeTop + "px";
+            basket.style.right = "auto";
+            basket.style.bottom = "auto";
+
+            return {
+                left: safeLeft,
+                top: safeTop
+            };
+
+        }
+
+        function savePosition() {
+
+            try {
+
+                localStorage.setItem(
+                    STORAGE_KEY,
+                    JSON.stringify({
+                        side: savedSide,
+                        top: savedTop
+                    })
+                );
+
+            } catch (error) {
+
+                console.warn("Unable to save basket position:", error);
+
+            }
+
+        }
+
+        function snapToNearestEdge(top) {
+
+            const rect = basket.getBoundingClientRect();
+            const distanceLeft = rect.left;
+            const distanceRight = window.innerWidth - rect.right;
+
+            savedSide = distanceLeft <= distanceRight ? "left" : "right";
+            savedTop = clampTop(top);
+
+            const left = savedSide === "left"
+                ? EDGE_GAP
+                : window.innerWidth - basket.offsetWidth - EDGE_GAP;
+
+            setPosition(left, savedTop);
+            savePosition();
+
+        }
+
+        function restorePosition() {
+
+            try {
+
+                const saved = JSON.parse(
+                    localStorage.getItem(STORAGE_KEY) || "null"
+                );
+
+                if (saved && Number.isFinite(Number(saved.top))) {
+
+                    savedTop = clampTop(Number(saved.top));
+
+                    if (
+                        saved.side === "left" ||
+                        saved.side === "right"
+                    ) {
+                        savedSide = saved.side;
+                    } else {
+                        savedSide = "right";
+                    }
+
+                    const left = savedSide === "left"
+                        ? EDGE_GAP
+                        : window.innerWidth - basket.offsetWidth - EDGE_GAP;
+
+                    setPosition(left, savedTop);
+                    savePosition();
+
+                    return;
+
+                }
+
+            } catch (error) {
+
+                console.warn("Unable to restore basket position:", error);
+
+            }
+
+            savedSide = "right";
+
+            savedTop = clampTop(
+                window.innerHeight - basket.offsetHeight - EDGE_GAP
+            );
+
+            setPosition(
+                window.innerWidth - basket.offsetWidth - EDGE_GAP,
+                savedTop
+            );
+
+            savePosition();
+
+        }
+
+        basket.addEventListener("pointerdown", function (event) {
+
+            if (
+                event.pointerType === "mouse" &&
+                event.button !== 0
+            ) {
+                return;
+            }
+
+            if (dragging) return;
+
+            dragging = true;
+            moved = false;
+            activePointer = event.pointerId;
+
+            startX = event.clientX;
+            startY = event.clientY;
+
+            const rect = basket.getBoundingClientRect();
+
+            startLeft = rect.left;
+            startTop = rect.top;
+
+            basket.style.left = startLeft + "px";
+            basket.style.top = startTop + "px";
+            basket.style.right = "auto";
+            basket.style.bottom = "auto";
+
+            basket.classList.add("dragging");
+
+            try {
+                basket.setPointerCapture(event.pointerId);
+            } catch (error) {
+                console.warn("Pointer capture unavailable.");
+            }
+
+            event.preventDefault();
+
+        });
+
+        basket.addEventListener("pointermove", function (event) {
+
+            if (
+                !dragging ||
+                event.pointerId !== activePointer
+            ) {
+                return;
+            }
+
+            const deltaX = event.clientX - startX;
+            const deltaY = event.clientY - startY;
+
+            if (
+                Math.abs(deltaX) > DRAG_THRESHOLD ||
+                Math.abs(deltaY) > DRAG_THRESHOLD
+            ) {
+                moved = true;
+            }
+
+            if (moved) {
+
+                setPosition(
+                    startLeft + (deltaX * DRAG_SPEED),
+                    startTop + (deltaY * DRAG_SPEED)
+                );
+
+                if (event.cancelable) {
+                    event.preventDefault();
+                }
+
+            }
+
+        });
+
+        function finishDragging(event) {
+
+            if (
+                !dragging ||
+                (event && event.pointerId !== activePointer)
+            ) {
+                return;
+            }
+
+            if (moved) {
+
+                const currentRect = basket.getBoundingClientRect();
+
+                snapToNearestEdge(currentRect.top);
+
+                suppressClick = true;
+
+                clearTimeout(clickResetTimer);
+
+                clickResetTimer = setTimeout(function () {
+                    suppressClick = false;
+                    clickResetTimer = null;
+                }, 600);
+
+            }
+
+            dragging = false;
+            activePointer = null;
+
+            basket.classList.remove("dragging");
+
+        }
+
+        basket.addEventListener("pointerup", finishDragging);
+        basket.addEventListener("pointercancel", finishDragging);
+
+        basket.addEventListener("click", function (event) {
+
+            if (suppressClick) {
+
+                event.preventDefault();
+                event.stopPropagation();
+
+                suppressClick = false;
+
+                clearTimeout(clickResetTimer);
+                clickResetTimer = null;
+
+            }
+
+        }, true);
+
+        window.addEventListener("resize", function () {
+
+            if (dragging) return;
+
+            const currentTop = savedTop === null
+                ? basket.getBoundingClientRect().top
+                : savedTop;
+
+            savedTop = clampTop(currentTop);
+
+            const left = savedSide === "left"
+                ? EDGE_GAP
+                : window.innerWidth - basket.offsetWidth - EDGE_GAP;
+
+            setPosition(left, savedTop);
+            savePosition();
+
+        });
+
+        window.addEventListener("pageshow", updateCartCount);
+
+        window.addEventListener("storage", function (event) {
+
+            if (event.key === "amoireCart") {
+                updateCartCount();
+            }
+
+        });
+
+        updateCartCount();
+        restorePosition();
+
+    });
+    </script>
+
+</body>
+</html>

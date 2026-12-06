@@ -1,0 +1,1688 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Shop | Amoire Luxury</title>
+    <meta name="description" content="Explore the Amoire Luxury collection of fashion, shoes and accessories.">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        :root {
+            --shop-cream: #FFF9F2;
+            --shop-ivory: #F8F1E8;
+            --shop-burgundy: #76243B;
+            --shop-dark-burgundy: #511629;
+            --shop-gold: #C9A45C;
+            --shop-dark: #292323;
+            --shop-muted: #827A75;
+            --shop-border: #E9E0D7;
+        }
+
+        body {
+            background: var(--shop-cream);
+        }
+
+        /* SHOP LAYOUT */
+
+        .shop-section {
+            padding: 42px 24px 70px;
+        }
+
+        .shop-container {
+            width: 100%;
+            max-width: 1240px;
+            margin: 0 auto;
+        }
+
+        /* INTRODUCTION */
+
+        .shop-heading {
+            text-align: center;
+            margin-bottom: 34px;
+        }
+
+        .shop-eyebrow {
+            color: var(--shop-gold);
+            font-size: 9px;
+            font-weight: 600;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin: 0 0 9px;
+        }
+
+        .shop-heading h1 {
+            color: var(--shop-burgundy);
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(38px, 5vw, 53px);
+            font-weight: 600;
+            line-height: 1.05;
+            margin: 0 0 10px;
+        }
+
+        .shop-subtitle {
+            color: var(--shop-muted);
+            font-size: 11px;
+            line-height: 1.8;
+            letter-spacing: .2px;
+            margin: 0;
+        }
+
+        .shop-divider {
+            width: 42px;
+            height: 2px;
+            background: var(--shop-gold);
+            margin: 17px auto 0;
+        }
+
+        /* COLLECTION HEADER */
+
+        .collection-heading {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 15px;
+            padding-bottom: 12px;
+            margin-bottom: 21px;
+            border-bottom: 1px solid var(--shop-border);
+        }
+
+        .collection-heading h2 {
+            color: var(--shop-burgundy);
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 26px;
+            font-weight: 600;
+            margin: 0;
+        }
+
+        .collection-count {
+            color: var(--shop-muted);
+            font-size: 9px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            white-space: nowrap;
+        }
+
+        /* SEARCH AND FILTERS */
+
+        .shop-controls {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr 1fr;
+            gap: 13px;
+            margin-bottom: 22px;
+        }
+
+        .filter-control {
+            min-width: 0;
+        }
+
+        .filter-label {
+            display: block;
+            color: #8A716F;
+            font-size: 9px;
+            font-weight: 600;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-bottom: 7px;
+        }
+
+        .shop-search,
+        .shop-select {
+            width: 100%;
+            height: 43px;
+            padding: 0 13px;
+            background: #FFFFFF;
+            border: 1px solid var(--shop-border);
+            border-radius: 0;
+            color: var(--shop-dark);
+            font-family: 'Montserrat', sans-serif;
+            font-size: 10px;
+            outline: none;
+            box-sizing: border-box;
+            transition: border-color .2s ease;
+        }
+
+        .shop-search:focus,
+        .shop-select:focus {
+            border-color: var(--shop-burgundy);
+        }
+
+        .shop-search::placeholder {
+            color: #A49B94;
+        }
+
+        .shop-select {
+            cursor: pointer;
+        }
+
+        /* CATEGORY FILTERS */
+
+        .category-filters {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 28px;
+        }
+
+        .category-btn {
+            padding: 9px 16px;
+            background: transparent;
+            color: var(--shop-burgundy);
+            border: 1px solid #DCCDC4;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 9px;
+            font-weight: 600;
+            letter-spacing: .7px;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: background .2s ease, color .2s ease, border-color .2s ease;
+        }
+
+        .category-btn:hover,
+        .category-btn.active {
+            background: var(--shop-burgundy);
+            color: #FFFFFF;
+            border-color: var(--shop-burgundy);
+        }
+
+        .category-btn:focus-visible,
+        .reset-filters:focus-visible {
+            outline: 2px solid var(--shop-gold);
+            outline-offset: 3px;
+        }
+
+        /* PRODUCT GRID */
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 22px;
+        }
+
+        .product-card {
+            min-width: 0;
+            background: #FFFFFF;
+            border: 1px solid #EEE5DE;
+            overflow: hidden;
+            transition: transform .25s ease, box-shadow .25s ease;
+        }
+
+        .product-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 25px rgba(75, 35, 35, .08);
+        }
+
+        .product-card.hidden {
+            display: none;
+        }
+
+        .product-detail-link {
+            display: block;
+            color: inherit;
+            text-decoration: none;
+        }
+
+        .product-detail-link:focus-visible {
+            outline: 2px solid var(--shop-gold);
+            outline-offset: -3px;
+        }
+
+        /* PRODUCT IMAGES */
+
+        .product-image-wrapper {
+            width: 100%;
+            height: 225px;
+            padding: 15px;
+            background: #F6F1EB;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-sizing: border-box;
+        }
+
+        .product-card img {
+            display: block;
+            width: 100%;
+            height: 100%;
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+            margin: 0 auto;
+            transition: transform .35s ease;
+        }
+
+        .product-card:hover img {
+            transform: scale(1.045);
+        }
+
+        /* PRODUCT INFORMATION */
+
+        .product-info {
+            padding: 17px 16px 18px;
+            text-align: center;
+        }
+
+        .product-category {
+            color: #B08A45;
+            font-size: 8px;
+            font-weight: 600;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            margin: 0 0 8px;
+        }
+
+        .product-info h2 {
+            min-height: 48px;
+            color: var(--shop-dark);
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 22px;
+            font-weight: 600;
+            line-height: 1.2;
+            margin: 0 0 9px;
+        }
+
+        .product-info h2 a {
+            color: inherit;
+            text-decoration: none;
+            transition: color .2s ease;
+        }
+
+        .product-info h2 a:hover {
+            color: var(--shop-burgundy);
+        }
+
+        .product-price {
+            color: var(--shop-burgundy);
+            font-size: 14px;
+            font-weight: 700;
+            letter-spacing: .3px;
+            margin: 0 0 15px;
+        }
+
+        .product-info button {
+            width: 100%;
+            min-height: 41px;
+            padding: 10px;
+            background: var(--shop-burgundy);
+            color: #FFFFFF;
+            border: 1px solid var(--shop-burgundy);
+            font-family: 'Montserrat', sans-serif;
+            font-size: 9px;
+            font-weight: 600;
+            letter-spacing: .9px;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: background .2s ease, color .2s ease;
+        }
+
+        .product-info button:hover {
+            background: #FFFFFF;
+            color: var(--shop-burgundy);
+        }
+
+        .product-info button:focus-visible {
+            outline: 2px solid var(--shop-gold);
+            outline-offset: 3px;
+        }
+
+        /* EMPTY RESULTS */
+
+        .no-products {
+            display: none;
+            padding: 42px 20px;
+            text-align: center;
+            background: #FFFFFF;
+            border: 1px solid var(--shop-border);
+            margin-top: 18px;
+        }
+
+        .no-products h3 {
+            color: var(--shop-burgundy);
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 27px;
+            margin: 0 0 8px;
+        }
+
+        .no-products p {
+            color: var(--shop-muted);
+            font-size: 10px;
+            line-height: 1.8;
+            margin: 0 0 18px;
+        }
+
+        .reset-filters {
+            padding: 11px 18px;
+            background: var(--shop-burgundy);
+            color: #FFFFFF;
+            border: 1px solid var(--shop-burgundy);
+            font-family: 'Montserrat', sans-serif;
+            font-size: 9px;
+            font-weight: 600;
+            letter-spacing: 1px;
+            cursor: pointer;
+        }
+
+        /* TOAST */
+
+        .shop-toast {
+            position: fixed;
+            left: 50%;
+            bottom: 25px;
+            z-index: 100001;
+            width: max-content;
+            max-width: calc(100% - 40px);
+            padding: 13px 20px;
+            background: var(--shop-burgundy);
+            color: #FFFFFF;
+            font-size: 10px;
+            line-height: 1.6;
+            text-align: center;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, .15);
+            opacity: 0;
+            visibility: hidden;
+            transform: translate(-50%, 12px);
+            transition: opacity .2s ease, transform .2s ease, visibility .2s ease;
+        }
+
+        .shop-toast.show {
+            opacity: 1;
+            visibility: visible;
+            transform: translate(-50%, 0);
+        }
+
+        /* FOOTER */
+
+        footer {
+            padding: 32px 20px;
+            background: #2A2020;
+            color: #FFFFFF;
+            text-align: center;
+        }
+
+        footer h2 {
+            color: #FFFFFF;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 29px;
+            font-weight: 600;
+            margin: 0 0 7px;
+        }
+
+        footer p {
+            color: #D8CBC5;
+            font-size: 9px;
+            line-height: 1.8;
+            margin: 7px 0;
+        }
+
+        /* FLOATING BASKET - PRESERVED */
+
+        .floating-basket {
+            position: fixed !important;
+            right: 15px;
+            bottom: 15px;
+            left: auto;
+            top: auto;
+            width: 65px;
+            height: 65px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 999999 !important;
+            cursor: grab;
+            touch-action: none;
+            user-select: none;
+            -webkit-user-select: none;
+            -webkit-tap-highlight-color: transparent;
+            will-change: left, top;
+            transition: background-color .2s ease;
+        }
+
+        .floating-basket:active {
+            cursor: grabbing;
+        }
+
+        .floating-basket.dragging {
+            transition: none !important;
+            cursor: grabbing;
+        }
+
+        .floating-basket svg,
+        .floating-basket .basket-count {
+            pointer-events: none;
+        }
+
+        /* TABLET */
+
+        @media (max-width: 900px) {
+            .shop-section {
+                padding: 38px 22px 60px;
+            }
+
+            .product-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 20px;
+            }
+
+            .shop-controls {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .search-control {
+                grid-column: 1 / -1;
+            }
+        }
+
+        /* MOBILE */
+
+        @media (max-width: 580px) {
+            .shop-section {
+                padding: 32px 16px 50px;
+            }
+
+            .shop-heading {
+                margin-bottom: 29px;
+            }
+
+            .shop-heading h1 {
+                font-size: 39px;
+            }
+
+            .shop-subtitle {
+                font-size: 10px;
+            }
+
+            .collection-heading {
+                margin-bottom: 18px;
+            }
+
+            .collection-heading h2 {
+                font-size: 23px;
+            }
+
+            .collection-count {
+                font-size: 8px;
+            }
+
+            .shop-controls {
+                grid-template-columns: 1fr;
+                gap: 11px;
+            }
+
+            .search-control {
+                grid-column: auto;
+            }
+
+            .category-filters {
+                gap: 7px;
+                margin-bottom: 23px;
+            }
+
+            .category-btn {
+                padding: 9px 11px;
+                font-size: 8px;
+            }
+
+            .product-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 12px;
+            }
+
+            .product-image-wrapper {
+                height: 155px;
+                padding: 9px;
+            }
+
+            .product-info {
+                padding: 13px 9px 12px;
+            }
+
+            .product-category {
+                font-size: 7px;
+                letter-spacing: 1px;
+            }
+
+            .product-info h2 {
+                min-height: 43px;
+                font-size: 18px;
+            }
+
+            .product-price {
+                font-size: 12px;
+                margin-bottom: 11px;
+            }
+
+            .product-info button {
+                min-height: 38px;
+                padding: 9px 5px;
+                font-size: 8px;
+                letter-spacing: .5px;
+            }
+
+            .floating-basket {
+                width: 58px;
+                height: 58px;
+            }
+        }
+
+        @media (max-width: 360px) {
+            .product-grid {
+                grid-template-columns: 1fr;
+                max-width: 300px;
+                margin: 0 auto;
+            }
+
+            .product-image-wrapper {
+                height: 190px;
+            }
+
+            .product-info h2 {
+                min-height: auto;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .product-card,
+            .product-card img,
+            .category-btn,
+            .product-info button,
+            .shop-toast {
+                transition: none !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- HEADER -->
+
+    <header class="header">
+
+        <div class="logo-container">
+            <a href="index.html" aria-label="Amoire Luxury homepage">
+                <img
+                    src="images/amoire-logo.jpeg"
+                    alt="Amoire Luxury Logo"
+                    class="logo"
+                >
+            </a>
+        </div>
+
+        <nav class="navbar" aria-label="Main navigation">
+            <a href="index.html">Home</a>
+            <a href="shop.html" class="active">Shop</a>
+            <a href="index.html#categories">Categories</a>
+            <a href="index.html#contact">Contact</a>
+            <a href="login.html">Sign In</a>
+            <a href="register.html">Create Account</a>
+        </nav>
+
+    </header>
+
+
+    <!-- SHOP SECTION -->
+
+    <main class="shop-section">
+
+        <div class="shop-container">
+
+            <div class="shop-heading">
+                <p class="shop-eyebrow">THE AMOIRE COLLECTION</p>
+
+                <h1>Discover Amoire Luxury</h1>
+
+                <p class="shop-subtitle">
+                    Timeless elegance, carefully selected for your lifestyle.
+                </p>
+
+                <div class="shop-divider"></div>
+            </div>
+
+
+            <div class="collection-heading">
+
+                <h2>Featured Collection</h2>
+
+                <span class="collection-count" id="collection-count">
+                    03 Selected Pieces
+                </span>
+
+            </div>
+
+
+            <!-- SEARCH AND SORT -->
+
+            <div class="shop-controls">
+
+                <div class="filter-control search-control">
+
+                    <label class="filter-label" for="product-search">
+                        Search Products
+                    </label>
+
+                    <input
+                        type="search"
+                        id="product-search"
+                        class="shop-search"
+                        placeholder="Search products or categories..."
+                        autocomplete="off"
+                    >
+
+                </div>
+
+
+                <div class="filter-control">
+
+                    <label class="filter-label" for="category-select">
+                        Shop by Category
+                    </label>
+
+                    <select id="category-select" class="shop-select">
+                        <option value="all">All Categories</option>
+                        <option value="fashion">Fashion &amp; Clothing</option>
+                        <option value="shoes">Shoes &amp; Sneakers</option>
+                        <option value="accessories">Accessories</option>
+                    </select>
+
+                </div>
+
+
+                <div class="filter-control">
+
+                    <label class="filter-label" for="price-sort">
+                        Sort Products
+                    </label>
+
+                    <select id="price-sort" class="shop-select">
+                        <option value="default">Default Sorting</option>
+                        <option value="low-high">Price: Low to High</option>
+                        <option value="high-low">Price: High to Low</option>
+                    </select>
+
+                </div>
+
+            </div>
+
+
+            <!-- CATEGORY BUTTONS -->
+
+            <div class="category-filters">
+
+                <button type="button" class="category-btn active" data-category="all">
+                    All Products
+                </button>
+
+                <button type="button" class="category-btn" data-category="fashion">
+                    Fashion
+                </button>
+
+                <button type="button" class="category-btn" data-category="shoes">
+                    Shoes
+                </button>
+
+                <button type="button" class="category-btn" data-category="accessories">
+                    Accessories
+                </button>
+
+            </div>
+
+
+            <!-- PRODUCT COLLECTION -->
+
+            <div class="product-grid" id="product-grid">
+
+                <!-- PRODUCT 1 -->
+
+                <article
+                    class="product-card"
+                    data-category="shoes"
+                    data-price="45000"
+                    data-name="Black Luxury Fashion Sneakers"
+                >
+
+                    <a
+                        href="product-details.html"
+                        class="product-detail-link"
+                        aria-label="View details for Black Luxury Fashion Sneakers"
+                    >
+                        <div class="product-image-wrapper">
+                            <img
+                                src="images/black-sneakers.jpeg"
+                                alt="Black Luxury Fashion Sneakers"
+                                loading="lazy"
+                            >
+                        </div>
+                    </a>
+
+                    <div class="product-info">
+
+                        <p class="product-category">Shoes &amp; Sneakers</p>
+
+                        <h2>
+                            <a href="product-details.html">
+                                Black Luxury Fashion Sneakers
+                            </a>
+                        </h2>
+
+                        <p class="product-price">₦45,000</p>
+
+                        <button
+                            type="button"
+                            class="add-to-cart"
+                            data-name="Black Luxury Fashion Sneakers"
+                            data-price="45000"
+                        >
+                            Add to Shopping Bag
+                        </button>
+
+                    </div>
+
+                </article>
+
+
+                <!-- PRODUCT 2 -->
+
+                <article
+                    class="product-card"
+                    data-category="fashion"
+                    data-price="65000"
+                    data-name="Elegant Ladies Corporate Wear"
+                >
+
+                    <a
+                        href="office-wear-details.html"
+                        class="product-detail-link"
+                        aria-label="View details for Elegant Ladies Corporate Wear"
+                    >
+                        <div class="product-image-wrapper">
+                            <img
+                                src="images/office-wear.jpeg"
+                                alt="Elegant Ladies Corporate Wear"
+                                loading="lazy"
+                            >
+                        </div>
+                    </a>
+
+                    <div class="product-info">
+
+                        <p class="product-category">Fashion &amp; Clothing</p>
+
+                        <h2>
+                            <a href="office-wear-details.html">
+                                Elegant Ladies Corporate Wear
+                            </a>
+                        </h2>
+
+                        <p class="product-price">₦65,000</p>
+
+                        <button
+                            type="button"
+                            class="add-to-cart"
+                            data-name="Elegant Ladies Corporate Wear"
+                            data-price="65000"
+                        >
+                            Add to Shopping Bag
+                        </button>
+
+                    </div>
+
+                </article>
+
+
+                <!-- PRODUCT 3 -->
+
+                <article
+                    class="product-card"
+                    data-category="accessories"
+                    data-price="55000"
+                    data-name="Luxury Ladies Tote Bag"
+                >
+
+                    <a
+                        href="bag-details.html"
+                        class="product-detail-link"
+                        aria-label="View details for Luxury Ladies Tote Bag"
+                    >
+                        <div class="product-image-wrapper">
+                            <img
+                                src="images/luxury-tote-bag.jpeg"
+                                alt="Luxury Ladies Tote Bag"
+                                loading="lazy"
+                            >
+                        </div>
+                    </a>
+
+                    <div class="product-info">
+
+                        <p class="product-category">Accessories</p>
+
+                        <h2>
+                            <a href="bag-details.html">
+                                Luxury Ladies Tote Bag
+                            </a>
+                        </h2>
+
+                        <p class="product-price">₦55,000</p>
+
+                        <button
+                            type="button"
+                            class="add-to-cart"
+                            data-name="Luxury Ladies Tote Bag"
+                            data-price="55000"
+                        >
+                            Add to Shopping Bag
+                        </button>
+
+                    </div>
+
+                </article>
+
+            </div>
+
+
+            <!-- NO RESULTS MESSAGE -->
+
+            <div class="no-products" id="no-products">
+
+                <h3>No Products Found</h3>
+
+                <p>
+                    We couldn't find a product matching your search.
+                    Try another search or reset your filters.
+                </p>
+
+                <button
+                    type="button"
+                    class="reset-filters"
+                    id="reset-filters"
+                >
+                    CLEAR FILTERS
+                </button>
+
+            </div>
+
+        </div>
+
+    </main>
+
+
+    <!-- FOOTER -->
+
+    <footer id="contact">
+
+        <h2>Amoire Luxury</h2>
+
+        <p>Elegance in Every Detail.</p>
+
+        <p>&copy; 2026 Amoire Luxury. All Rights Reserved.</p>
+
+    </footer>
+
+
+    <!-- SHOPPING BAG NOTIFICATION -->
+
+    <div
+        class="shop-toast"
+        id="shop-toast"
+        role="status"
+        aria-live="polite"
+    ></div>
+
+
+    <!-- FLOATING SHOPPING BASKET -->
+
+    <a
+        href="cart.html"
+        class="floating-basket"
+        id="floating-basket"
+        aria-label="Open shopping basket"
+        title="Drag to reposition or click to view your basket"
+    >
+
+        <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="28"
+            height="28"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+        >
+            <path d="M5 8h14l1 13H4L5 8Z"/>
+            <path d="M9 8a3 3 0 0 1 6 0"/>
+        </svg>
+
+        <span id="cart-count" class="basket-count" aria-live="polite">0</span>
+
+    </a>
+
+
+    <!-- JAVASCRIPT -->
+
+    <script>
+
+    document.addEventListener("DOMContentLoaded", function () {
+
+        // =====================================
+        // PRODUCT SEARCH AND FILTERING
+        // =====================================
+
+        const productGrid = document.getElementById("product-grid");
+
+        const productCards = Array.from(
+            document.querySelectorAll(".product-card")
+        );
+
+        const productSearch = document.getElementById("product-search");
+        const categorySelect = document.getElementById("category-select");
+        const priceSort = document.getElementById("price-sort");
+        const categoryButtons = document.querySelectorAll(".category-btn");
+        const collectionCount = document.getElementById("collection-count");
+        const noProducts = document.getElementById("no-products");
+        const resetFiltersButton = document.getElementById("reset-filters");
+
+        let selectedCategory = "all";
+
+        function readCategoryFromURL() {
+
+            const parameters = new URLSearchParams(window.location.search);
+
+            const requestedCategory = (
+                parameters.get("category") || "all"
+            ).toLowerCase();
+
+            const validCategories = [
+                "all",
+                "fashion",
+                "shoes",
+                "accessories"
+            ];
+
+            return validCategories.includes(requestedCategory)
+                ? requestedCategory
+                : "all";
+        }
+
+        function updateCategoryURL(category) {
+
+            const url = new URL(window.location.href);
+
+            if (category === "all") {
+                url.searchParams.delete("category");
+            } else {
+                url.searchParams.set("category", category);
+            }
+
+            window.history.replaceState({}, "", url);
+        }
+
+        function updateCategoryButtons() {
+
+            categoryButtons.forEach(function(button) {
+
+                const isActive =
+                    button.dataset.category === selectedCategory;
+
+                button.classList.toggle("active", isActive);
+
+                button.setAttribute(
+                    "aria-pressed",
+                    String(isActive)
+                );
+
+            });
+        }
+
+        function filterAndSortProducts() {
+
+            const searchText = productSearch.value.trim().toLowerCase();
+            const selectedSort = priceSort.value;
+            const visibleProducts = [];
+
+            productCards.forEach(function(card) {
+
+                const productName =
+                    (card.dataset.name || "").toLowerCase();
+
+                const productCategory =
+                    (card.dataset.category || "").toLowerCase();
+
+                const categoryLabel =
+                    (card.querySelector(".product-category")?.textContent || "").toLowerCase();
+
+                const matchesSearch =
+                    productName.includes(searchText) ||
+                    productCategory.includes(searchText) ||
+                    categoryLabel.includes(searchText);
+
+                const matchesCategory =
+                    selectedCategory === "all" ||
+                    productCategory === selectedCategory;
+
+                const isVisible = matchesSearch && matchesCategory;
+
+                card.classList.toggle("hidden", !isVisible);
+
+                if (isVisible) {
+                    visibleProducts.push(card);
+                }
+
+            });
+
+            if (selectedSort === "low-high") {
+
+                visibleProducts.sort(function(a, b) {
+                    return Number(a.dataset.price) -
+                           Number(b.dataset.price);
+                });
+
+            } else if (selectedSort === "high-low") {
+
+                visibleProducts.sort(function(a, b) {
+                    return Number(b.dataset.price) -
+                           Number(a.dataset.price);
+                });
+
+            } else {
+
+                visibleProducts.sort(function(a, b) {
+                    return productCards.indexOf(a) -
+                           productCards.indexOf(b);
+                });
+
+            }
+
+            visibleProducts.forEach(function(card) {
+                productGrid.appendChild(card);
+            });
+
+            collectionCount.textContent =
+                String(visibleProducts.length).padStart(2, "0") +
+                (visibleProducts.length === 1
+                    ? " Piece Available"
+                    : " Pieces Available");
+
+            noProducts.style.display =
+                visibleProducts.length === 0 ? "block" : "none";
+        }
+
+        productSearch.addEventListener("input", filterAndSortProducts);
+
+        categorySelect.addEventListener("change", function() {
+
+            selectedCategory = categorySelect.value;
+
+            updateCategoryButtons();
+            updateCategoryURL(selectedCategory);
+            filterAndSortProducts();
+
+        });
+
+        priceSort.addEventListener("change", filterAndSortProducts);
+
+        categoryButtons.forEach(function(button) {
+
+            button.addEventListener("click", function() {
+
+                selectedCategory = button.dataset.category;
+
+                categorySelect.value = selectedCategory;
+
+                updateCategoryButtons();
+                updateCategoryURL(selectedCategory);
+                filterAndSortProducts();
+
+            });
+
+        });
+
+        resetFiltersButton.addEventListener("click", function() {
+
+            productSearch.value = "";
+            selectedCategory = "all";
+            categorySelect.value = "all";
+            priceSort.value = "default";
+
+            updateCategoryButtons();
+            updateCategoryURL("all");
+            filterAndSortProducts();
+
+        });
+
+        selectedCategory = readCategoryFromURL();
+        categorySelect.value = selectedCategory;
+
+        updateCategoryButtons();
+        filterAndSortProducts();
+
+
+        // =====================================
+        // SHOPPING CART FUNCTIONS
+        // =====================================
+
+        function getCart() {
+
+            try {
+
+                const savedCart = localStorage.getItem("amoireCart");
+                const cart = JSON.parse(savedCart || "[]");
+
+                return Array.isArray(cart) ? cart : [];
+
+            } catch (error) {
+
+                console.error("Unable to read shopping cart:", error);
+                return [];
+
+            }
+        }
+
+        function saveCart(cart) {
+
+            try {
+
+                localStorage.setItem(
+                    "amoireCart",
+                    JSON.stringify(cart)
+                );
+
+                return true;
+
+            } catch (error) {
+
+                console.error("Unable to save shopping cart:", error);
+
+                showToast(
+                    "Your shopping bag could not be updated. Please try again."
+                );
+
+                return false;
+
+            }
+        }
+
+        function updateCartCount() {
+
+            const cart = getCart();
+
+            const totalItems = cart.reduce(function(total, item) {
+
+                const quantity = Number(item.quantity);
+
+                return total + (
+                    Number.isFinite(quantity) && quantity > 0
+                        ? Math.floor(quantity)
+                        : 0
+                );
+
+            }, 0);
+
+            const counter = document.getElementById("cart-count");
+
+            if (counter) {
+                counter.textContent = totalItems;
+            }
+        }
+
+        const shopToast = document.getElementById("shop-toast");
+
+        let toastTimeout = null;
+
+        function showToast(message) {
+
+            shopToast.textContent = message;
+            shopToast.classList.add("show");
+
+            if (toastTimeout) {
+                clearTimeout(toastTimeout);
+            }
+
+            toastTimeout = setTimeout(function() {
+
+                shopToast.classList.remove("show");
+                toastTimeout = null;
+
+            }, 2500);
+        }
+
+        function addToCart(productName, productPrice) {
+
+            const cart = getCart();
+
+            const existingProduct = cart.find(function(item) {
+
+                return (
+                    item &&
+                    item.name === productName &&
+                    !item.size &&
+                    !item.colour &&
+                    Number(item.price) === productPrice
+                );
+
+            });
+
+            if (existingProduct) {
+
+                existingProduct.quantity =
+                    (Number(existingProduct.quantity) || 0) + 1;
+
+            } else {
+
+                cart.push({
+                    name: productName,
+                    price: productPrice,
+                    quantity: 1
+                });
+
+            }
+
+            if (saveCart(cart)) {
+
+                updateCartCount();
+
+                showToast(
+                    productName + " has been added to your shopping bag."
+                );
+
+            }
+        }
+
+        document.querySelectorAll(".add-to-cart").forEach(function(button) {
+
+            button.addEventListener("click", function() {
+
+                const productName = button.dataset.name;
+                const productPrice = Number(button.dataset.price);
+
+                if (
+                    !productName ||
+                    !Number.isFinite(productPrice) ||
+                    productPrice <= 0
+                ) {
+
+                    showToast(
+                        "Unable to add this product. Please try again."
+                    );
+
+                    return;
+                }
+
+                addToCart(productName, productPrice);
+
+            });
+
+        });
+
+
+        // =====================================
+        // FLOATING BASKET DRAG AND SNAP SYSTEM
+        // PRESERVED FROM YOUR EXISTING VERSION
+        // =====================================
+
+        const basket = document.getElementById("floating-basket");
+
+        const STORAGE_KEY = "amoireBasketPosition";
+
+        const EDGE_GAP = 15;
+
+        const DRAG_THRESHOLD = 8;
+
+        const DRAG_SPEED = 1;
+
+        let dragging = false;
+        let moved = false;
+        let suppressClick = false;
+        let activePointer = null;
+
+        let startX = 0;
+        let startY = 0;
+        let startLeft = 0;
+        let startTop = 0;
+
+        let savedSide = "right";
+        let savedTop = null;
+
+        let clickResetTimer = null;
+
+        function clampTop(top) {
+
+            const maxTop = Math.max(
+                EDGE_GAP,
+                window.innerHeight - basket.offsetHeight - EDGE_GAP
+            );
+
+            return Math.max(
+                EDGE_GAP,
+                Math.min(Number(top) || 0, maxTop)
+            );
+        }
+
+        function clampLeft(left) {
+
+            const maxLeft = Math.max(
+                EDGE_GAP,
+                window.innerWidth - basket.offsetWidth - EDGE_GAP
+            );
+
+            return Math.max(
+                EDGE_GAP,
+                Math.min(Number(left) || 0, maxLeft)
+            );
+        }
+
+        function setPosition(left, top) {
+
+            const safeLeft = clampLeft(left);
+            const safeTop = clampTop(top);
+
+            basket.style.position = "fixed";
+            basket.style.left = safeLeft + "px";
+            basket.style.top = safeTop + "px";
+            basket.style.right = "auto";
+            basket.style.bottom = "auto";
+
+            return {
+                left: safeLeft,
+                top: safeTop
+            };
+        }
+
+        function savePosition() {
+
+            try {
+
+                localStorage.setItem(
+                    STORAGE_KEY,
+                    JSON.stringify({
+                        side: savedSide,
+                        top: savedTop
+                    })
+                );
+
+            } catch (error) {
+
+                console.warn(
+                    "Unable to save basket position:",
+                    error
+                );
+
+            }
+        }
+
+        function snapToNearestEdge(top) {
+
+            const rect = basket.getBoundingClientRect();
+
+            const distanceLeft = rect.left;
+            const distanceRight = window.innerWidth - rect.right;
+
+            savedSide = distanceLeft <= distanceRight
+                ? "left"
+                : "right";
+
+            savedTop = clampTop(top);
+
+            const left = savedSide === "left"
+                ? EDGE_GAP
+                : window.innerWidth - basket.offsetWidth - EDGE_GAP;
+
+            setPosition(left, savedTop);
+
+            savePosition();
+        }
+
+        function restorePosition() {
+
+            try {
+
+                const saved = JSON.parse(
+                    localStorage.getItem(STORAGE_KEY) || "null"
+                );
+
+                if (saved && Number.isFinite(Number(saved.top))) {
+
+                    savedTop = clampTop(Number(saved.top));
+
+                    if (
+                        saved.side === "left" ||
+                        saved.side === "right"
+                    ) {
+
+                        savedSide = saved.side;
+
+                    } else if (Number.isFinite(Number(saved.left))) {
+
+                        const oldLeft = clampLeft(Number(saved.left));
+
+                        const oldRight =
+                            window.innerWidth -
+                            oldLeft -
+                            basket.offsetWidth;
+
+                        savedSide = oldLeft <= oldRight
+                            ? "left"
+                            : "right";
+
+                    } else {
+
+                        savedSide = "right";
+
+                    }
+
+                    const left = savedSide === "left"
+                        ? EDGE_GAP
+                        : window.innerWidth - basket.offsetWidth - EDGE_GAP;
+
+                    setPosition(left, savedTop);
+
+                    savePosition();
+
+                    return;
+                }
+
+            } catch (error) {
+
+                console.warn(
+                    "Unable to restore basket position. Using default position.",
+                    error
+                );
+
+            }
+
+            savedSide = "right";
+
+            savedTop = clampTop(
+                window.innerHeight -
+                basket.offsetHeight -
+                EDGE_GAP
+            );
+
+            setPosition(
+                window.innerWidth -
+                basket.offsetWidth -
+                EDGE_GAP,
+                savedTop
+            );
+
+            savePosition();
+        }
+
+        basket.addEventListener("pointerdown", function(event) {
+
+            if (
+                event.pointerType === "mouse" &&
+                event.button !== 0
+            ) {
+                return;
+            }
+
+            if (dragging) return;
+
+            dragging = true;
+            moved = false;
+            activePointer = event.pointerId;
+
+            startX = event.clientX;
+            startY = event.clientY;
+
+            const rect = basket.getBoundingClientRect();
+
+            startLeft = rect.left;
+            startTop = rect.top;
+
+            basket.style.left = startLeft + "px";
+            basket.style.top = startTop + "px";
+            basket.style.right = "auto";
+            basket.style.bottom = "auto";
+
+            basket.classList.add("dragging");
+
+            try {
+                basket.setPointerCapture(event.pointerId);
+            } catch (error) {
+                console.warn("Pointer capture unavailable.");
+            }
+
+            event.preventDefault();
+
+        });
+
+        function handlePointerMove(event) {
+
+            if (
+                !dragging ||
+                event.pointerId !== activePointer
+            ) {
+                return;
+            }
+
+            const deltaX = event.clientX - startX;
+            const deltaY = event.clientY - startY;
+
+            if (
+                Math.abs(deltaX) > DRAG_THRESHOLD ||
+                Math.abs(deltaY) > DRAG_THRESHOLD
+            ) {
+                moved = true;
+            }
+
+            if (moved) {
+
+                setPosition(
+                    startLeft + (deltaX * DRAG_SPEED),
+                    startTop + (deltaY * DRAG_SPEED)
+                );
+
+                event.preventDefault();
+            }
+        }
+
+        basket.addEventListener("pointermove", handlePointerMove);
+
+        function finishDragging(event) {
+
+            if (
+                !dragging ||
+                (event && event.pointerId !== activePointer)
+            ) {
+                return;
+            }
+
+            if (moved) {
+
+                const currentRect = basket.getBoundingClientRect();
+
+                snapToNearestEdge(currentRect.top);
+
+                suppressClick = true;
+
+                clearTimeout(clickResetTimer);
+
+                clickResetTimer = setTimeout(function() {
+
+                    suppressClick = false;
+                    clickResetTimer = null;
+
+                }, 600);
+
+            }
+
+            dragging = false;
+            activePointer = null;
+
+            basket.classList.remove("dragging");
+        }
+
+        basket.addEventListener("pointerup", finishDragging);
+        basket.addEventListener("pointercancel", finishDragging);
+
+        basket.addEventListener("click", function(event) {
+
+            if (suppressClick) {
+
+                event.preventDefault();
+                event.stopPropagation();
+
+                suppressClick = false;
+
+                clearTimeout(clickResetTimer);
+                clickResetTimer = null;
+
+            }
+
+        }, true);
+
+        window.addEventListener("resize", function() {
+
+            if (dragging) return;
+
+            const currentTop = savedTop === null
+                ? basket.getBoundingClientRect().top
+                : savedTop;
+
+            savedTop = clampTop(currentTop);
+
+            const left = savedSide === "left"
+                ? EDGE_GAP
+                : window.innerWidth - basket.offsetWidth - EDGE_GAP;
+
+            setPosition(left, savedTop);
+
+            savePosition();
+
+        });
+
+        window.addEventListener("pageshow", updateCartCount);
+
+        window.addEventListener("storage", function(event) {
+
+            if (event.key === "amoireCart") {
+                updateCartCount();
+            }
+
+        });
+
+        updateCartCount();
+        restorePosition();
+
+    });
+
+    </script>
+
+</body>
+</html>

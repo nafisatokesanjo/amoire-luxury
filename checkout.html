@@ -1,0 +1,1484 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Checkout | Amoire Luxury</title>
+    <meta name="description" content="Complete your Amoire Luxury shopping experience.">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+    <style>
+        :root {
+            --cream:#FFF9F2;
+            --ivory:#F8F1E8;
+            --burgundy:#76243B;
+            --dark-burgundy:#511629;
+            --deep:#32151F;
+            --gold:#C9A45C;
+            --dark:#242020;
+            --grey:#77716D;
+            --muted:#9A918B;
+            --border:#E9E0D7;
+            --white:#FFFFFF;
+        }
+
+        .checkout-page,.checkout-page *{box-sizing:border-box}
+        .checkout-page{min-height:100vh;padding-bottom:80px;background:radial-gradient(ellipse at 5% 15%,rgba(201,164,92,.055),transparent 30%),var(--cream);color:var(--dark);font-family:'Montserrat',sans-serif}
+        .checkout-topbar{min-height:84px;padding:0 6%;display:flex;align-items:center;justify-content:space-between;background:rgba(255,249,242,.96);border-bottom:1px solid rgba(118,36,59,.10)}
+        .checkout-brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+        .checkout-brand img{width:43px;height:43px;object-fit:contain}
+        .brand-name{display:flex;flex-direction:column;gap:1px}
+        .brand-name strong{font-family:'Cormorant Garamond',serif;font-size:29px;font-weight:700;letter-spacing:2px;line-height:1;color:var(--burgundy)}
+        .brand-name small{font-size:7px;letter-spacing:3px;font-weight:600;color:var(--gold)}
+        .checkout-back-link{display:inline-flex;align-items:center;gap:9px;color:var(--burgundy);text-decoration:none;font-size:9px;font-weight:700;letter-spacing:1px;text-transform:uppercase;transition:color .2s}
+        .checkout-back-link:hover{color:var(--gold)}
+        .checkout-back-link span{font-size:17px;font-weight:400}
+        .checkout-shell{max-width:1250px;margin:0 auto;padding:58px 35px 0}
+        .checkout-intro{display:flex;align-items:flex-end;justify-content:space-between;gap:30px;padding-bottom:30px;border-bottom:1px solid var(--border);margin-bottom:30px}
+        .intro-left{max-width:570px}
+        .checkout-eyebrow{display:flex;align-items:center;gap:10px;color:var(--gold);font-size:9px;font-weight:700;letter-spacing:3px;text-transform:uppercase;margin-bottom:12px}
+        .checkout-eyebrow::before{content:"";width:24px;height:1px;background:var(--gold)}
+        .checkout-intro h1{font-family:'Cormorant Garamond',serif;font-size:clamp(43px,5vw,65px);font-weight:500;letter-spacing:-1.5px;line-height:.95;color:var(--deep)}
+        .checkout-intro h1 em{color:var(--burgundy);font-weight:400}
+        .checkout-intro p{margin-top:14px;font-size:10px;line-height:1.8;color:var(--grey);letter-spacing:.2px}
+        .intro-side{text-align:right;padding-bottom:5px;flex-shrink:0}
+        .intro-side strong{display:block;font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:500;color:var(--burgundy)}
+        .intro-side span{display:block;margin-top:4px;color:var(--muted);font-size:8px;letter-spacing:1.4px;text-transform:uppercase}
+        .checkout-progress{display:flex;align-items:center;max-width:480px;margin-bottom:36px}
+        .progress-step{display:flex;align-items:center;gap:9px;color:var(--muted);font-size:8px;font-weight:600;letter-spacing:.7px;text-transform:uppercase;white-space:nowrap}
+        .progress-number{width:25px;height:25px;border:1px solid var(--border);border-radius:50%;display:grid;place-items:center;font-size:9px;color:var(--grey)}
+        .progress-step.completed .progress-number{background:var(--burgundy);border-color:var(--burgundy);color:white}
+        .progress-step.active{color:var(--burgundy)}
+        .progress-step.active .progress-number{background:var(--deep);border-color:var(--deep);color:white}
+        .progress-line{flex:1;height:1px;min-width:25px;background:var(--border);margin:0 12px}
+        .checkout-content{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(340px,.8fr);gap:55px;align-items:start}
+        .customer-details,.order-summary{min-width:0}
+        .section-heading{display:flex;align-items:flex-start;gap:15px;margin-bottom:23px}
+        .section-index{font-family:'Cormorant Garamond',serif;color:var(--gold);font-size:29px;line-height:1}
+        .section-heading h2{font-family:'Cormorant Garamond',serif;font-size:30px;line-height:1;font-weight:600;color:var(--deep)}
+        .section-heading p{margin-top:7px;font-size:9px;color:var(--muted);line-height:1.6}
+        #checkout-form{display:flex;flex-direction:column;gap:0}
+        .form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:17px 16px}
+        .form-field{display:flex;flex-direction:column;gap:8px;min-width:0}
+        .form-field.full-width{grid-column:1/-1}
+        .form-field label{font-size:9px;font-weight:700;letter-spacing:.45px;color:#49403E}
+        .form-field input,.form-field textarea{width:100%;min-width:0;padding:14px 15px;border:1px solid #E7DED6;border-radius:2px;background:rgba(255,255,255,.72);color:var(--dark);font-family:'Montserrat',sans-serif;font-size:10px;outline:none;transition:border-color .25s,background .25s,box-shadow .25s}
+        .form-field input::placeholder,.form-field textarea::placeholder{color:#B4AAA3;font-weight:400}
+        .form-field input:hover,.form-field textarea:hover{border-color:#CDB9A6}
+        .form-field input:focus,.form-field textarea:focus{background:white;border-color:var(--burgundy);box-shadow:0 0 0 3px rgba(118,36,59,.055)}
+        .form-field textarea{min-height:95px;resize:vertical;line-height:1.7}
+        .form-divider{display:flex;align-items:center;gap:12px;margin:31px 0 22px}
+        .form-divider span{font-size:8px;font-weight:700;color:var(--burgundy);letter-spacing:1.7px;text-transform:uppercase;white-space:nowrap}
+        .form-divider::after{content:"";height:1px;flex:1;background:var(--border)}
+        .payment-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:8px}
+        .payment-option{position:relative;display:flex;align-items:flex-start;gap:12px;padding:17px 14px;min-height:91px;background:rgba(255,255,255,.68);border:1px solid var(--border);cursor:pointer;transition:border-color .25s,background .25s}
+        .payment-option:hover{border-color:#C8AA85;background:white}
+        .payment-option:has(input:checked){border-color:var(--burgundy);background:#FFFBF8;box-shadow:inset 0 0 0 1px var(--burgundy)}
+        .payment-option input{position:absolute;opacity:0;pointer-events:none}
+        .payment-icon{width:37px;height:37px;flex-shrink:0;display:grid;place-items:center;background:var(--ivory);color:var(--burgundy)}
+        .payment-icon svg{width:19px;height:19px}
+        .payment-copy{flex:1;min-width:0;padding-top:2px}
+        .payment-copy strong{display:block;color:var(--deep);font-size:9px;font-weight:700;line-height:1.5}
+        .payment-copy small{display:block;margin-top:4px;color:var(--muted);font-size:8px;line-height:1.5}
+        .payment-check{width:15px;height:15px;border:1px solid #D7CBC0;border-radius:50%;flex-shrink:0;display:grid;place-items:center;margin-top:2px;color:transparent;font-size:9px}
+        .payment-option:has(input:checked) .payment-check{background:var(--burgundy);border-color:var(--burgundy);color:white}
+        .payment-option:focus-within{outline:2px solid rgba(118,36,59,.15);outline-offset:3px}
+        .delivery-notice{margin-top:31px;padding:21px 22px;background:#F7F0E7;border-left:2px solid var(--gold)}
+        .delivery-notice-heading{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+        .delivery-notice-heading svg{width:17px;height:17px;color:var(--burgundy)}
+        .delivery-notice h3{font-family:'Cormorant Garamond',serif;font-size:19px;font-weight:600;color:var(--deep)}
+        .delivery-notice p,.delivery-notice li{color:var(--grey);font-size:9px;line-height:1.9}
+        .delivery-notice ul{padding-left:15px;margin:9px 0 12px}
+        .delivery-notice strong{color:var(--burgundy);font-size:9px;font-weight:700}
+        .order-summary{position:sticky;top:22px;background:white;border:1px solid var(--border);box-shadow:0 12px 40px rgba(50,21,31,.055)}
+        .summary-top{padding:24px 25px 20px;background:var(--deep);color:white;position:relative;overflow:hidden}
+        .summary-top::after{content:"A";position:absolute;right:13px;top:-34px;font-family:'Cormorant Garamond',serif;font-size:125px;line-height:1;color:rgba(255,255,255,.045);pointer-events:none}
+        .summary-top small{display:block;color:var(--gold);font-size:8px;font-weight:700;letter-spacing:2px;text-transform:uppercase;margin-bottom:7px}
+        .summary-top h2{font-family:'Cormorant Garamond',serif;font-size:29px;line-height:1;font-weight:500;color:white}
+        .summary-top p{color:rgba(255,255,255,.6);font-size:8px;margin-top:8px}
+        .summary-body{padding:22px 24px 24px}
+        .summary-products-label{display:flex;justify-content:space-between;align-items:center;padding-bottom:13px;margin-bottom:15px;border-bottom:1px solid var(--border)}
+        .summary-products-label span:first-child{font-size:8px;font-weight:700;color:var(--burgundy);letter-spacing:1.4px;text-transform:uppercase}
+        .summary-products-label span:last-child{font-size:8px;color:var(--muted)}
+        #checkout-items{display:flex;flex-direction:column;gap:15px}
+        .order-item{display:grid;grid-template-columns:76px minmax(0,1fr);gap:13px;align-items:start;padding-bottom:15px;border-bottom:1px solid #F0EAE4}
+        .order-item img{width:76px;height:86px;object-fit:cover;background:var(--ivory);display:block}
+        .order-item-details{min-width:0;display:flex;flex-direction:column;gap:4px;padding-top:2px}
+        .order-item-details h3{font-family:'Cormorant Garamond',serif;color:var(--deep);font-size:19px;font-weight:600;line-height:1.1;overflow-wrap:anywhere}
+        .order-item-details p{color:var(--grey);font-size:8px;line-height:1.6}
+        .order-item-details .item-total{margin-top:5px;font-size:10px;color:var(--burgundy);font-weight:700}
+        .order-total{padding-top:18px}
+        .summary-row{display:flex;justify-content:space-between;gap:12px;align-items:center;margin-bottom:14px;color:var(--grey);font-size:9px}
+        .summary-row span:last-child{text-align:right;color:var(--dark);font-weight:600}
+        .summary-row .delivery-pending{color:var(--gold);font-size:8px;font-weight:600}
+        .summary-total{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:20px;padding:17px 0;border-top:1px solid var(--deep);border-bottom:1px solid var(--border)}
+        .summary-total span:first-child{color:var(--deep);font-size:10px;font-weight:700;letter-spacing:.7px;text-transform:uppercase}
+        .summary-total span:last-child{color:var(--burgundy);font-family:'Cormorant Garamond',serif;font-size:27px;font-weight:600;text-align:right}
+        .checkout-button{width:100%;min-height:53px;margin-top:20px;padding:15px;border:1px solid var(--burgundy);background:var(--burgundy);color:white;font-family:'Montserrat',sans-serif;font-size:9px;font-weight:700;letter-spacing:1.8px;text-transform:uppercase;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:12px;transition:background .25s,border-color .25s,transform .25s}
+        .checkout-button span{font-size:16px;font-weight:400;transition:transform .25s}
+        .checkout-button:hover:not(:disabled){background:var(--deep);border-color:var(--deep)}
+        .checkout-button:hover:not(:disabled) span{transform:translateX(4px)}
+        .checkout-button:active:not(:disabled){transform:scale(.99)}
+        .checkout-button:disabled{opacity:.65;cursor:not-allowed}
+        .checkout-status{display:none;padding:13px;margin-top:13px;font-size:9px;line-height:1.8;background:var(--ivory);border:1px solid var(--border);color:var(--burgundy);overflow-wrap:anywhere}
+        .checkout-status.visible{display:block}
+        .checkout-status.error{background:#FFF2F0;border-color:#E9C6C0;color:#8B2D25}
+        .checkout-status a{color:var(--burgundy);font-weight:700;text-decoration:underline}
+        .continue-shopping{margin-top:17px;text-align:center}
+        .continue-shopping a{color:var(--grey);font-size:8px;font-weight:600;letter-spacing:.8px;text-transform:uppercase;text-decoration:none;transition:color .2s}
+        .continue-shopping a:hover{color:var(--burgundy)}
+        #empty-cart-message{display:none;text-align:center;padding:80px 20px;background:white;border:1px solid var(--border)}
+        .empty-icon{width:55px;height:55px;margin:0 auto 18px;display:grid;place-items:center;background:var(--ivory);color:var(--burgundy);border-radius:50%;font-size:23px}
+        #empty-cart-message h2{font-family:'Cormorant Garamond',serif;color:var(--deep);font-size:35px;font-weight:500}
+        #empty-cart-message p{margin:8px 0 20px;color:var(--grey);font-size:10px}
+        .empty-shop-link{display:inline-flex;padding:13px 24px;background:var(--burgundy);color:white;text-decoration:none;font-size:8px;font-weight:700;letter-spacing:1px;text-transform:uppercase}
+        .checkout-footer{max-width:1250px;margin:50px auto 0;padding:22px 35px 0;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;gap:15px;color:var(--muted);font-size:8px;letter-spacing:.5px}
+        .checkout-footer span{color:var(--burgundy);font-weight:700;letter-spacing:1px}
+        .footer-note{color:var(--muted)}
+        #floating-basket{position:fixed!important;width:65px;height:65px;right:20px;bottom:20px;left:auto;border-radius:50%;background:var(--burgundy);color:white;display:flex;align-items:center;justify-content:center;z-index:999999!important;cursor:grab;box-shadow:0 6px 22px rgba(50,21,31,.24);touch-action:none;user-select:none;-webkit-user-select:none;-webkit-user-drag:none;-webkit-tap-highlight-color:transparent;transition:background .2s,box-shadow .2s;text-decoration:none}
+        #floating-basket:hover{background:var(--dark-burgundy)}
+        #floating-basket.dragging{cursor:grabbing;transition:none!important}
+        #floating-basket svg,#floating-basket .basket-count{pointer-events:none}
+        #basket-count{position:absolute;top:-3px;right:-3px;min-width:21px;height:21px;padding:0 5px;background:var(--gold);color:var(--deep);border:2px solid var(--cream);border-radius:50px;display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:700}
+
+        .delivery-hint{
+            margin-top:7px;
+            color:var(--muted);
+            font-size:8px;
+            line-height:1.7;
+        }
+
+        @media(max-width:950px){
+            .checkout-content{grid-template-columns:minmax(0,1fr) minmax(300px,.85fr);gap:30px}
+            .checkout-shell{padding-left:25px;padding-right:25px}
+            .summary-body{padding:19px}
+        }
+
+        @media(max-width:720px){
+            .checkout-topbar{min-height:70px;padding:0 18px}
+            .checkout-shell{padding:38px 18px 0}
+            .checkout-intro{align-items:flex-start;flex-direction:column;gap:18px;padding-bottom:23px}
+            .checkout-intro h1{font-size:49px}
+            .intro-side{text-align:left}
+            .intro-side strong{font-size:19px}
+            .checkout-content{grid-template-columns:1fr;gap:34px}
+            .order-summary{position:static}
+            .checkout-progress{margin-bottom:28px}
+            .checkout-footer{margin-top:35px;padding-left:18px;padding-right:18px}
+        }
+
+        @media(max-width:480px){
+            .checkout-brand img{width:35px;height:35px}
+            .brand-name strong{font-size:24px}
+            .brand-name small{font-size:6px}
+            .checkout-back-link{font-size:8px}
+            .checkout-intro h1{font-size:43px}
+            .checkout-intro p{max-width:270px}
+            .progress-step{gap:6px;font-size:7px}
+            .progress-number{width:22px;height:22px}
+            .progress-line{margin:0 7px;min-width:12px}
+            .form-grid{grid-template-columns:1fr;gap:15px}
+            .form-field.full-width{grid-column:auto}
+            .payment-options{grid-template-columns:1fr}
+            .payment-option{min-height:76px}
+            .section-heading h2{font-size:27px}
+            .summary-top{padding:21px}
+            .summary-body{padding:18px}
+            .checkout-footer{flex-direction:column;text-align:center;line-height:1.7}
+            #floating-basket{width:58px;height:58px}
+        }
+
+        @media(prefers-reduced-motion:reduce){
+            *,*::before,*::after{transition:none!important;animation:none!important}
+        }
+    </style>
+</head>
+
+<body>
+
+<main class="checkout-page">
+
+    <header class="checkout-topbar">
+        <a href="index.html" class="checkout-brand">
+            <img src="images/amoire-logo.jpeg" alt="Amoire Luxury" id="checkout-logo">
+            <div class="brand-name">
+                <strong>AMOIRE</strong>
+                <small>L U X U R Y</small>
+            </div>
+        </a>
+
+        <a href="cart.html" class="checkout-back-link">
+            <span>←</span> Back to Bag
+        </a>
+    </header>
+
+    <div class="checkout-shell">
+
+        <section class="checkout-intro">
+            <div class="intro-left">
+                <span class="checkout-eyebrow">Your Amoire Experience</span>
+                <h1>Almost <em>Yours.</em></h1>
+                <p>
+                    A considered selection deserves an equally considered finish.
+                    Complete your details below and prepare for something beautiful.
+                </p>
+            </div>
+
+            <div class="intro-side">
+                <strong>Elegance in Every Detail</strong>
+                <span>The Amoire Luxury Standard</span>
+            </div>
+        </section>
+
+        <div class="checkout-progress">
+            <div class="progress-step completed">
+                <span class="progress-number">✓</span>
+                <span>Shopping Bag</span>
+            </div>
+            <div class="progress-line"></div>
+            <div class="progress-step active">
+                <span class="progress-number">02</span>
+                <span>Checkout</span>
+            </div>
+            <div class="progress-line"></div>
+            <div class="progress-step">
+                <span class="progress-number">03</span>
+                <span>Confirmation</span>
+            </div>
+        </div>
+
+        <section id="empty-cart-message">
+            <div class="empty-icon">✧</div>
+            <h2>Your shopping bag is empty.</h2>
+            <p>Discover something beautiful in our collection.</p>
+            <a href="shop.html" class="empty-shop-link">Explore the Collection</a>
+        </section>
+
+        <div class="checkout-content" id="checkout-content">
+
+            <section class="customer-details">
+                <div class="section-heading">
+                    <span class="section-index">01</span>
+                    <div>
+                        <h2>Delivery Details</h2>
+                        <p>Where should we send your selection?</p>
+                    </div>
+                </div>
+
+                <form id="checkout-form">
+                    <div class="form-grid">
+
+                        <div class="form-field full-width">
+                            <label for="fullname">FULL NAME</label>
+                            <input type="text" id="fullname" name="fullname" placeholder="Enter your full name" autocomplete="name" maxlength="100" required>
+                        </div>
+
+                        <div class="form-field">
+                            <label for="email">EMAIL ADDRESS</label>
+                            <input type="email" id="email" name="email" placeholder="name@example.com" autocomplete="email" maxlength="150" required>
+                        </div>
+
+                        <div class="form-field">
+                            <label for="phone">PHONE NUMBER</label>
+                            <input type="tel" id="phone" name="phone" placeholder="Your phone number" autocomplete="tel" maxlength="20" required>
+                        </div>
+
+                        <div class="form-field full-width">
+                            <label for="address">DELIVERY ADDRESS</label>
+                            <textarea id="address" name="address" placeholder="House number, street name and area" rows="3" autocomplete="street-address" maxlength="500" required></textarea>
+                        </div>
+
+                        <div class="form-field">
+                            <label for="city">CITY / DELIVERY AREA</label>
+                            <input type="text" id="city" name="city" placeholder="e.g. Ikeja, Agege, Lekki" autocomplete="address-level2" maxlength="100" required>
+                            <small class="delivery-hint">Enter your area, such as Ikeja, Agege, Mushin or Lekki.</small>
+                        </div>
+
+                        <div class="form-field">
+                            <label for="state">STATE</label>
+                            <input type="text" id="state" name="state" placeholder="e.g. Lagos" autocomplete="address-level1" maxlength="100" required>
+                        </div>
+
+                    </div>
+
+                    <div class="form-divider">
+                        <span>02 · Payment Preference</span>
+                    </div>
+
+                    <div class="payment-options">
+
+                        <label class="payment-option">
+                            <input type="radio" name="payment" value="card" required>
+                            <span class="payment-icon">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                                    <rect x="2.5" y="4.5" width="19" height="15" rx="2"/>
+                                    <path d="M2.5 9.5h19"/>
+                                    <path d="M6.5 15h4"/>
+                                </svg>
+                            </span>
+                            <span class="payment-copy">
+                                <strong>Card Payment</strong>
+                                <small>Payment instructions will follow.</small>
+                            </span>
+                            <span class="payment-check">✓</span>
+                        </label>
+
+                        <label class="payment-option">
+                            <input type="radio" name="payment" value="bank-transfer">
+                            <span class="payment-icon">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M3 9h18L12 3 3 9Z"/>
+                                    <path d="M5 10v8M9 10v8M15 10v8M19 10v8"/>
+                                    <path d="M3 20h18"/>
+                                </svg>
+                            </span>
+                            <span class="payment-copy">
+                                <strong>Bank Transfer</strong>
+                                <small>Transfer details will follow.</small>
+                            </span>
+                            <span class="payment-check">✓</span>
+                        </label>
+
+                    </div>
+                </form>
+
+                <div class="delivery-notice">
+                    <div class="delivery-notice-heading">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M3 7h11v11H3z"/>
+                            <path d="M14 11h4l3 3v4h-7z"/>
+                            <circle cx="7.5" cy="19" r="1.5"/>
+                            <circle cx="17.5" cy="19" r="1.5"/>
+                        </svg>
+                        <h3>Our Delivery Promise</h3>
+                    </div>
+
+                    <p>Every order receives careful attention from confirmation to delivery. Please review the following:</p>
+                    <ul>
+                        <li>Delivery timelines will be communicated after your order is reviewed.</li>
+                        <li>Delivery times may vary depending on your location.</li>
+                        <li>Please ensure your address and phone number are correct.</li>
+                        <li>You will be contacted regarding any changes or delivery delays.</li>
+                    </ul>
+                    <strong>Thank you for choosing Amoire Luxury.</strong>
+                </div>
+            </section>
+
+            <aside class="order-summary">
+                <div class="summary-top">
+                    <small>Your Selection</small>
+                    <h2>Order Summary</h2>
+                    <p>A little luxury, thoughtfully selected.</p>
+                </div>
+
+                <div class="summary-body">
+                    <div class="summary-products-label">
+                        <span>Items in your bag</span>
+                        <span id="summary-item-count">0 items</span>
+                    </div>
+
+                    <div id="checkout-items"></div>
+
+                    <div class="order-total">
+                        <div class="summary-row">
+                            <span>Subtotal</span>
+                            <span id="checkout-subtotal">₦0</span>
+                        </div>
+
+                        <div class="summary-row">
+                            <span>Delivery</span>
+                            <span id="checkout-delivery" class="delivery-pending">Enter delivery location</span>
+                        </div>
+
+                        <div class="summary-total">
+                            <span>Total</span>
+                            <span id="checkout-total">₦0</span>
+                        </div>
+                    </div>
+
+                    <button type="submit" form="checkout-form" class="checkout-button" id="place-order-button">
+                        Place Your Order <span>→</span>
+                    </button>
+
+                    <div class="checkout-status" id="checkout-status" role="status" aria-live="polite"></div>
+
+                    <p class="continue-shopping">
+                        <a href="cart.html">← Return to Shopping Bag</a>
+                    </p>
+                </div>
+            </aside>
+
+        </div>
+    </div>
+
+    <footer class="checkout-footer">
+        <div>
+            © <span id="current-year"></span>
+            <span>AMOIRE LUXURY</span>
+        </div>
+        <div class="footer-note">Elegance in Every Detail.</div>
+    </footer>
+
+</main>
+
+<a href="cart.html" id="floating-basket" aria-label="Return to shopping bag">
+    <svg width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M5 8h14l1 13H4L5 8Z"></path>
+        <path d="M9 8a3 3 0 0 1 6 0"></path>
+    </svg>
+    <span id="basket-count" aria-live="polite">0</span>
+</a>
+
+<script>
+/* =========================================
+   AMOIRE LUXURY - SUPABASE CHECKOUT
+   DELIVERY FEE + ADMIN NOTIFICATION
+========================================= */
+
+const SUPABASE_URL = "https://dnaonlfkleawalmxjmjk.supabase.co";
+const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_M2dTUO1VVp7to3b2Jdat_Q_aKSYAFoQ";
+
+const supabaseClient = window.supabase.createClient(
+    SUPABASE_URL,
+    SUPABASE_PUBLISHABLE_KEY
+);
+
+const CART_KEY = "amoireCart";
+const POSITION_KEY = "amoireBasketPosition";
+const CONFIRMATION_KEY = "amoireConfirmedOrder";
+
+const PRODUCT_CATALOG = {
+    "Black Luxury Fashion Sneakers": {
+        slug: "black-luxury-fashion-sneakers",
+        price: 45000,
+        image: "images/black-sneakers.jpeg"
+    },
+
+    "Elegant Ladies Corporate Wear": {
+        slug: "elegant-ladies-corporate-wear",
+        price: 65000,
+        image: "images/office-wear.jpeg"
+    },
+
+    "Luxury Ladies Tote Bag": {
+        slug: "luxury-ladies-tote-bag",
+        price: 55000,
+        image: "images/luxury-tote-bag.jpeg"
+    }
+};
+
+const checkoutItems = document.getElementById("checkout-items");
+const checkoutContent = document.getElementById("checkout-content");
+const emptyMessage = document.getElementById("empty-cart-message");
+const checkoutForm = document.getElementById("checkout-form");
+const checkoutStatus = document.getElementById("checkout-status");
+const placeOrderButton = document.getElementById("place-order-button");
+
+const cityInput = document.getElementById("city");
+const stateInput = document.getElementById("state");
+
+let isSubmitting = false;
+let orderAlreadyCreated = false;
+
+/* DELIVERY FEE SCHEDULE
+   Keep this aligned with the Supabase function.
+*/
+
+function normalizeLocation(value) {
+    return String(value || "")
+        .trim()
+        .toLowerCase()
+        .replace(/\s+/g, " ");
+}
+
+function getDeliveryFee(city, state) {
+    const normalizedCity = normalizeLocation(city);
+    const normalizedState = normalizeLocation(state);
+
+    if (!normalizedCity || !normalizedState) {
+        return {
+            available: false,
+            fee: null,
+            message: "Enter delivery location"
+        };
+    }
+
+    if (!["lagos", "lagos state"].includes(normalizedState)) {
+        return {
+            available: false,
+            fee: null,
+            message: "Separate quote required"
+        };
+    }
+
+    const deliveryFees = {
+        "ikeja": 1500,
+
+        "agege": 2000,
+        "ogba": 2000,
+
+        "ojodu": 2500,
+        "berger": 2500,
+        "ojodu berger": 2500,
+
+        "mushin": 2500,
+        "maryland": 2500,
+        "anthony": 2500,
+        "anthony village": 2500,
+        "oshodi": 2500,
+        "isolo": 2500,
+        "oshodi-isolo": 2500,
+
+        "yaba": 3000,
+        "surulere": 3000,
+
+        "lagos island": 4000,
+        "victoria island": 4000,
+        "vi": 4000,
+
+        "lekki": 4500,
+        "ajah": 5000
+    };
+
+    return {
+        available: true,
+        fee: deliveryFees[normalizedCity] ?? 5000,
+        message: "Delivery fee calculated"
+    };
+}
+
+/* LOGO FALLBACK */
+
+const checkoutLogo = document.getElementById("checkout-logo");
+
+checkoutLogo.addEventListener("error", function() {
+    if (!this.dataset.fallbackUsed) {
+        this.dataset.fallbackUsed = "true";
+        this.src = "amoire-logo.jpeg";
+    } else {
+        this.style.display = "none";
+    }
+});
+
+/* CART FUNCTIONS */
+
+function getCart() {
+    try {
+        const cart = JSON.parse(localStorage.getItem(CART_KEY) || "[]");
+        return Array.isArray(cart) ? cart : [];
+    } catch {
+        return [];
+    }
+}
+
+function formatPrice(amount) {
+    return new Intl.NumberFormat("en-NG", {
+        style: "currency",
+        currency: "NGN",
+        maximumFractionDigits: 0
+    }).format(amount);
+}
+
+function validateCart() {
+    const cart = getCart();
+
+    if (!cart.length) {
+        return { valid: false, message: "Your shopping bag is empty." };
+    }
+
+    for (const item of cart) {
+        if (!item || typeof item.name !== "string") {
+            return {
+                valid: false,
+                message: "Your shopping bag contains an invalid product. Please review your bag."
+            };
+        }
+
+        if (!PRODUCT_CATALOG[item.name]) {
+            return {
+                valid: false,
+                message: "One of the products in your bag is not currently recognised by our checkout. Please return to your bag and review it."
+            };
+        }
+
+        const quantity = Number(item.quantity);
+
+        if (!Number.isInteger(quantity) || quantity < 1 || quantity > 999) {
+            return {
+                valid: false,
+                message: "A product in your bag has an invalid quantity. Please update your shopping bag."
+            };
+        }
+
+        if (
+            (item.size !== undefined && typeof item.size !== "string") ||
+            (item.colour !== undefined && typeof item.colour !== "string")
+        ) {
+            return {
+                valid: false,
+                message: "A product selection in your bag is invalid. Please review your shopping bag."
+            };
+        }
+    }
+
+    return { valid: true, items: cart };
+}
+
+function getTrustedSubtotal(cart) {
+    return cart.reduce((total, item) => {
+        return total + PRODUCT_CATALOG[item.name].price * Number(item.quantity);
+    }, 0);
+}
+
+function updateBasketCount() {
+    const count = getCart().reduce((total, item) => {
+        const quantity = Number(item?.quantity);
+
+        return total + (
+            Number.isInteger(quantity) && quantity > 0 ? quantity : 0
+        );
+    }, 0);
+
+    document.getElementById("basket-count").textContent = count;
+}
+
+/* UPDATE DELIVERY PREVIEW */
+
+function updateDeliveryPreview() {
+    const subtotal = getTrustedSubtotal(
+        validateCart().valid ? validateCart().items : []
+    );
+
+    const delivery = getDeliveryFee(
+        cityInput.value,
+        stateInput.value
+    );
+
+    const deliveryElement = document.getElementById("checkout-delivery");
+    const totalElement = document.getElementById("checkout-total");
+
+    if (!delivery.available) {
+        deliveryElement.textContent = delivery.message;
+        deliveryElement.className = "delivery-pending";
+        totalElement.textContent = formatPrice(subtotal);
+        return;
+    }
+
+    deliveryElement.textContent = formatPrice(delivery.fee);
+    deliveryElement.className = "";
+    totalElement.textContent = formatPrice(subtotal + delivery.fee);
+}
+
+cityInput.addEventListener("input", updateDeliveryPreview);
+stateInput.addEventListener("input", updateDeliveryPreview);
+
+/* BUILD ORDER ITEM */
+
+function buildOrderItem(item) {
+    const product = PRODUCT_CATALOG[item.name];
+    const price = product.price;
+    const quantity = Number(item.quantity);
+
+    const row = document.createElement("div");
+    row.className = "order-item";
+
+    const image = document.createElement("img");
+    image.src = product.image;
+    image.alt = item.name;
+
+    image.onerror = function() {
+        this.onerror = null;
+        this.src = "amoire-logo.jpeg";
+        this.style.objectFit = "contain";
+    };
+
+    const details = document.createElement("div");
+    details.className = "order-item-details";
+
+    const name = document.createElement("h3");
+    name.textContent = item.name;
+
+    const quantityText = document.createElement("p");
+    quantityText.textContent = "Quantity: " + quantity;
+
+    const unitPrice = document.createElement("p");
+    unitPrice.textContent = "Unit Price: " + formatPrice(price);
+
+    const total = document.createElement("p");
+    total.className = "item-total";
+    total.textContent = "Item Total: " + formatPrice(price * quantity);
+
+    details.append(name, quantityText, unitPrice);
+
+    if (item.size) {
+        const size = document.createElement("p");
+        size.textContent = "Size: " + item.size;
+        details.appendChild(size);
+    }
+
+    if (item.colour) {
+        const colour = document.createElement("p");
+        colour.textContent = "Colour: " + item.colour;
+        details.appendChild(colour);
+    }
+
+    details.appendChild(total);
+    row.append(image, details);
+
+    return row;
+}
+
+/* DISPLAY CHECKOUT */
+
+function displayCheckout() {
+    const result = validateCart();
+
+    checkoutItems.replaceChildren();
+
+    if (!result.valid) {
+        checkoutContent.style.display = "none";
+        emptyMessage.style.display = "block";
+
+        document.getElementById("summary-item-count").textContent = "0 items";
+        document.getElementById("checkout-subtotal").textContent = formatPrice(0);
+        document.getElementById("checkout-total").textContent = formatPrice(0);
+        document.getElementById("checkout-delivery").textContent = "Enter delivery location";
+
+        updateBasketCount();
+        return;
+    }
+
+    const cart = result.items;
+
+    checkoutContent.style.display = "grid";
+    emptyMessage.style.display = "none";
+
+    let itemCount = 0;
+
+    cart.forEach(item => {
+        itemCount += Number(item.quantity);
+        checkoutItems.appendChild(buildOrderItem(item));
+    });
+
+    const subtotal = getTrustedSubtotal(cart);
+
+    document.getElementById("checkout-subtotal").textContent = formatPrice(subtotal);
+
+    document.getElementById("summary-item-count").textContent =
+        itemCount + (itemCount === 1 ? " item" : " items");
+
+    updateDeliveryPreview();
+    updateBasketCount();
+}
+
+/* STATUS MESSAGES */
+
+function showStatus(message, isError = false) {
+    checkoutStatus.replaceChildren();
+    checkoutStatus.textContent = message;
+
+    checkoutStatus.classList.add("visible");
+    checkoutStatus.classList.toggle("error", isError);
+}
+
+function showLoginMessage() {
+    checkoutStatus.replaceChildren();
+
+    checkoutStatus.append(
+        document.createTextNode(
+            "Please sign in to your Amoire account before placing your order. "
+        )
+    );
+
+    const link = document.createElement("a");
+    link.href = "login.html";
+    link.textContent = "Sign in here";
+
+    checkoutStatus.appendChild(link);
+    checkoutStatus.classList.add("visible", "error");
+}
+
+/* AUTHENTICATED CUSTOMER */
+
+async function getAuthenticatedCustomer() {
+    const { data, error } = await supabaseClient.auth.getUser();
+
+    if (error) {
+        throw new Error(
+            "We could not verify your sign-in session. Please refresh the page and try again."
+        );
+    }
+
+    if (!data.user) {
+        return null;
+    }
+
+    const user = data.user;
+    const metadata = user.user_metadata || {};
+
+    const fullnameInput = document.getElementById("fullname");
+    const emailInput = document.getElementById("email");
+
+    if (!fullnameInput.value.trim() && metadata.full_name) {
+        fullnameInput.value = metadata.full_name;
+    }
+
+    if (!emailInput.value.trim() && user.email) {
+        emailInput.value = user.email;
+    }
+
+    return user;
+}
+
+/* PREPARE DATABASE ITEMS */
+
+function prepareDatabaseItems(cart) {
+    return cart.map(item => {
+        const product = PRODUCT_CATALOG[item.name];
+
+        return {
+            slug: product.slug,
+            quantity: Number(item.quantity),
+            size: item.size || null,
+            colour: item.colour || null
+        };
+    });
+}
+
+/* CREATE ORDER IN SUPABASE */
+
+async function createOrder(details, cart, paymentMethod) {
+    const databaseItems = prepareDatabaseItems(cart);
+
+    const { data: orderId, error: orderError } =
+        await supabaseClient.rpc("create_customer_order", {
+            p_customer_name: details.fullname.trim(),
+            p_customer_email: details.email.trim(),
+            p_customer_phone: details.phone.trim(),
+            p_delivery_address: details.address.trim(),
+            p_delivery_city: details.city.trim(),
+            p_delivery_state: details.state.trim(),
+            p_payment_method: paymentMethod,
+            p_items: databaseItems
+        });
+
+    if (orderError) {
+        console.error("Order creation error:", orderError);
+
+        throw new Error(
+            orderError.message || "We could not submit your order. Please try again."
+        );
+    }
+
+    if (typeof orderId !== "string" || !orderId.trim()) {
+        throw new Error(
+            "The database did not return an order reference. Please contact support before attempting another submission."
+        );
+    }
+
+    return orderId;
+}
+
+/* RETRIEVE THE ACTUAL SAVED ORDER AMOUNTS */
+
+async function getSavedOrderAmounts(orderId, fallbackSubtotal, fallbackDeliveryFee) {
+    const fallback = {
+        subtotal: fallbackSubtotal,
+        deliveryFee: fallbackDeliveryFee,
+        total: fallbackSubtotal + fallbackDeliveryFee
+    };
+
+    try {
+        const { data, error } = await supabaseClient
+            .from("orders")
+            .select("subtotal, delivery_fee, total")
+            .eq("id", orderId)
+            .maybeSingle();
+
+        if (error) {
+            console.warn("Could not retrieve saved order amounts:", error);
+            return fallback;
+        }
+
+        if (!data) {
+            console.warn("Order amounts were not returned. Using checkout calculation.");
+            return fallback;
+        }
+
+        return {
+            subtotal: Number(data.subtotal),
+            deliveryFee: Number(data.delivery_fee),
+            total: Number(data.total)
+        };
+
+    } catch (error) {
+        console.warn("Order amount retrieval failed:", error);
+        return fallback;
+    }
+}
+
+/* SEND ADMIN ORDER NOTIFICATION */
+
+async function sendAdminOrderNotification(orderId) {
+    try {
+        const { data, error } = await supabaseClient.functions.invoke(
+            "smooth-processor",
+            {
+                body: {
+                    order_id: orderId
+                }
+            }
+        );
+
+        if (error) {
+            console.error("Admin notification request failed:", error);
+            return false;
+        }
+
+        if (!data || data.success !== true) {
+            console.error("Admin notification was not confirmed:", data);
+            return false;
+        }
+
+        console.log("Admin order notification sent successfully:", data.email_id);
+        return true;
+
+    } catch (error) {
+        console.error("Admin notification error:", error);
+        return false;
+    }
+}
+
+/* SAVE CONFIRMATION LOCALLY */
+
+function saveConfirmationRecord(
+    orderId,
+    details,
+    cart,
+    paymentMethod,
+    amounts
+) {
+    const confirmationItems = cart.map(item => {
+        const product = PRODUCT_CATALOG[item.name];
+
+        return {
+            name: item.name,
+            price: product.price,
+            quantity: Number(item.quantity),
+            size: item.size || "",
+            colour: item.colour || ""
+        };
+    });
+
+    const confirmation = {
+        confirmed: true,
+
+        reference: orderId,
+
+        status: "Pending",
+
+        paymentStatus: "pending",
+
+        items: confirmationItems,
+
+        customer: {
+            fullname: details.fullname.trim(),
+            email: details.email.trim(),
+            phone: details.phone.trim()
+        },
+
+        address: {
+            street: details.address.trim(),
+            city: details.city.trim(),
+            state: details.state.trim()
+        },
+
+        paymentMethod: paymentMethod === "bank-transfer"
+            ? "Bank Transfer"
+            : "Card Payment",
+
+        subtotal: amounts.subtotal,
+
+        deliveryFee: amounts.deliveryFee,
+
+        total: amounts.total,
+
+        createdAt: new Date().toISOString()
+    };
+
+    localStorage.setItem(
+        CONFIRMATION_KEY,
+        JSON.stringify(confirmation)
+    );
+
+    return confirmation;
+}
+
+/* SUBMIT CHECKOUT */
+
+checkoutForm.addEventListener("submit", async function(event) {
+
+    event.preventDefault();
+
+    if (isSubmitting || orderAlreadyCreated) {
+        return;
+    }
+
+    checkoutStatus.classList.remove("visible", "error");
+    checkoutStatus.replaceChildren();
+
+    const cartResult = validateCart();
+
+    if (!cartResult.valid) {
+        showStatus(cartResult.message, true);
+        return;
+    }
+
+    if (!checkoutForm.checkValidity()) {
+        checkoutForm.reportValidity();
+        return;
+    }
+
+    const payment = checkoutForm.querySelector(
+        'input[name="payment"]:checked'
+    );
+
+    if (!payment) {
+        showStatus("Please select a payment preference.", true);
+        return;
+    }
+
+    const details = Object.fromEntries(new FormData(checkoutForm));
+
+    if (
+        !details.fullname.trim() ||
+        !details.email.trim() ||
+        !details.phone.trim() ||
+        !details.address.trim() ||
+        !details.city.trim() ||
+        !details.state.trim()
+    ) {
+        showStatus("Please complete all delivery details.", true);
+        return;
+    }
+
+    /* Validate delivery location before creating an order */
+
+    const delivery = getDeliveryFee(details.city, details.state);
+
+    if (!delivery.available) {
+        if (
+            normalizeLocation(details.state) !== "lagos" &&
+            normalizeLocation(details.state) !== "lagos state"
+        ) {
+            showStatus(
+                "At the moment, checkout delivery pricing is available for Lagos State only. Please contact Amoire Luxury for a delivery quote outside Lagos.",
+                true
+            );
+        } else {
+            showStatus(
+                "Please enter your delivery area and state to calculate the delivery fee.",
+                true
+            );
+        }
+
+        return;
+    }
+
+    isSubmitting = true;
+    placeOrderButton.disabled = true;
+    placeOrderButton.innerHTML = "Verifying Details...";
+
+    try {
+
+        const customer = await getAuthenticatedCustomer();
+
+        if (!customer) {
+            isSubmitting = false;
+            placeOrderButton.disabled = false;
+            placeOrderButton.innerHTML = 'Place Your Order <span>→</span>';
+
+            showLoginMessage();
+            return;
+        }
+
+        placeOrderButton.textContent = "Submitting Your Order...";
+
+        const orderId = await createOrder(
+            details,
+            cartResult.items,
+            payment.value
+        );
+
+        /*
+           The database has returned an order reference.
+           From this point, do not allow another submission.
+        */
+
+        orderAlreadyCreated = true;
+
+        const estimatedSubtotal = getTrustedSubtotal(cartResult.items);
+
+        /*
+           Retrieve the actual values saved by Supabase.
+           The database remains the source of truth.
+        */
+
+        placeOrderButton.textContent = "Confirming Order Amount...";
+
+        const savedAmounts = await getSavedOrderAmounts(
+            orderId,
+            estimatedSubtotal,
+            delivery.fee
+        );
+
+        /*
+           Send admin email notification.
+           A notification failure does not cancel the order.
+        */
+
+        placeOrderButton.textContent = "Sending Order Notification...";
+
+        const notificationSent = await sendAdminOrderNotification(orderId);
+
+        if (!notificationSent) {
+            console.warn(
+                "The order was created, but the admin notification email was not confirmed. Check the Edge Function logs."
+            );
+        }
+
+        /*
+           Save the confirmation record.
+        */
+
+        placeOrderButton.textContent = "Saving Confirmation...";
+
+        try {
+
+            saveConfirmationRecord(
+                orderId,
+                details,
+                cartResult.items,
+                payment.value,
+                savedAmounts
+            );
+
+        } catch (storageError) {
+
+            console.error("Confirmation storage error:", storageError);
+
+            placeOrderButton.disabled = true;
+            placeOrderButton.textContent = "Order Already Submitted";
+
+            showStatus(
+                "Your order was created successfully, but this browser could not save the confirmation details. Your order reference is " +
+                orderId +
+                ". Do not submit again. Please contact Amoire support.",
+                true
+            );
+
+            return;
+        }
+
+        /*
+           Clear the cart only after confirmation is saved.
+        */
+
+        localStorage.removeItem(CART_KEY);
+
+        updateBasketCount();
+
+        placeOrderButton.textContent = "Order Submitted";
+
+        showStatus("Your order has been received. Redirecting to your confirmation...");
+
+        window.location.assign("order-confirmation.html");
+
+    } catch (error) {
+
+        console.error("Checkout submission:", error);
+
+        if (orderAlreadyCreated) {
+
+            placeOrderButton.disabled = true;
+            placeOrderButton.textContent = "Order Already Submitted";
+
+            showStatus(
+                error.message +
+                ". Please contact Amoire support. Do not submit again.",
+                true
+            );
+
+        } else {
+
+            isSubmitting = false;
+            placeOrderButton.disabled = false;
+            placeOrderButton.innerHTML = 'Place Your Order <span>→</span>';
+
+            showStatus(
+                error.message ||
+                "Something went wrong. Please check your connection and try again.",
+                true
+            );
+        }
+    }
+});
+
+/* CART SYNCHRONISATION */
+
+window.addEventListener("storage", function(event) {
+
+    if (event.key === CART_KEY) {
+        displayCheckout();
+    }
+
+    if (event.key === POSITION_KEY) {
+        restoreBasketPosition();
+    }
+
+});
+
+window.addEventListener("pageshow", function() {
+    displayCheckout();
+    updateBasketCount();
+});
+
+/* FLOATING BASKET: DRAG + SNAP + POSITION MEMORY */
+
+const basket = document.getElementById("floating-basket");
+
+const EDGE_GAP = 15;
+const DRAG_THRESHOLD = 8;
+const DRAG_SPEED = 1;
+
+let isPointerDown = false;
+let isDragging = false;
+let pointerId = null;
+
+let startX = 0;
+let startY = 0;
+let initialX = 0;
+let initialY = 0;
+
+let suppressClick = false;
+
+function clamp(value, min, max) {
+    return Math.min(Math.max(value, min), max);
+}
+
+function basketBounds() {
+    return {
+        minX: EDGE_GAP,
+        maxX: Math.max(
+            EDGE_GAP,
+            window.innerWidth - basket.offsetWidth - EDGE_GAP
+        ),
+        minY: EDGE_GAP,
+        maxY: Math.max(
+            EDGE_GAP,
+            window.innerHeight - basket.offsetHeight - EDGE_GAP
+        )
+    };
+}
+
+function saveBasketPosition(side, top) {
+    try {
+        localStorage.setItem(POSITION_KEY, JSON.stringify({
+            side: side,
+            top: top
+        }));
+    } catch (error) {
+        console.warn("Basket position could not be saved.");
+    }
+}
+
+function restoreBasketPosition() {
+
+    let saved = null;
+
+    try {
+        saved = JSON.parse(localStorage.getItem(POSITION_KEY));
+    } catch {
+        saved = null;
+    }
+
+    const bounds = basketBounds();
+
+    let left;
+    let top;
+
+    if (saved && saved.side) {
+
+        left = saved.side === "left"
+            ? bounds.minX
+            : bounds.maxX;
+
+        top = clamp(
+            Number(saved.top) || bounds.maxY,
+            bounds.minY,
+            bounds.maxY
+        );
+
+    } else if (saved && saved.left !== undefined) {
+
+        left = clamp(
+            Number(saved.left),
+            bounds.minX,
+            bounds.maxX
+        );
+
+        top = clamp(
+            Number(saved.top) || bounds.maxY,
+            bounds.minY,
+            bounds.maxY
+        );
+
+    } else {
+
+        left = bounds.maxX;
+        top = bounds.maxY;
+
+    }
+
+    basket.style.left = left + "px";
+    basket.style.top = top + "px";
+    basket.style.right = "auto";
+    basket.style.bottom = "auto";
+}
+
+basket.addEventListener("pointerdown", function(event) {
+
+    if (event.pointerType === "mouse" && event.button !== 0) return;
+
+    isPointerDown = true;
+    isDragging = false;
+    pointerId = event.pointerId;
+
+    startX = event.clientX;
+    startY = event.clientY;
+
+    const rect = basket.getBoundingClientRect();
+
+    initialX = rect.left;
+    initialY = rect.top;
+
+    basket.classList.add("dragging");
+
+    try {
+        basket.setPointerCapture(event.pointerId);
+    } catch (error) {}
+
+});
+
+window.addEventListener("pointermove", function(event) {
+
+    if (!isPointerDown || event.pointerId !== pointerId) return;
+
+    const dx = event.clientX - startX;
+    const dy = event.clientY - startY;
+
+    if (!isDragging && Math.hypot(dx, dy) < DRAG_THRESHOLD) return;
+
+    isDragging = true;
+
+    const bounds = basketBounds();
+
+    const nextX = clamp(
+        initialX + dx * DRAG_SPEED,
+        bounds.minX,
+        bounds.maxX
+    );
+
+    const nextY = clamp(
+        initialY + dy * DRAG_SPEED,
+        bounds.minY,
+        bounds.maxY
+    );
+
+    basket.style.left = nextX + "px";
+    basket.style.top = nextY + "px";
+    basket.style.right = "auto";
+    basket.style.bottom = "auto";
+
+    event.preventDefault();
+
+}, { passive: false });
+
+function finishBasketDrag(event) {
+
+    if (!isPointerDown) return;
+    if (event && event.pointerId !== pointerId) return;
+
+    isPointerDown = false;
+    basket.classList.remove("dragging");
+
+    if (isDragging) {
+
+        const rect = basket.getBoundingClientRect();
+        const bounds = basketBounds();
+
+        const side = rect.left + rect.width / 2 < window.innerWidth / 2
+            ? "left"
+            : "right";
+
+        const finalX = side === "left"
+            ? bounds.minX
+            : bounds.maxX;
+
+        const finalY = clamp(
+            rect.top,
+            bounds.minY,
+            bounds.maxY
+        );
+
+        basket.style.left = finalX + "px";
+        basket.style.top = finalY + "px";
+
+        saveBasketPosition(side, finalY);
+
+        suppressClick = true;
+
+        setTimeout(() => {
+            suppressClick = false;
+        }, 300);
+    }
+
+    isDragging = false;
+    pointerId = null;
+}
+
+window.addEventListener("pointerup", finishBasketDrag);
+window.addEventListener("pointercancel", finishBasketDrag);
+
+basket.addEventListener("click", function(event) {
+
+    if (suppressClick) {
+        event.preventDefault();
+        event.stopPropagation();
+    }
+
+});
+
+window.addEventListener("resize", restoreBasketPosition);
+
+/* INITIALISE */
+
+document.getElementById("current-year").textContent =
+    new Date().getFullYear();
+
+restoreBasketPosition();
+displayCheckout();
+updateBasketCount();
+
+</script>
+
+</body>
+</html>
