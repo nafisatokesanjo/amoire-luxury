@@ -1,0 +1,489 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Verifying Payment | Amoire Luxury</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+    <style>
+        :root {
+            --cream:#FFF9F2;
+            --ivory:#F8F1E8;
+            --burgundy:#76243B;
+            --deep:#32151F;
+            --gold:#C9A45C;
+            --dark:#242020;
+            --grey:#77716D;
+            --border:#E9E0D7;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            background: radial-gradient(
+                ellipse at 5% 15%,
+                rgba(201,164,92,.07),
+                transparent 35%
+            ), var(--cream);
+            color: var(--dark);
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        header {
+            min-height: 82px;
+            padding: 0 6%;
+            display: flex;
+            align-items: center;
+            border-bottom: 1px solid rgba(118,36,59,.10);
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+        }
+
+        .brand img {
+            width: 43px;
+            height: 43px;
+            object-fit: contain;
+        }
+
+        .brand-name strong {
+            display: block;
+            color: var(--burgundy);
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 29px;
+            letter-spacing: 2px;
+        }
+
+        .brand-name small {
+            display: block;
+            color: var(--gold);
+            font-size: 7px;
+            font-weight: 700;
+            letter-spacing: 3px;
+        }
+
+        main {
+            width: min(560px, calc(100% - 36px));
+            margin: auto;
+            padding: 55px 0;
+        }
+
+        .panel {
+            padding: 45px 35px;
+            background: white;
+            border: 1px solid var(--border);
+            box-shadow: 0 15px 45px rgba(50,21,31,.06);
+            text-align: center;
+        }
+
+        .symbol {
+            width: 62px;
+            height: 62px;
+            margin: 0 auto 22px;
+            display: grid;
+            place-items: center;
+            border-radius: 50%;
+            background: var(--ivory);
+            color: var(--burgundy);
+            font-size: 25px;
+        }
+
+        .spinner {
+            width: 28px;
+            height: 28px;
+            border: 3px solid #E9E0D7;
+            border-top-color: var(--burgundy);
+            border-radius: 50%;
+            animation: spin .8s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        h1 {
+            margin-bottom: 12px;
+            color: var(--deep);
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 38px;
+            font-weight: 600;
+        }
+
+        #message {
+            color: var(--grey);
+            font-size: 11px;
+            line-height: 1.9;
+            overflow-wrap: anywhere;
+        }
+
+        #reference {
+            margin-top: 18px;
+            padding: 12px;
+            background: var(--ivory);
+            color: var(--burgundy);
+            font-size: 10px;
+            line-height: 1.8;
+            overflow-wrap: anywhere;
+            display: none;
+        }
+
+        .actions {
+            display: flex;
+            flex-direction: column;
+            gap: 11px;
+            margin-top: 25px;
+        }
+
+        .action {
+            min-height: 48px;
+            padding: 14px 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--burgundy);
+            border: 1px solid var(--burgundy);
+            color: white;
+            font-size: 9px;
+            font-weight: 700;
+            letter-spacing: 1.2px;
+            text-decoration: none;
+            text-transform: uppercase;
+        }
+
+        .action.secondary {
+            background: white;
+            color: var(--burgundy);
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        footer {
+            padding: 22px;
+            border-top: 1px solid var(--border);
+            color: var(--grey);
+            font-size: 8px;
+            text-align: center;
+            letter-spacing: .5px;
+        }
+
+        footer strong {
+            color: var(--burgundy);
+        }
+
+        @media(max-width:480px) {
+            header {
+                min-height: 70px;
+                padding: 0 18px;
+            }
+
+            .brand img {
+                width: 35px;
+                height: 35px;
+            }
+
+            .brand-name strong {
+                font-size: 24px;
+            }
+
+            .panel {
+                padding: 35px 22px;
+            }
+
+            h1 {
+                font-size: 33px;
+            }
+        }
+
+        @media(prefers-reduced-motion:reduce) {
+            *,*::before,*::after {
+                animation-duration: .01ms !important;
+                transition-duration: .01ms !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <a href="index.html" class="brand">
+        <img
+            src="images/amoire-logo.jpeg"
+            alt="Amoire Luxury"
+            onerror="this.onerror=null;this.src='amoire-logo.jpeg';"
+        >
+        <span class="brand-name">
+            <strong>AMOIRE</strong>
+            <small>L U X U R Y</small>
+        </span>
+    </a>
+</header>
+
+<main>
+    <section class="panel">
+
+        <div class="symbol" id="symbol">
+            <div class="spinner"></div>
+        </div>
+
+        <h1 id="heading">Verifying Your Payment</h1>
+
+        <p id="message" role="status" aria-live="polite">
+            Please wait while we securely confirm your transaction.
+            Do not close this page.
+        </p>
+
+        <div id="reference"></div>
+
+        <div class="actions hidden" id="success-actions">
+            <a href="shop.html" class="action">
+                Continue Shopping
+            </a>
+        </div>
+
+        <div class="actions hidden" id="error-actions">
+            <a href="checkout.html" class="action">
+                Return to Checkout
+            </a>
+
+            <a href="index.html" class="action secondary">
+                Return to Home
+            </a>
+        </div>
+
+    </section>
+</main>
+
+<footer>
+    © <span id="year"></span>
+    <strong>AMOIRE LUXURY</strong>
+    · Elegance in Every Detail.
+</footer>
+
+<script>
+"use strict";
+
+const SUPABASE_URL =
+    "https://dnaonlfkleawalmxjmjk.supabase.co";
+
+const SUPABASE_PUBLISHABLE_KEY =
+    "sb_publishable_M2dTUO1VVp7to3b2Jdat_Q_aKSYAFoQ";
+
+const CART_KEY = "amoireCart";
+const CONFIRMATION_KEY = "amoireConfirmedOrder";
+const PENDING_PAYMENT_KEY = "amoirePendingPayment";
+
+const supabaseClient = window.supabase.createClient(
+    SUPABASE_URL,
+    SUPABASE_PUBLISHABLE_KEY
+);
+
+const heading = document.getElementById("heading");
+const message = document.getElementById("message");
+const symbol = document.getElementById("symbol");
+const referenceBox = document.getElementById("reference");
+
+document.getElementById("year").textContent =
+    new Date().getFullYear();
+
+function showError(text, reference = "") {
+    heading.textContent = "Payment Not Yet Confirmed";
+    message.textContent = text;
+
+    symbol.innerHTML = "!";
+    referenceBox.style.display = reference ? "block" : "none";
+    referenceBox.textContent = reference
+        ? "Transaction reference: " + reference
+        : "";
+
+    document.getElementById("error-actions")
+        .classList.remove("hidden");
+}
+
+function showSuccess(orderId) {
+    heading.textContent = "Payment Confirmed";
+    message.textContent =
+        "Your payment has been verified successfully. Your order is now being processed. Thank you for choosing Amoire Luxury.";
+
+    symbol.innerHTML = "✓";
+
+    referenceBox.style.display = "block";
+    referenceBox.textContent = "Order reference: " + orderId;
+
+    document.getElementById("success-actions")
+        .classList.remove("hidden");
+
+    setTimeout(() => {
+        window.location.replace(
+            "order-confirmation.html?order=" +
+            encodeURIComponent(orderId)
+        );
+    }, 2500);
+}
+
+function getPendingPayment() {
+    try {
+        const value = localStorage.getItem(PENDING_PAYMENT_KEY);
+
+        if (!value) return null;
+
+        return JSON.parse(value);
+    } catch (error) {
+        console.error("Pending payment record error:", error);
+        return null;
+    }
+}
+
+async function verifyPayment() {
+    const url = new URL(window.location.href);
+
+    const returnedReference =
+        url.searchParams.get("reference") ||
+        url.searchParams.get("trxref");
+
+    if (!returnedReference) {
+        showError(
+            "We could not find a transaction reference in the payment return. Your order has not been marked as paid."
+        );
+        return;
+    }
+
+    const pending = getPendingPayment();
+
+    if (
+        !pending ||
+        typeof pending.order_id !== "string" ||
+        typeof pending.reference !== "string"
+    ) {
+        showError(
+            "We could not find the saved payment details for this browser. Your payment has not been confirmed. Please contact Amoire support and provide your transaction reference.",
+            returnedReference
+        );
+        return;
+    }
+
+    if (returnedReference !== pending.reference) {
+        showError(
+            "The returned transaction reference does not match the saved order. We have not confirmed this payment. Please contact Amoire support.",
+            returnedReference
+        );
+        return;
+    }
+
+    const { data: sessionData, error: sessionError } =
+        await supabaseClient.auth.getSession();
+
+    if (sessionError || !sessionData.session) {
+        showError(
+            "Your Amoire sign-in session could not be confirmed. Please sign in again and contact support with your transaction reference. Do not submit another order.",
+            returnedReference
+        );
+        return;
+    }
+
+    message.textContent =
+        "Your transaction reference has been received. We are checking the payment directly with our secure payment service.";
+
+    const { data, error } =
+        await supabaseClient.functions.invoke(
+            "paystack-verify",
+            {
+                body: {
+                    order_id: pending.order_id,
+                    reference: returnedReference
+                }
+            }
+        );
+
+    if (error) {
+        console.error("Payment verification request error:", error);
+
+        showError(
+            "We could not complete the payment verification request. This does not necessarily mean the payment failed. Please contact Amoire support with your transaction reference. Do not place the order again.",
+            returnedReference
+        );
+        return;
+    }
+
+    if (!data || data.success !== true) {
+        console.error("Payment was not confirmed:", data);
+
+        showError(
+            data?.message ||
+            "The payment has not been confirmed. Your order remains pending. Please contact Amoire support with your transaction reference.",
+            returnedReference
+        );
+        return;
+    }
+
+    /*
+       Only after the backend confirms payment:
+       - update the local confirmation record;
+       - remove the pending payment record;
+       - clear the shopping cart.
+    */
+
+    try {
+        const confirmation = JSON.parse(
+            localStorage.getItem(CONFIRMATION_KEY) || "{}"
+        );
+
+        confirmation.confirmed = true;
+        confirmation.reference = pending.order_id;
+        confirmation.status = "Processing";
+        confirmation.paymentStatus = "paid";
+
+        localStorage.setItem(
+            CONFIRMATION_KEY,
+            JSON.stringify(confirmation)
+        );
+
+        localStorage.removeItem(PENDING_PAYMENT_KEY);
+        localStorage.removeItem(CART_KEY);
+
+    } catch (storageError) {
+        /*
+           The database verification has already succeeded.
+           Do not reverse or repeat payment verification because
+           browser storage failed.
+        */
+        console.error(
+            "Local confirmation storage error:",
+            storageError
+        );
+    }
+
+    showSuccess(pending.order_id);
+}
+
+verifyPayment().catch(error => {
+    console.error("Callback error:", error);
+
+    showError(
+        "An unexpected error occurred while checking your payment. Please contact Amoire support with your transaction reference. Do not place another order."
+    );
+});
+</script>
+
+</body>
+</html>
