@@ -14,179 +14,61 @@
 
 <style>
 :root{
-    --wine:#211B26;
-    --wine-light:#302635;
-    --wine-soft:#403342;
-    --gold:#C5A46D;
-    --gold-dark:#D8B77D;
-    --cream:#302635;
-    --white:#382D3D;
-    --text:#E9E0E8;
-    --muted:#B8AAB9;
-    --border:#514454;
-    --green:#80B99A;
-    --red:#D98D8D;
-    --blue:#8BAED8;
-    --shadow:0 10px 30px rgba(0,0,0,.20);
-
-    --pending-bg:#493A29;
-    --pending-text:#E7C47D;
-    --pending-border:#75603B;
-
-    --processing-bg:#293C50;
-    --processing-text:#A9C9EF;
-    --processing-border:#405C78;
-
-    --shipped-bg:#40334F;
-    --shipped-text:#C9B1E8;
-    --shipped-border:#65517B;
-
-    --delivered-bg:#2D4439;
-    --delivered-text:#A5D5B6;
-    --delivered-border:#496B55;
-
-    --cancelled-bg:#4B3035;
-    --cancelled-text:#E7A5A5;
-    --cancelled-border:#74464C;
+    --wine:#211B26;--wine-light:#302635;--wine-soft:#403342;
+    --gold:#C5A46D;--gold-dark:#D8B77D;--cream:#302635;
+    --white:#382D3D;--text:#E9E0E8;--muted:#B8AAB9;
+    --border:#514454;--green:#80B99A;--red:#D98D8D;
+    --blue:#8BAED8;--shadow:0 10px 30px rgba(0,0,0,.20);
+    --pending-bg:#493A29;--pending-text:#E7C47D;--pending-border:#75603B;
+    --processing-bg:#293C50;--processing-text:#A9C9EF;--processing-border:#405C78;
+    --shipped-bg:#40334F;--shipped-text:#C9B1E8;--shipped-border:#65517B;
+    --delivered-bg:#2D4439;--delivered-text:#A5D5B6;--delivered-border:#496B55;
+    --cancelled-bg:#4B3035;--cancelled-text:#E7A5A5;--cancelled-border:#74464C;
 }
 
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;scroll-padding-top:25px}
-body{
-    font-family:'DM Sans',sans-serif;
-    background:var(--wine);
-    color:var(--text);
-    min-height:100vh;
-    font-size:15px;
-    line-height:1.6
-}
+body{font-family:'DM Sans',sans-serif;background:var(--wine);color:var(--text);min-height:100vh;font-size:15px;line-height:1.6}
 button,input,select,textarea{font:inherit}
 button{cursor:pointer}
-button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{
-    outline:3px solid rgba(197,164,109,.8);
-    outline-offset:3px
-}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid rgba(197,164,109,.8);outline-offset:3px}
 .serif{font-family:'Instrument Serif',serif}
 
 /* SIDEBAR */
-
-.sidebar{
-    position:fixed;
-    inset:0 auto 0 0;
-    width:260px;
-    background:#29212F;
-    color:var(--text);
-    padding:34px 22px 24px;
-    display:flex;
-    flex-direction:column;
-    z-index:20;
-    box-shadow:5px 0 25px rgba(0,0,0,.2);
-    border-right:1px solid #493B4E
-}
-.brand{
-    font-family:'Instrument Serif',serif;
-    font-size:43px;
-    color:#E9D6B4;
-    line-height:1
-}
-.brand-sub{
-    font-size:10px;
-    letter-spacing:2px;
-    color:#B8AAB9;
-    margin-top:10px;
-    margin-bottom:48px
-}
-.portal-label{
-    display:flex;
-    align-items:center;
-    gap:10px;
-    color:var(--gold);
-    font-size:11px;
-    letter-spacing:2px;
-    font-weight:800;
-    margin:0 10px 17px
-}
+.sidebar{position:fixed;inset:0 auto 0 0;width:260px;background:#29212F;color:var(--text);padding:34px 22px 24px;display:flex;flex-direction:column;z-index:20;box-shadow:5px 0 25px rgba(0,0,0,.2);border-right:1px solid #493B4E}
+.brand{font-family:'Instrument Serif',serif;font-size:43px;color:#E9D6B4;line-height:1}
+.brand-sub{font-size:10px;letter-spacing:2px;color:#B8AAB9;margin-top:10px;margin-bottom:48px}
+.portal-label{display:flex;align-items:center;gap:10px;color:var(--gold);font-size:11px;letter-spacing:2px;font-weight:800;margin:0 10px 17px}
 .portal-dot{width:8px;height:8px;border-radius:50%;background:var(--gold)}
-.sidebar-label{
-    color:#9F91A2;
-    font-size:11px;
-    font-weight:700;
-    letter-spacing:2px;
-    margin:12px 10px
-}
-.nav-link{
-    display:flex;
-    align-items:center;
-    gap:13px;
-    color:#C6B9C8;
-    text-decoration:none;
-    padding:13px 14px;
-    border-radius:10px;
-    font-size:14px;
-    font-weight:600;
-    margin-bottom:8px;
-    border:1px solid transparent;
-    transition:.2s
-}
+.sidebar-label{color:#9F91A2;font-size:11px;font-weight:700;letter-spacing:2px;margin:12px 10px}
+.nav-link{display:flex;align-items:center;gap:13px;color:#C6B9C8;text-decoration:none;padding:13px 14px;border-radius:10px;font-size:14px;font-weight:600;margin-bottom:8px;border:1px solid transparent;transition:.2s}
 .nav-link:hover{background:#3A2E40;color:#F2E7D5;border-color:#59475C}
 .nav-link.active{background:#443649;color:#E5C58E;border-color:#715B66}
 .nav-icon{width:22px;text-align:center;font-size:19px}
 .sidebar-bottom{margin-top:auto;border-top:1px solid #493B4E;padding-top:21px}
 .profile-mini{display:flex;align-items:center;gap:12px;margin-bottom:18px}
-.avatar{
-    width:43px;height:43px;flex-shrink:0;border-radius:50%;
-    background:var(--gold);color:#29212F;display:grid;place-items:center;
-    font-family:'Instrument Serif',serif;font-size:25px
-}
+.avatar{width:43px;height:43px;flex-shrink:0;border-radius:50%;background:var(--gold);color:#29212F;display:grid;place-items:center;font-family:'Instrument Serif',serif;font-size:25px}
 .profile-info{min-width:0}
 .profile-info strong{display:block;font-size:14px;color:#F0E7EF;overflow-wrap:anywhere}
 .profile-info span{font-size:12px;color:var(--gold);display:block;margin-top:3px}
-.logout-btn{
-    width:100%;padding:11px;background:#382D3D;border:1px solid #68566C;
-    color:#E9E0E8;border-radius:9px;font-size:14px;font-weight:700;transition:.2s
-}
+.logout-btn{width:100%;padding:11px;background:#382D3D;border:1px solid #68566C;color:#E9E0E8;border-radius:9px;font-size:14px;font-weight:700;transition:.2s}
 .logout-btn:hover{background:#49384D;border-color:var(--gold)}
 
 /* MAIN */
-
-.main{
-    margin-left:260px;padding:38px 40px 22px;max-width:1900px;
-    min-height:100vh;background:var(--wine)
-}
+.main{margin-left:260px;padding:38px 40px 22px;max-width:1900px;min-height:100vh;background:var(--wine)}
 .topbar{display:flex;justify-content:space-between;align-items:center;gap:20px;margin-bottom:27px}
-.eyebrow{
-    color:var(--gold);font-size:11px;font-weight:800;
-    letter-spacing:2px;text-transform:uppercase;margin-bottom:10px
-}
-.welcome-title{
-    font-family:'Instrument Serif',serif;font-size:clamp(38px,3.5vw,53px);
-    font-weight:400;color:#F4EBF2;line-height:1.12
-}
+.eyebrow{color:var(--gold);font-size:11px;font-weight:800;letter-spacing:2px;text-transform:uppercase;margin-bottom:10px}
+.welcome-title{font-family:'Instrument Serif',serif;font-size:clamp(38px,3.5vw,53px);font-weight:400;color:#F4EBF2;line-height:1.12}
 .welcome-title em{color:var(--gold);font-weight:400}
 .welcome-description{color:#C6B9C8;font-size:14px;margin-top:10px;line-height:1.7}
 .topbar-right{display:flex;align-items:center;gap:15px}
-.portal-pill{
-    display:inline-flex;align-items:center;gap:9px;background:rgba(197,164,109,.13);
-    color:var(--gold);border:1px solid rgba(197,164,109,.35);
-    border-radius:30px;padding:10px 15px;font-size:11px;font-weight:800;
-    letter-spacing:1px;white-space:nowrap
-}
+.portal-pill{display:inline-flex;align-items:center;gap:9px;background:rgba(197,164,109,.13);color:var(--gold);border:1px solid rgba(197,164,109,.35);border-radius:30px;padding:10px 15px;font-size:11px;font-weight:800;letter-spacing:1px;white-space:nowrap}
 .portal-pill span{width:8px;height:8px;border-radius:50%;background:var(--gold)}
 .date-display{color:#C6B9C8;font-size:12px;text-align:right;line-height:1.7}
 
 /* HERO */
-
-.hero-panel{
-    position:relative;overflow:hidden;
-    background:radial-gradient(ellipse at 90% 20%,rgba(197,164,109,.2),transparent 35%),linear-gradient(115deg,#352A3B,#49374A);
-    border:1px solid rgba(197,164,109,.32);border-radius:18px;padding:29px 31px;
-    margin-bottom:30px;color:white;box-shadow:0 12px 32px rgba(0,0,0,.2)
-}
-.hero-panel:after{
-    content:"A";position:absolute;right:40px;top:-55px;
-    font-family:'Instrument Serif',serif;font-size:220px;line-height:1;
-    color:rgba(197,164,109,.1);pointer-events:none
-}
+.hero-panel{position:relative;overflow:hidden;background:radial-gradient(ellipse at 90% 20%,rgba(197,164,109,.2),transparent 35%),linear-gradient(115deg,#352A3B,#49374A);border:1px solid rgba(197,164,109,.32);border-radius:18px;padding:29px 31px;margin-bottom:30px;color:white;box-shadow:0 12px 32px rgba(0,0,0,.2)}
+.hero-panel:after{content:"A";position:absolute;right:40px;top:-55px;font-family:'Instrument Serif',serif;font-size:220px;line-height:1;color:rgba(197,164,109,.1);pointer-events:none}
 .hero-panel-content{position:relative;z-index:1}
 .hero-kicker{color:var(--gold);font-size:11px;font-weight:800;letter-spacing:2.5px;margin-bottom:9px}
 .hero-title{font-family:'Instrument Serif',serif;font-size:36px;font-weight:400;color:#F5EAF2}
@@ -199,7 +81,6 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 .hero-date{color:#D6CAD8;font-size:13px}
 
 /* HEADINGS */
-
 .section-title{font-family:'Instrument Serif',serif;color:#E9E0E8;font-size:31px;font-weight:400}
 .section-subtitle{color:var(--muted);font-size:13px;line-height:1.7;margin-top:5px}
 .stats-heading{margin:27px 0 15px}
@@ -207,12 +88,8 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 .stats-heading .section-subtitle{color:#B8AAB9}
 
 /* STATISTICS */
-
 .stats{display:grid;grid-template-columns:repeat(7,minmax(135px,1fr));gap:13px;margin-bottom:32px}
-.stat-card{
-    background:#302635;border:1px solid #514454;border-radius:13px;
-    padding:16px 14px;box-shadow:var(--shadow);min-width:0;transition:.2s
-}
+.stat-card{background:#302635;border:1px solid #514454;border-radius:13px;padding:16px 14px;box-shadow:var(--shadow);min-width:0;transition:.2s}
 .stat-card:hover{transform:translateY(-3px);background:#382D3D;border-color:#806B78;box-shadow:0 12px 26px rgba(0,0,0,.24)}
 .stat-top{display:flex;align-items:center;justify-content:space-between;gap:6px}
 .stat-card p{color:#B8AAB9;font-size:10px;font-weight:800;letter-spacing:.5px;text-transform:uppercase}
@@ -224,19 +101,15 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 .stat-note{font-size:11px;color:#B8AAB9;margin-top:7px;line-height:1.5}
 .stat-card.sales .stat-note{color:#DCCBD9}
 
-/* SECTIONS AND BUTTONS */
+/* SECTION NAVIGATION */
+.dashboard-view{display:none}
+.dashboard-view.active-view{display:block}
 
-.section{
-    background:#302635;border:1px solid #514454;border-radius:16px;
-    padding:26px;margin-bottom:25px;box-shadow:var(--shadow)
-}
+/* SECTIONS AND BUTTONS */
+.section{background:#302635;border:1px solid #514454;border-radius:16px;padding:26px;margin-bottom:25px;box-shadow:var(--shadow)}
 .section .eyebrow{color:var(--gold)}
 .section-heading{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:21px}
-.refresh-btn,.primary-btn,.secondary-btn,.danger-btn{
-    display:inline-flex;align-items:center;justify-content:center;gap:8px;
-    background:#B9955F;color:#211B26;border:1px solid #B9955F;
-    border-radius:9px;padding:11px 16px;font-size:13px;font-weight:800;transition:.2s
-}
+.refresh-btn,.primary-btn,.secondary-btn,.danger-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:#B9955F;color:#211B26;border:1px solid #B9955F;border-radius:9px;padding:11px 16px;font-size:13px;font-weight:800;transition:.2s}
 .refresh-btn:hover,.primary-btn:hover{background:#D2B47D;border-color:#D2B47D;transform:translateY(-1px)}
 .refresh-btn:disabled,.primary-btn:disabled,.danger-btn:disabled{opacity:.6;cursor:not-allowed;transform:none}
 .secondary-btn{background:#403342;color:#E9E0E8;border-color:#66556A}
@@ -245,43 +118,22 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 .danger-btn:hover{background:#8B454E}
 
 /* FILTERS AND INPUTS */
-
 .filters{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:18px}
-.filters input,.filters select,.admin-form input,.admin-form select,
-.control-row select,.role-select,.delivery-form input,.delivery-form select,
-.delivery-form textarea{
-    border:1px solid #594A5D;background:#261F2C;padding:11px 13px;
-    border-radius:9px;font-size:13px;color:#E9E0E8;min-height:44px
-}
+.filters input,.filters select,.admin-form input,.admin-form select,.control-row select,.role-select,.delivery-form input,.delivery-form select,.delivery-form textarea{border:1px solid #594A5D;background:#261F2C;padding:11px 13px;border-radius:9px;font-size:13px;color:#E9E0E8;min-height:44px}
 .filters input{flex:1;min-width:220px}
 .filters select{min-width:175px}
-.filters input::placeholder,.admin-form input::placeholder,
-.delivery-form input::placeholder,.activity-search::placeholder{color:#938596}
-.filters input:focus,.filters select:focus,.admin-form input:focus,
-.admin-form select:focus,.control-row select:focus,.role-select:focus,
-.delivery-form input:focus,.delivery-form select:focus,.delivery-form textarea:focus{
-    outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(197,164,109,.16)
-}
+.filters input::placeholder,.admin-form input::placeholder,.delivery-form input::placeholder,.activity-search::placeholder{color:#938596}
+.filters input:focus,.filters select:focus,.admin-form input:focus,.admin-form select:focus,.control-row select:focus,.role-select:focus,.delivery-form input:focus,.delivery-form select:focus,.delivery-form textarea:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(197,164,109,.16)}
 select option{background:#302635;color:#E9E0E8}
 
 /* TABLES */
-
-.table-wrap{
-    width:100%;overflow-x:auto;border:1px solid #514454;border-radius:11px;
-    scrollbar-width:thin;scrollbar-color:#8C704C #302635
-}
+.table-wrap{width:100%;overflow-x:auto;border:1px solid #514454;border-radius:11px;scrollbar-width:thin;scrollbar-color:#8C704C #302635}
 .orders-table,.admin-table,.delivery-table{width:100%;border-collapse:collapse;text-align:left}
 .orders-table{min-width:1040px}
 .delivery-table{min-width:1050px}
 .orders-table thead,.admin-table thead,.delivery-table thead{background:#403342}
-.orders-table th,.admin-table th,.delivery-table th{
-    color:#E5D3B5;font-size:11px;font-weight:800;letter-spacing:.7px;
-    text-transform:uppercase;padding:15px 13px;white-space:nowrap
-}
-.orders-table td,.admin-table td,.delivery-table td{
-    padding:14px 13px;font-size:13px;border-top:1px solid #493C4D;
-    vertical-align:middle;color:#DCD1DC
-}
+.orders-table th,.admin-table th,.delivery-table th{color:#E5D3B5;font-size:11px;font-weight:800;letter-spacing:.7px;text-transform:uppercase;padding:15px 13px;white-space:nowrap}
+.orders-table td,.admin-table td,.delivery-table td{padding:14px 13px;font-size:13px;border-top:1px solid #493C4D;vertical-align:middle;color:#DCD1DC}
 .orders-table tbody tr.order-row:hover,.admin-table tr:hover,.delivery-table tbody tr:hover{background:#3A2E40}
 .customer-name{font-size:13px;font-weight:700;color:#F0E6EF;white-space:nowrap}
 .customer-email{display:block;font-size:11px;color:#B8AAB9;margin-top:4px}
@@ -290,27 +142,12 @@ select option{background:#302635;color:#E9E0E8}
 .amount-cell{font-weight:700;color:#E8D8BD;white-space:nowrap}
 
 /* BADGES */
-
-.badge{
-    display:inline-flex;align-items:center;justify-content:center;padding:6px 10px;
-    border-radius:30px;border:1px solid transparent;font-size:11px;
-    font-weight:800;text-transform:capitalize;white-space:nowrap;line-height:1.3
-}
-.badge.pending,.badge.payment-pending,.badge.ready_for_dispatch{
-    background:var(--pending-bg);color:var(--pending-text);border-color:var(--pending-border)
-}
-.badge.processing,.badge.in_transit{
-    background:var(--processing-bg);color:var(--processing-text);border-color:var(--processing-border)
-}
-.badge.shipped,.badge.dispatched,.badge.returned{
-    background:var(--shipped-bg);color:var(--shipped-text);border-color:var(--shipped-border)
-}
-.badge.delivered,.badge.paid{
-    background:var(--delivered-bg);color:var(--delivered-text);border-color:var(--delivered-border)
-}
-.badge.cancelled,.badge.failed{
-    background:var(--cancelled-bg);color:var(--cancelled-text);border-color:var(--cancelled-border)
-}
+.badge{display:inline-flex;align-items:center;justify-content:center;padding:6px 10px;border-radius:30px;border:1px solid transparent;font-size:11px;font-weight:800;text-transform:capitalize;white-space:nowrap;line-height:1.3}
+.badge.pending,.badge.payment-pending,.badge.ready_for_dispatch{background:var(--pending-bg);color:var(--pending-text);border-color:var(--pending-border)}
+.badge.processing,.badge.in_transit{background:var(--processing-bg);color:var(--processing-text);border-color:var(--processing-border)}
+.badge.shipped,.badge.dispatched,.badge.returned{background:var(--shipped-bg);color:var(--shipped-text);border-color:var(--shipped-border)}
+.badge.delivered,.badge.paid{background:var(--delivered-bg);color:var(--delivered-text);border-color:var(--delivered-border)}
+.badge.cancelled,.badge.failed{background:var(--cancelled-bg);color:var(--cancelled-text);border-color:var(--cancelled-border)}
 .badge.refunded{background:var(--shipped-bg);color:var(--shipped-text);border-color:var(--shipped-border)}
 .badge.owner{background:var(--pending-bg);color:var(--pending-text);border-color:var(--pending-border)}
 .badge.super_admin{background:var(--processing-bg);color:var(--processing-text);border-color:var(--processing-border)}
@@ -320,11 +157,7 @@ select option{background:#302635;color:#E9E0E8}
 .badge.custom{background:#49394C;color:#E1C9E7;border-color:#725A78}
 
 /* STATUS SELECTS */
-
-.status-select{
-    font-weight:800!important;border-width:1px!important;
-    border-style:solid!important;transition:background .2s,color .2s,border-color .2s
-}
+.status-select{font-weight:800!important;border-width:1px!important;border-style:solid!important;transition:background .2s,color .2s,border-color .2s}
 .status-select.status-pending{background:var(--pending-bg)!important;color:var(--pending-text)!important;border-color:var(--pending-border)!important}
 .status-select.status-processing{background:var(--processing-bg)!important;color:var(--processing-text)!important;border-color:var(--processing-border)!important}
 .status-select.status-shipped,.status-select.status-dispatched,.status-select.status-returned{background:var(--shipped-bg)!important;color:var(--shipped-text)!important;border-color:var(--shipped-border)!important}
@@ -333,18 +166,13 @@ select option{background:#302635;color:#E9E0E8}
 .status-select.status-refunded{background:var(--shipped-bg)!important;color:var(--shipped-text)!important;border-color:var(--shipped-border)!important}
 .status-select.status-ready_for_dispatch{background:var(--pending-bg)!important;color:var(--pending-text)!important;border-color:var(--pending-border)!important}
 .status-select.status-in_transit{background:var(--processing-bg)!important;color:var(--processing-text)!important;border-color:var(--processing-border)!important}
-
-.details-btn{
-    width:36px;height:36px;border:1px solid #68566C;border-radius:50%;
-    background:#403342;color:#E5C58E;font-size:19px;transition:.2s
-}
+.details-btn{width:36px;height:36px;border:1px solid #68566C;border-radius:50%;background:#403342;color:#E5C58E;font-size:19px;transition:.2s}
 .details-btn:hover{background:#B9955F;color:#211B26;border-color:#B9955F}
 .details-row{display:none}
 .details-row.open{display:table-row}
 .details-cell{padding:0!important;background:#29212F}
 
 /* ORDER DETAILS */
-
 .order-details{padding:22px;border-top:1px solid #514454}
 .details-heading{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:18px}
 .details-heading h3{font-family:'Instrument Serif',serif;font-size:27px;font-weight:400;color:#E9E0E8}
@@ -368,73 +196,33 @@ select option{background:#302635;color:#E9E0E8}
 .status-guidance{margin-top:10px}
 
 /* DELIVERY MANAGEMENT */
-
-.delivery-stats{
-    display:grid;grid-template-columns:repeat(5,minmax(125px,1fr));
-    gap:12px;margin:20px 0
-}
-.delivery-stat{
-    background:#29212F;border:1px solid #514454;border-radius:11px;
-    padding:15px;min-width:0
-}
-.delivery-stat span{
-    display:block;color:#B8AAB9;font-size:10px;font-weight:800;
-    letter-spacing:.7px;text-transform:uppercase
-}
-.delivery-stat strong{
-    display:block;color:#E5C58E;font-size:26px;
-    margin-top:7px;font-variant-numeric:tabular-nums
-}
+.delivery-stats{display:grid;grid-template-columns:repeat(5,minmax(125px,1fr));gap:12px;margin:20px 0}
+.delivery-stat{background:#29212F;border:1px solid #514454;border-radius:11px;padding:15px;min-width:0}
+.delivery-stat span{display:block;color:#B8AAB9;font-size:10px;font-weight:800;letter-spacing:.7px;text-transform:uppercase}
+.delivery-stat strong{display:block;color:#E5C58E;font-size:26px;margin-top:7px;font-variant-numeric:tabular-nums}
 .delivery-stat small{display:block;color:#AFA1B2;font-size:10px;margin-top:3px}
 .delivery-order{font-weight:800;color:#E5C58E;white-space:nowrap}
 .delivery-provider{font-weight:700;color:#E9E0E8}
 .delivery-tracking{color:#B8AAB9;font-size:12px;overflow-wrap:anywhere}
-.delivery-edit-btn{
-    padding:8px 12px;border:1px solid #806B78;background:#403342;
-    color:#E5C58E;border-radius:8px;font-size:12px;font-weight:800
-}
+.delivery-edit-btn{padding:8px 12px;border:1px solid #806B78;background:#403342;color:#E5C58E;border-radius:8px;font-size:12px;font-weight:800}
 .delivery-edit-btn:hover{background:#B9955F;color:#211B26;border-color:#B9955F}
-.delivery-form-panel{
-    margin-top:22px;padding:21px;background:#29212F;
-    border:1px solid #594A5D;border-radius:12px
-}
-.delivery-form-heading{
-    display:flex;justify-content:space-between;align-items:flex-start;
-    gap:15px;margin-bottom:18px
-}
-.delivery-form-heading h3{
-    font-family:'Instrument Serif',serif;font-size:27px;
-    color:#E5C58E;font-weight:400
-}
-.delivery-form{
-    display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px
-}
+.delivery-form-panel{margin-top:22px;padding:21px;background:#29212F;border:1px solid #594A5D;border-radius:12px}
+.delivery-form-heading{display:flex;justify-content:space-between;align-items:flex-start;gap:15px;margin-bottom:18px}
+.delivery-form-heading h3{font-family:'Instrument Serif',serif;font-size:27px;color:#E5C58E;font-weight:400}
+.delivery-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
 .delivery-field{min-width:0}
 .delivery-field.full{grid-column:1/-1}
-.delivery-field label{
-    display:block;color:#E5C58E;font-size:11px;font-weight:800;
-    letter-spacing:.8px;text-transform:uppercase;margin-bottom:7px
-}
+.delivery-field label{display:block;color:#E5C58E;font-size:11px;font-weight:800;letter-spacing:.8px;text-transform:uppercase;margin-bottom:7px}
 .delivery-form input,.delivery-form select,.delivery-form textarea{width:100%}
 .delivery-form textarea{min-height:90px;resize:vertical}
-.delivery-order-summary{
-    display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
-    gap:10px;margin-bottom:17px
-}
-.delivery-summary-item{
-    background:#382D3D;border:1px solid #514454;border-radius:9px;padding:12px;
-    min-width:0
-}
+.delivery-order-summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:17px}
+.delivery-summary-item{background:#382D3D;border:1px solid #514454;border-radius:9px;padding:12px;min-width:0}
 .delivery-summary-item span{display:block;color:#B8AAB9;font-size:10px;text-transform:uppercase;font-weight:800}
 .delivery-summary-item strong{display:block;color:#E9E0E8;font-size:13px;margin-top:5px;overflow-wrap:anywhere}
 .delivery-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:17px}
-.delivery-readonly{
-    padding:13px;background:#382D3D;border:1px solid #514454;
-    border-radius:9px;color:#B8AAB9;font-size:12px;line-height:1.7
-}
+.delivery-readonly{padding:13px;background:#382D3D;border:1px solid #514454;border-radius:9px;color:#B8AAB9;font-size:12px;line-height:1.7}
 
 /* ADMINISTRATORS */
-
 .admin-management{display:grid;grid-template-columns:1fr auto 1.4fr;align-items:center;gap:20px;margin-top:22px}
 .admin-count-card{display:flex;align-items:center;gap:14px;background:#403342;border:1px solid #594A5D;border-radius:11px;padding:15px 18px;white-space:nowrap}
 .admin-count-card strong{font-size:29px;color:#E5C58E;font-variant-numeric:tabular-nums}
@@ -459,7 +247,6 @@ select option{background:#302635;color:#E9E0E8}
 .permission-actions{display:flex;gap:9px;flex-wrap:wrap}
 
 /* ACTIVITY LOGS */
-
 .activity-panels{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;align-items:start}
 .activity-space{min-width:0;background:#29212F;border:1px solid #514454;border-radius:13px;padding:17px}
 .activity-space-heading{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;padding-bottom:13px;border-bottom:1px solid #514454;margin-bottom:13px}
@@ -499,7 +286,6 @@ select option{background:#302635;color:#E9E0E8}
 .activity-empty strong{display:block;font-family:'Instrument Serif',serif;font-size:23px;font-weight:400;color:#E5C58E;margin-bottom:5px}
 
 /* MESSAGES */
-
 .hidden{display:none!important}
 .message{padding:13px 15px;margin:13px 0;border-radius:9px;font-size:13px;line-height:1.7;display:none}
 .message.success{display:block;background:#2D4439;color:#A5D5B6;border:1px solid #496B55}
@@ -510,7 +296,6 @@ select option{background:#302635;color:#E9E0E8}
 .footer span{color:var(--gold)}
 
 /* RESPONSIVE */
-
 @media(max-width:1450px){
     .main{padding:32px 25px}
     .stats{grid-template-columns:repeat(4,minmax(140px,1fr))}
@@ -580,7 +365,6 @@ select option{background:#302635;color:#E9E0E8}
 <aside class="sidebar">
     <div class="brand">Amoire</div>
     <div class="brand-sub">ELEGANCE IN EVERY DETAIL</div>
-
     <div class="portal-label"><span class="portal-dot"></span> ADMIN PORTAL</div>
     <div class="sidebar-label">MANAGEMENT</div>
 
@@ -606,7 +390,10 @@ select option{background:#302635;color:#E9E0E8}
 
 <main class="main">
 
-<header class="topbar" id="overview">
+<!-- DASHBOARD OVERVIEW -->
+<div class="dashboard-view active-view" id="overview">
+
+<header class="topbar">
     <div>
         <div class="eyebrow">AMOIRE LUXURY · ADMINISTRATION</div>
         <h1 class="welcome-title">Welcome back, <em id="welcomeName">Administrator.</em></h1>
@@ -622,10 +409,7 @@ select option{background:#302635;color:#E9E0E8}
     <div class="hero-panel-content">
         <div class="hero-kicker">YOUR STORE AT A GLANCE</div>
         <h2 class="hero-title">Elegance in every detail.</h2>
-        <p class="hero-description">
-            Welcome to your Amoire Luxury management space.
-            Monitor customer orders, payments and store activity from one organised dashboard.
-        </p>
+        <p class="hero-description">Welcome to your Amoire Luxury management space. Monitor customer orders, payments and store activity from one organised dashboard.</p>
         <div class="hero-bottom">
             <div class="hero-admin">
                 <div class="avatar" id="heroAvatar">A</div>
@@ -675,10 +459,11 @@ select option{background:#302635;color:#E9E0E8}
         <h2 id="totalSales">—</h2><div class="stat-note">Paid, non-cancelled orders</div>
     </div>
 </section>
+</div>
+<!-- END DASHBOARD OVERVIEW -->
 
 <!-- CUSTOMER ORDERS -->
-
-<section class="section" id="orders">
+<section class="section dashboard-view" id="orders">
     <div class="section-heading">
         <div>
             <div class="eyebrow">CUSTOMER MANAGEMENT</div>
@@ -687,7 +472,6 @@ select option{background:#302635;color:#E9E0E8}
         </div>
         <button class="refresh-btn" id="refreshBtn">↻ &nbsp; Refresh Orders</button>
     </div>
-
     <div class="filters">
         <input type="search" id="searchOrders" placeholder="Search customer, email or order reference...">
         <select id="statusFilter">
@@ -699,14 +483,12 @@ select option{background:#302635;color:#E9E0E8}
             <option value="cancelled">Cancelled</option>
         </select>
     </div>
-
     <div id="orderMessage" class="message" role="status" aria-live="polite"></div>
     <div id="ordersContainer" class="loading">Loading customer orders...</div>
 </section>
 
 <!-- DELIVERY MANAGEMENT -->
-
-<section class="section hidden" id="deliveries">
+<section class="section dashboard-view hidden" id="deliveries">
     <div class="section-heading">
         <div>
             <div class="eyebrow">FULFILMENT AND LOGISTICS</div>
@@ -717,31 +499,11 @@ select option{background:#302635;color:#E9E0E8}
     </div>
 
     <div class="delivery-stats">
-        <div class="delivery-stat">
-            <span>Pending</span>
-            <strong id="deliveryPendingCount">0</strong>
-            <small>Awaiting assignment</small>
-        </div>
-        <div class="delivery-stat">
-            <span>Ready for Dispatch</span>
-            <strong id="deliveryReadyCount">0</strong>
-            <small>Prepared for collection</small>
-        </div>
-        <div class="delivery-stat">
-            <span>Dispatched / In Transit</span>
-            <strong id="deliveryTransitCount">0</strong>
-            <small>On the way</small>
-        </div>
-        <div class="delivery-stat">
-            <span>Delivered</span>
-            <strong id="deliveryDeliveredCount">0</strong>
-            <small>Successfully completed</small>
-        </div>
-        <div class="delivery-stat">
-            <span>Failed / Returned</span>
-            <strong id="deliveryProblemCount">0</strong>
-            <small>Requires attention</small>
-        </div>
+        <div class="delivery-stat"><span>Pending</span><strong id="deliveryPendingCount">0</strong><small>Awaiting assignment</small></div>
+        <div class="delivery-stat"><span>Ready for Dispatch</span><strong id="deliveryReadyCount">0</strong><small>Prepared for collection</small></div>
+        <div class="delivery-stat"><span>Dispatched / In Transit</span><strong id="deliveryTransitCount">0</strong><small>On the way</small></div>
+        <div class="delivery-stat"><span>Delivered</span><strong id="deliveryDeliveredCount">0</strong><small>Successfully completed</small></div>
+        <div class="delivery-stat"><span>Failed / Returned</span><strong id="deliveryProblemCount">0</strong><small>Requires attention</small></div>
     </div>
 
     <div class="filters">
@@ -773,35 +535,22 @@ select option{background:#302635;color:#E9E0E8}
         </div>
 
         <div class="delivery-order-summary">
-            <div class="delivery-summary-item">
-                <span>Customer</span>
-                <strong id="deliveryCustomerName">—</strong>
-            </div>
-            <div class="delivery-summary-item">
-                <span>Order Total</span>
-                <strong id="deliveryOrderTotal">—</strong>
-            </div>
-            <div class="delivery-summary-item">
-                <span>Order Date</span>
-                <strong id="deliveryOrderDate">—</strong>
-            </div>
+            <div class="delivery-summary-item"><span>Customer</span><strong id="deliveryCustomerName">—</strong></div>
+            <div class="delivery-summary-item"><span>Order Total</span><strong id="deliveryOrderTotal">—</strong></div>
+            <div class="delivery-summary-item"><span>Order Date</span><strong id="deliveryOrderDate">—</strong></div>
         </div>
 
-        <div class="delivery-readonly hidden" id="deliveryReadOnlyNotice">
-            You have permission to view delivery records, but you cannot edit or save delivery information.
-        </div>
+        <div class="delivery-readonly hidden" id="deliveryReadOnlyNotice">You have permission to view delivery records, but you cannot edit or save delivery information.</div>
 
         <div class="delivery-form" id="deliveryEditFields">
             <div class="delivery-field">
                 <label for="deliveryProvider">Delivery Provider / Rider</label>
                 <input type="text" id="deliveryProvider" maxlength="150" placeholder="Enter delivery company or rider name">
             </div>
-
             <div class="delivery-field">
                 <label for="deliveryTracking">Tracking Reference</label>
                 <input type="text" id="deliveryTracking" maxlength="150" placeholder="Enter tracking number or reference">
             </div>
-
             <div class="delivery-field full">
                 <label for="deliveryStatus">Delivery Status</label>
                 <select id="deliveryStatus">
@@ -814,7 +563,6 @@ select option{background:#302635;color:#E9E0E8}
                     <option value="returned">Returned</option>
                 </select>
             </div>
-
             <div class="delivery-field full">
                 <label for="deliveryNotes">Delivery Notes</label>
                 <textarea id="deliveryNotes" maxlength="2000" placeholder="Add delivery instructions, dispatch notes or relevant updates..."></textarea>
@@ -829,20 +577,13 @@ select option{background:#302635;color:#E9E0E8}
 </section>
 
 <!-- ADMINISTRATORS -->
-
-<section class="section hidden" id="administrators">
+<section class="section dashboard-view hidden" id="administrators">
     <div class="eyebrow">ACCESS MANAGEMENT</div>
     <h2 class="section-title">Administrator Management</h2>
-    <p class="section-subtitle">
-        Add administrators, assign roles, customise permissions and revoke access.
-        Only the Owner can manage administrator accounts.
-    </p>
+    <p class="section-subtitle">Add administrators, assign roles, customise permissions and revoke access. Only the Owner can manage administrator accounts.</p>
 
     <div class="admin-management">
-        <div class="admin-count-card">
-            <strong id="adminCount">—</strong>
-            <span>Registered administrators</span>
-        </div>
+        <div class="admin-count-card"><strong id="adminCount">—</strong><span>Registered administrators</span></div>
         <div></div>
         <div class="admin-form">
             <input type="email" id="newAdminEmail" placeholder="Enter verified account email">
@@ -865,7 +606,6 @@ select option{background:#302635;color:#E9E0E8}
     <div class="permission-panel hidden" id="permissionPanel">
         <h3>Edit Administrator Access</h3>
         <p class="section-subtitle" id="editingAdminEmail"></p>
-
         <div style="margin-top:17px">
             <label class="info-label" for="editAdminRole">Administrator Role</label>
             <select id="editAdminRole" class="role-select" style="width:100%;max-width:350px">
@@ -876,7 +616,6 @@ select option{background:#302635;color:#E9E0E8}
                 <option value="custom">Custom Permissions</option>
             </select>
         </div>
-
         <div id="customPermissionArea" class="hidden">
             <p class="small-note" style="margin-top:15px">Select the permissions this administrator should receive.</p>
             <div class="permission-grid">
@@ -888,7 +627,6 @@ select option{background:#302635;color:#E9E0E8}
                 <label class="permission-option"><input type="checkbox" data-permission="delivery.view"> View delivery records</label>
             </div>
         </div>
-
         <div class="permission-actions">
             <button class="primary-btn" id="saveAdminPermissionsBtn">Save Changes</button>
             <button class="secondary-btn" id="cancelAdminEditBtn">Cancel</button>
@@ -897,8 +635,7 @@ select option{background:#302635;color:#E9E0E8}
 </section>
 
 <!-- ACTIVITY LOGS -->
-
-<section class="section hidden" id="activityLogs">
+<section class="section dashboard-view hidden" id="activityLogs">
     <div class="section-heading">
         <div>
             <div class="eyebrow">SECURITY AND ACCOUNTABILITY</div>
@@ -907,16 +644,12 @@ select option{background:#302635;color:#E9E0E8}
         </div>
         <button class="refresh-btn" id="refreshActivityBtn">↻ &nbsp; Refresh All Logs</button>
     </div>
-
     <div id="activityMessage" class="message" role="status" aria-live="polite"></div>
 
     <div class="activity-panels">
         <div class="activity-space">
             <div class="activity-space-heading">
-                <div>
-                    <h3>Administrator Activities</h3>
-                    <p>Account additions, permission changes and access removals.</p>
-                </div>
+                <div><h3>Administrator Activities</h3><p>Account additions, permission changes and access removals.</p></div>
                 <div class="activity-count" id="adminActivityCount">0</div>
             </div>
             <input type="search" id="searchAdminActivity" class="activity-search" placeholder="Search administrator activities...">
@@ -926,21 +659,13 @@ select option{background:#302635;color:#E9E0E8}
                 <option value="administrator_updated">Permissions Updated</option>
                 <option value="administrator_removed">Administrator Removed</option>
             </select>
-            <div id="adminActivityList" class="activity-list">
-                <div class="loading">Loading administrator activities...</div>
-            </div>
-            <div class="activity-panel-footer">
-                <span>Administrator records</span>
-                <strong id="adminActivityFooterCount">0 records</strong>
-            </div>
+            <div id="adminActivityList" class="activity-list"><div class="loading">Loading administrator activities...</div></div>
+            <div class="activity-panel-footer"><span>Administrator records</span><strong id="adminActivityFooterCount">0 records</strong></div>
         </div>
 
         <div class="activity-space">
             <div class="activity-space-heading">
-                <div>
-                    <h3>Store Activities</h3>
-                    <p>Order progress and payment status changes.</p>
-                </div>
+                <div><h3>Store Activities</h3><p>Order progress and payment status changes.</p></div>
                 <div class="activity-count" id="storeActivityCount">0</div>
             </div>
             <input type="search" id="searchStoreActivity" class="activity-search" placeholder="Search store activities...">
@@ -949,13 +674,8 @@ select option{background:#302635;color:#E9E0E8}
                 <option value="order_status_changed">Order Status Changes</option>
                 <option value="payment_status_changed">Payment Status Changes</option>
             </select>
-            <div id="storeActivityList" class="activity-list">
-                <div class="loading">Loading store activities...</div>
-            </div>
-            <div class="activity-panel-footer">
-                <span>Store records</span>
-                <strong id="storeActivityFooterCount">0 records</strong>
-            </div>
+            <div id="storeActivityList" class="activity-list"><div class="loading">Loading store activities...</div></div>
+            <div class="activity-panel-footer"><span>Store records</span><strong id="storeActivityFooterCount">0 records</strong></div>
         </div>
     </div>
 </section>
@@ -981,24 +701,11 @@ let editingAdminId = null;
 let editingDeliveryOrderId = null;
 
 const VALID_STATUSES = ["pending","processing","shipped","delivered","cancelled"];
-
-const DELIVERY_STATUSES = [
-    "pending",
-    "ready_for_dispatch",
-    "dispatched",
-    "in_transit",
-    "delivered",
-    "failed",
-    "returned"
-];
+const DELIVERY_STATUSES = ["pending","ready_for_dispatch","dispatched","in_transit","delivered","failed","returned"];
 
 const ROLE_NAMES = {
-    owner:"Owner",
-    super_admin:"Super Admin",
-    order_manager:"Order Manager",
-    payment_manager:"Payment Manager",
-    viewer:"Viewer",
-    custom:"Custom"
+    owner:"Owner",super_admin:"Super Admin",order_manager:"Order Manager",
+    payment_manager:"Payment Manager",viewer:"Viewer",custom:"Custom"
 };
 
 const ACTION_NAMES = {
@@ -1009,6 +716,37 @@ const ACTION_NAMES = {
     payment_status_changed:"Payment Status Changed"
 };
 
+/* SECTION NAVIGATION */
+
+function showDashboardSection(sectionId){
+    const target = document.getElementById(sectionId);
+
+    if(!target || !target.classList.contains("dashboard-view")) return;
+    if(target.classList.contains("hidden")) return;
+
+    document.querySelectorAll(".dashboard-view").forEach(section=>{
+        section.classList.remove("active-view");
+    });
+
+    target.classList.add("active-view");
+
+    document.querySelectorAll(".nav-link").forEach(link=>{
+        const linkTarget = link.getAttribute("href").replace("#","");
+        link.classList.toggle("active",linkTarget===sectionId);
+    });
+
+    history.replaceState(null,"","#"+sectionId);
+    window.scrollTo({top:0,behavior:"smooth"});
+}
+
+document.querySelectorAll(".nav-link").forEach(link=>{
+    link.addEventListener("click",event=>{
+        event.preventDefault();
+        const sectionId = link.getAttribute("href").replace("#","");
+        showDashboardSection(sectionId);
+    });
+});
+
 /* GENERAL HELPERS */
 
 function normaliseStatus(value){
@@ -1017,11 +755,7 @@ function normaliseStatus(value){
 
 function statusBadgeHTML(value){
     const status = normaliseStatus(value);
-    const allowed = [
-        ...VALID_STATUSES,
-        ...DELIVERY_STATUSES,
-        "paid","refunded"
-    ];
+    const allowed = [...VALID_STATUSES,...DELIVERY_STATUSES,"paid","refunded"];
     const safeStatus = allowed.includes(status) ? status : "payment-pending";
     return `<span class="badge ${safeStatus}">${escapeHTML(status.replace(/_/g," "))}</span>`;
 }
@@ -1038,9 +772,7 @@ function getAllowedNextStatuses(status){
 }
 
 const money = amount => new Intl.NumberFormat("en-NG",{
-    style:"currency",
-    currency:"NGN",
-    maximumFractionDigits:0
+    style:"currency",currency:"NGN",maximumFractionDigits:0
 }).format(Number(amount || 0));
 
 function escapeHTML(value){
@@ -1051,19 +783,14 @@ function escapeHTML(value){
 
 function getAdministratorName(user){
     const metadata = user?.user_metadata || {};
-    const possibleNames = [
-        metadata.full_name,metadata.name,metadata.display_name,metadata.first_name
-    ];
-    const storedName = possibleNames.find(value=>
-        typeof value==="string" && value.trim()
-    );
+    const possibleNames = [metadata.full_name,metadata.name,metadata.display_name,metadata.first_name];
+    const storedName = possibleNames.find(value=>typeof value==="string" && value.trim());
     if(storedName) return storedName.trim().split(/\s+/)[0];
 
     const emailPrefix = user?.email?.split("@")[0];
     if(emailPrefix){
         return emailPrefix.replace(/[._-]+/g," ")
-            .replace(/\b\w/g,letter=>letter.toUpperCase())
-            .split(/\s+/)[0];
+            .replace(/\b\w/g,letter=>letter.toUpperCase()).split(/\s+/)[0];
     }
     return "Administrator";
 }
@@ -1103,16 +830,11 @@ function hasPermission(permission){
     if(currentProfile?.role==="owner") return true;
 
     if(currentProfile?.role==="super_admin"){
-        return [
-            "orders.view","orders.update","payments.view",
-            "payments.update","customers.view","delivery.view"
-        ].includes(permission);
+        return ["orders.view","orders.update","payments.view","payments.update","customers.view","delivery.view"].includes(permission);
     }
 
     if(currentProfile?.role==="order_manager"){
-        return [
-            "orders.view","orders.update","customers.view","delivery.view"
-        ].includes(permission);
+        return ["orders.view","orders.update","customers.view","delivery.view"].includes(permission);
     }
 
     if(currentProfile?.role==="payment_manager"){
@@ -1163,10 +885,8 @@ async function checkAdminAccess(){
     }
 
     const {data:profile,error:profileError} = await supabaseClient
-        .from("amoire_admins")
-        .select("user_id,role,permissions")
-        .eq("user_id",currentAdmin.id)
-        .single();
+        .from("amoire_admins").select("user_id,role,permissions")
+        .eq("user_id",currentAdmin.id).single();
 
     if(profileError || !profile){
         alert("Your administrator profile could not be loaded. Please contact the Owner.");
@@ -1203,8 +923,7 @@ async function loadOrders(){
     const container = document.getElementById("ordersContainer");
 
     if(!hasPermission("orders.view")){
-        container.innerHTML =
-            '<div class="empty-state"><strong>Access restricted</strong>Your role does not include permission to view customer orders.</div>';
+        container.innerHTML = '<div class="empty-state"><strong>Access restricted</strong>Your role does not include permission to view customer orders.</div>';
         return;
     }
 
@@ -1214,9 +933,7 @@ async function loadOrders(){
         .from("orders").select("*").order("created_at",{ascending:false});
 
     if(error){
-        container.innerHTML =
-            '<div class="empty-state"><strong>Unable to load orders</strong>'+
-            escapeHTML(error.message)+'</div>';
+        container.innerHTML = '<div class="empty-state"><strong>Unable to load orders</strong>'+escapeHTML(error.message)+'</div>';
         return;
     }
 
@@ -1229,17 +946,14 @@ async function loadOrders(){
             .from("order_items").select("*").in("order_id",orderIds);
 
         if(itemError){
-            container.innerHTML =
-                '<div class="empty-state"><strong>Order items unavailable</strong>'+
-                escapeHTML(itemError.message)+'</div>';
+            container.innerHTML = '<div class="empty-state"><strong>Order items unavailable</strong>'+escapeHTML(itemError.message)+'</div>';
             return;
         }
         items = itemData || [];
     }
 
     currentOrders = currentOrders.map(order=>({
-        ...order,
-        items:items.filter(item=>item.order_id===order.id)
+        ...order,items:items.filter(item=>item.order_id===order.id)
     }));
 
     updateStatistics();
@@ -1294,12 +1008,9 @@ function renderStatusControl(order){
     }
 
     return `
-        <select id="order-status-${escapeHTML(order.id)}"
-            class="status-select status-${escapeHTML(order.order_status)}" data-status-select>
+        <select id="order-status-${escapeHTML(order.id)}" class="status-select status-${escapeHTML(order.order_status)}" data-status-select>
             <option value="">Select next status</option>
-            ${allowed.map(value=>`
-                <option value="${value}">${value.charAt(0).toUpperCase()+value.slice(1)}</option>
-            `).join("")}
+            ${allowed.map(value=>`<option value="${value}">${value.charAt(0).toUpperCase()+value.slice(1)}</option>`).join("")}
         </select>
         <button data-action="order-status" data-id="${escapeHTML(order.id)}">Update</button>
         <p class="status-guidance">
@@ -1325,12 +1036,9 @@ function renderPaymentControl(order){
 
     return `
         <div class="control-row">
-            <select id="payment-status-${escapeHTML(order.id)}"
-                class="status-select status-${escapeHTML(paymentStatus)}" data-status-select>
+            <select id="payment-status-${escapeHTML(order.id)}" class="status-select status-${escapeHTML(paymentStatus)}" data-status-select>
                 ${["pending","paid","failed","refunded"].map(value=>`
-                    <option value="${value}" ${paymentStatus===value?"selected":""}>
-                        ${value.charAt(0).toUpperCase()+value.slice(1)}
-                    </option>
+                    <option value="${value}" ${paymentStatus===value?"selected":""}>${value.charAt(0).toUpperCase()+value.slice(1)}</option>
                 `).join("")}
             </select>
             <button data-action="payment-status" data-id="${escapeHTML(order.id)}">Update</button>
@@ -1357,11 +1065,7 @@ function renderOrderDetails(order){
     const customerInformation = hasPermission("customers.view")?`
         <div class="detail-box">
             <div class="info-label">Customer Information</div>
-            <div class="info-value">
-                <strong>${escapeHTML(order.customer_name)}</strong><br>
-                ${escapeHTML(order.customer_email)}<br>
-                ${escapeHTML(order.customer_phone)}
-            </div>
+            <div class="info-value"><strong>${escapeHTML(order.customer_name)}</strong><br>${escapeHTML(order.customer_email)}<br>${escapeHTML(order.customer_phone)}</div>
         </div>
     `:`
         <div class="detail-box">
@@ -1373,10 +1077,7 @@ function renderOrderDetails(order){
     const paymentInformation = hasPermission("payments.view")?`
         <div class="detail-box">
             <div class="info-label">Payment Information</div>
-            <div class="info-value">
-                ${escapeHTML(order.payment_method)}<br>
-                Payment: ${statusBadgeHTML(order.payment_status || "pending")}
-            </div>
+            <div class="info-value">${escapeHTML(order.payment_method)}<br>Payment: ${statusBadgeHTML(order.payment_status || "pending")}</div>
         </div>
     `:"";
 
@@ -1425,18 +1126,12 @@ function renderOrders(){
     const canViewPayments = hasPermission("payments.view");
 
     const filtered = currentOrders.filter(order=>{
-        const searchable = [
-            order.id,
-            ...(canViewCustomers?[order.customer_name,order.customer_email,order.customer_phone]:[])
-        ].join(" ").toLowerCase();
-
-        return searchable.includes(search) &&
-            (status==="all" || order.order_status===status);
+        const searchable = [order.id,...(canViewCustomers?[order.customer_name,order.customer_email,order.customer_phone]:[])].join(" ").toLowerCase();
+        return searchable.includes(search) && (status==="all" || order.order_status===status);
     });
 
     if(!filtered.length){
-        container.innerHTML =
-            '<div class="empty-state"><strong>No orders found</strong>There are no customer orders matching your search.</div>';
+        container.innerHTML = '<div class="empty-state"><strong>No orders found</strong>There are no customer orders matching your search.</div>';
         return;
     }
 
@@ -1456,23 +1151,13 @@ function renderOrders(){
                         const payment = String(order.payment_status || "pending").toLowerCase();
                         return `
                             <tr class="order-row">
-                                ${canViewCustomers?`
-                                    <td>
-                                        <span class="customer-name">${escapeHTML(order.customer_name)}</span>
-                                        <span class="customer-email">${escapeHTML(order.customer_email)}</span>
-                                    </td>`:""}
+                                ${canViewCustomers?`<td><span class="customer-name">${escapeHTML(order.customer_name)}</span><span class="customer-email">${escapeHTML(order.customer_email)}</span></td>`:""}
                                 <td><span class="order-ref">#${escapeHTML(String(order.id).slice(0,8).toUpperCase())}</span></td>
-                                <td class="order-date-cell">
-                                    ${order.created_at?new Date(order.created_at).toLocaleDateString("en-NG",{day:"numeric",month:"short",year:"numeric"}):"Unavailable"}
-                                </td>
+                                <td class="order-date-cell">${order.created_at?new Date(order.created_at).toLocaleDateString("en-NG",{day:"numeric",month:"short",year:"numeric"}):"Unavailable"}</td>
                                 <td class="amount-cell">${money(order.total)}</td>
                                 ${canViewPayments?`<td>${statusBadgeHTML(payment)}</td>`:""}
                                 <td>${statusBadgeHTML(order.order_status)}</td>
-                                <td>
-                                    <button class="details-btn" data-action="toggle-details"
-                                        data-id="${escapeHTML(order.id)}" aria-label="View order details"
-                                        title="View order details">→</button>
-                                </td>
+                                <td><button class="details-btn" data-action="toggle-details" data-id="${escapeHTML(order.id)}" aria-label="View order details" title="View order details">→</button></td>
                             </tr>
                             <tr class="details-row" id="details-${escapeHTML(order.id)}">
                                 <td colspan="${columnCount}" class="details-cell">${renderOrderDetails(order)}</td>
@@ -1482,10 +1167,7 @@ function renderOrders(){
                 </tbody>
             </table>
         </div>
-        <p class="small-note" style="margin-top:12px">
-            Showing ${filtered.length} of ${currentOrders.length} orders.
-            On smaller screens, swipe horizontally to see all columns.
-        </p>
+        <p class="small-note" style="margin-top:12px">Showing ${filtered.length} of ${currentOrders.length} orders. On smaller screens, swipe horizontally to see all columns.</p>
     `;
 }
 
@@ -1579,22 +1261,17 @@ async function loadDeliveries(){
     const container = document.getElementById("deliveriesContainer");
 
     if(!canViewDeliveries()){
-        container.innerHTML =
-            '<div class="empty-state"><strong>Access restricted</strong>Your role does not include permission to view delivery records.</div>';
+        container.innerHTML = '<div class="empty-state"><strong>Access restricted</strong>Your role does not include permission to view delivery records.</div>';
         return;
     }
 
     container.innerHTML = '<div class="loading">Loading delivery records...</div>';
 
-    const {data,error} = await supabaseClient
-        .from("order_deliveries")
-        .select("*")
-        .order("updated_at",{ascending:false});
+    const {data,error} = await supabaseClient.from("order_deliveries")
+        .select("*").order("updated_at",{ascending:false});
 
     if(error){
-        container.innerHTML =
-            '<div class="empty-state"><strong>Unable to load delivery records</strong>'+
-            escapeHTML(error.message)+'</div>';
+        container.innerHTML = '<div class="empty-state"><strong>Unable to load delivery records</strong>'+escapeHTML(error.message)+'</div>';
         return;
     }
 
@@ -1605,7 +1282,6 @@ async function loadDeliveries(){
 
 function renderDeliveryMetrics(){
     const statuses = deliveryRecords.map(record=>record.delivery_status);
-
     const pending = statuses.filter(status=>status==="pending").length;
     const ready = statuses.filter(status=>status==="ready_for_dispatch").length;
     const transit = statuses.filter(status=>["dispatched","in_transit"].includes(status)).length;
@@ -1628,73 +1304,39 @@ function renderDeliveries(){
     const filtered = currentOrders.filter(order=>{
         const record = getDeliveryRecord(order.id);
         const status = record?.delivery_status || "not_configured";
-
-        const searchable = [
-            order.id,
-            canSeeCustomers?order.customer_name:"",
-            record?.delivery_provider,
-            record?.tracking_reference
-        ].join(" ").toLowerCase();
-
+        const searchable = [order.id,canSeeCustomers?order.customer_name:"",record?.delivery_provider,record?.tracking_reference].join(" ").toLowerCase();
         return searchable.includes(search) && (filter==="all" || filter===status);
     });
 
     if(!filtered.length){
-        container.innerHTML =
-            '<div class="empty-state"><strong>No delivery records found</strong>No orders match your search or selected delivery status.</div>';
+        container.innerHTML = '<div class="empty-state"><strong>No delivery records found</strong>No orders match your search or selected delivery status.</div>';
         return;
     }
 
     container.innerHTML = `
         <div class="table-wrap">
             <table class="delivery-table">
-                <thead>
-                    <tr>
-                        <th>Order Reference</th>
-                        ${canSeeCustomers?"<th>Customer</th>":""}
-                        <th>Order Date</th>
-                        <th>Delivery Provider</th>
-                        <th>Tracking Reference</th>
-                        <th>Delivery Status</th>
-                        <th>Action</th>
-                    </tr>
-                </thead>
+                <thead><tr><th>Order Reference</th>${canSeeCustomers?"<th>Customer</th>":""}<th>Order Date</th><th>Delivery Provider</th><th>Tracking Reference</th><th>Delivery Status</th><th>Action</th></tr></thead>
                 <tbody>
                     ${filtered.map(order=>{
                         const record = getDeliveryRecord(order.id);
                         const status = record?.delivery_status || "not_configured";
-
                         return `
                             <tr>
                                 <td><span class="delivery-order">#${escapeHTML(String(order.id).slice(0,8).toUpperCase())}</span></td>
                                 ${canSeeCustomers?`<td><span class="customer-name">${escapeHTML(order.customer_name || "—")}</span></td>`:""}
-                                <td class="order-date-cell">
-                                    ${order.created_at?new Date(order.created_at).toLocaleDateString("en-NG",{day:"numeric",month:"short",year:"numeric"}):"—"}
-                                </td>
+                                <td class="order-date-cell">${order.created_at?new Date(order.created_at).toLocaleDateString("en-NG",{day:"numeric",month:"short",year:"numeric"}):"—"}</td>
                                 <td><span class="delivery-provider">${escapeHTML(record?.delivery_provider || "Not assigned")}</span></td>
                                 <td><span class="delivery-tracking">${escapeHTML(record?.tracking_reference || "—")}</span></td>
-                                <td>
-                                    ${status==="not_configured"
-                                        ?'<span class="badge pending">Not yet configured</span>'
-                                        :statusBadgeHTML(status)}
-                                </td>
-                                <td>
-                                    <button class="delivery-edit-btn"
-                                        data-delivery-action="edit"
-                                        data-id="${escapeHTML(order.id)}">
-                                        ${canManageDeliveries()?"Manage":"View Details"}
-                                    </button>
-                                </td>
+                                <td>${status==="not_configured"?'<span class="badge pending">Not yet configured</span>':statusBadgeHTML(status)}</td>
+                                <td><button class="delivery-edit-btn" data-delivery-action="edit" data-id="${escapeHTML(order.id)}">${canManageDeliveries()?"Manage":"View Details"}</button></td>
                             </tr>
                         `;
                     }).join("")}
                 </tbody>
             </table>
         </div>
-        <p class="small-note" style="margin-top:12px">
-            Showing ${filtered.length} of ${currentOrders.length} orders.
-            Delivery progress is recorded separately from order progress.
-        </p>
+        <p class="small-note" style="margin-top:12px">Showing ${filtered.length} of ${currentOrders.length} orders. Delivery progress is recorded separately from order progress.</p>
     `;
 }
 
@@ -1705,36 +1347,23 @@ function openDeliveryEditor(orderId){
     const record = getDeliveryRecord(orderId);
     editingDeliveryOrderId = orderId;
 
-    document.getElementById("deliveryEditorReference").textContent =
-        "Order #"+String(order.id).slice(0,8).toUpperCase();
-
-    document.getElementById("deliveryCustomerName").textContent =
-        hasPermission("customers.view")?(order.customer_name || "Unavailable"):"Restricted";
-
+    document.getElementById("deliveryEditorReference").textContent = "Order #"+String(order.id).slice(0,8).toUpperCase();
+    document.getElementById("deliveryCustomerName").textContent = hasPermission("customers.view")?(order.customer_name || "Unavailable"):"Restricted";
     document.getElementById("deliveryOrderTotal").textContent = money(order.total);
-
-    document.getElementById("deliveryOrderDate").textContent =
-        order.created_at?new Date(order.created_at).toLocaleDateString("en-NG",{
-            day:"numeric",month:"short",year:"numeric"
-        }):"Unavailable";
-
+    document.getElementById("deliveryOrderDate").textContent = order.created_at?new Date(order.created_at).toLocaleDateString("en-NG",{day:"numeric",month:"short",year:"numeric"}):"Unavailable";
     document.getElementById("deliveryProvider").value = record?.delivery_provider || "";
     document.getElementById("deliveryTracking").value = record?.tracking_reference || "";
     document.getElementById("deliveryStatus").value = record?.delivery_status || "pending";
     document.getElementById("deliveryNotes").value = record?.delivery_notes || "";
 
     const canEdit = canManageDeliveries();
-
     document.getElementById("deliveryReadOnlyNotice").classList.toggle("hidden",canEdit);
     document.getElementById("deliveryEditFields").classList.toggle("hidden",!canEdit);
     document.getElementById("deliveryEditorActions").classList.toggle("hidden",!canEdit);
-
     document.getElementById("deliveryEditor").classList.remove("hidden");
     hideMessage("deliveryMessage");
 
-    document.getElementById("deliveryEditor").scrollIntoView({
-        behavior:"smooth",block:"start"
-    });
+    document.getElementById("deliveryEditor").scrollIntoView({behavior:"smooth",block:"start"});
 }
 
 function closeDeliveryEditor(){
@@ -1784,10 +1413,8 @@ async function saveDelivery(){
         if(error) throw error;
 
         showMessage("deliveryMessage","Delivery information saved successfully.","success");
-
         await loadDeliveries();
         closeDeliveryEditor();
-
     }catch(error){
         showMessage("deliveryMessage",error.message || "Unable to save delivery information.","error");
     }finally{
@@ -1807,9 +1434,7 @@ async function loadAdministrators(){
     const {data,error} = await supabaseClient.rpc("list_amoire_admins");
 
     if(error){
-        container.innerHTML =
-            '<div class="empty-state"><strong>Unable to load administrators</strong>'+
-            escapeHTML(error.message)+'</div>';
+        container.innerHTML = '<div class="empty-state"><strong>Unable to load administrators</strong>'+escapeHTML(error.message)+'</div>';
         document.getElementById("adminCount").textContent = "—";
         return;
     }
@@ -1830,17 +1455,11 @@ async function loadAdministrators(){
                     ${administrators.map(admin=>{
                         const owner = admin.user_id===OWNER_ID || admin.is_owner;
                         const role = admin.role || "viewer";
-
                         return `
                             <tr>
-                                <td>
-                                    <div class="admin-email">${escapeHTML(admin.email || "Email unavailable")}</div>
-                                    ${owner?'<span class="owner-label">✦ Permanent Owner</span>':""}
-                                </td>
+                                <td><div class="admin-email">${escapeHTML(admin.email || "Email unavailable")}</div>${owner?'<span class="owner-label">✦ Permanent Owner</span>':""}</td>
                                 <td><span class="badge ${escapeHTML(role)}">${escapeHTML(ROLE_NAMES[role] || role)}</span></td>
-                                <td class="admin-date">
-                                    ${admin.created_at?new Date(admin.created_at).toLocaleDateString("en-NG",{day:"numeric",month:"short",year:"numeric"}):"—"}
-                                </td>
+                                <td class="admin-date">${admin.created_at?new Date(admin.created_at).toLocaleDateString("en-NG",{day:"numeric",month:"short",year:"numeric"}):"—"}</td>
                                 <td>
                                     ${owner?'<span class="owner-label">Protected account</span>':`
                                         <div class="admin-actions">
@@ -1907,7 +1526,6 @@ function openAdminEditor(userId){
     document.getElementById("editAdminRole").value = admin.role || "viewer";
 
     const permissions = admin.permissions || {};
-
     document.querySelectorAll("[data-permission]").forEach(checkbox=>{
         checkbox.checked = permissions[checkbox.dataset.permission]===true;
     });
@@ -2029,18 +1647,9 @@ function describeActivityDetails(log){
     const parts = [];
 
     if(details.email) parts.push("Account: "+details.email);
-
-    if(details.old_role || details.new_role){
-        parts.push("Role: "+(details.old_role || "—")+" → "+(details.new_role || "—"));
-    }
-
-    if(details.old_status!==undefined || details.new_status!==undefined){
-        parts.push("Status: "+(details.old_status || "—")+" → "+(details.new_status || "—"));
-    }
-
-    if(details.old_permissions || details.new_permissions){
-        parts.push("Permission settings were updated.");
-    }
+    if(details.old_role || details.new_role) parts.push("Role: "+(details.old_role || "—")+" → "+(details.new_role || "—"));
+    if(details.old_status!==undefined || details.new_status!==undefined) parts.push("Status: "+(details.old_status || "—")+" → "+(details.new_status || "—"));
+    if(details.old_permissions || details.new_permissions) parts.push("Permission settings were updated.");
 
     return parts.length?parts.join(" · "):"No additional details recorded.";
 }
@@ -2052,7 +1661,6 @@ function renderActivityDetails(log){
     if(hasStatusChange){
         const oldStatus = details.old_status || "pending";
         const newStatus = details.new_status || "pending";
-
         return `
             <div class="activity-description">Status changed:</div>
             <div class="activity-transition">
@@ -2075,9 +1683,7 @@ function getActivityPresentation(actionType){
         payment_status_changed:{icon:"₦",style:"payment",label:"Payment Status Changed"}
     };
 
-    return presentation[actionType] || {
-        icon:"•",style:"",label:ACTION_NAMES[actionType] || actionType || "Activity Recorded"
-    };
+    return presentation[actionType] || {icon:"•",style:"",label:ACTION_NAMES[actionType] || actionType || "Activity Recorded"};
 }
 
 function renderSingleActivity(log){
@@ -2088,9 +1694,7 @@ function renderSingleActivity(log){
         <article class="activity-card">
             <div class="activity-icon ${presentation.style}">${escapeHTML(presentation.icon)}</div>
             <div class="activity-main">
-                <div class="activity-topline">
-                    <span class="activity-action-badge ${presentation.style}">${escapeHTML(presentation.label)}</span>
-                </div>
+                <div class="activity-topline"><span class="activity-action-badge ${presentation.style}">${escapeHTML(presentation.label)}</span></div>
                 <div class="activity-actor">${escapeHTML(log.actor_email || "Former administrator")}</div>
                 ${renderActivityDetails(log)}
                 <div class="activity-record">
@@ -2098,10 +1702,7 @@ function renderSingleActivity(log){
                     <span>·</span>
                     <span>${escapeHTML(log.target_id || "Reference unavailable")}</span>
                 </div>
-                <div class="activity-time">
-                    <strong>${escapeHTML(date.time)}</strong>
-                    <span>${escapeHTML(date.date)}</span>
-                </div>
+                <div class="activity-time"><strong>${escapeHTML(date.time)}</strong><span>${escapeHTML(date.date)}</span></div>
             </div>
         </article>
     `;
@@ -2117,14 +1718,12 @@ function renderActivityPanel(type){
     const adminActions = ["administrator_added","administrator_updated","administrator_removed"];
     const storeActions = ["order_status_changed","payment_status_changed"];
     const allowedActions = isAdminPanel?adminActions:storeActions;
-
     const panelLogs = activityLogs.filter(log=>allowedActions.includes(log.action_type));
 
     const filtered = panelLogs.filter(log=>{
         const actionName = ACTION_NAMES[log.action_type] || log.action_type;
         const details = describeActivityDetails(log);
         const searchable = [log.actor_email,actionName,log.target_type,log.target_id,details].join(" ").toLowerCase();
-
         return searchable.includes(search) && (filter==="all" || log.action_type===filter);
     });
 
@@ -2132,16 +1731,10 @@ function renderActivityPanel(type){
     const footerId = isAdminPanel?"adminActivityFooterCount":"storeActivityFooterCount";
 
     document.getElementById(countId).textContent = filtered.length;
-    document.getElementById(footerId).textContent =
-        filtered.length+(filtered.length===1?" record":" records");
+    document.getElementById(footerId).textContent = filtered.length+(filtered.length===1?" record":" records");
 
     if(!filtered.length){
-        container.innerHTML = `
-            <div class="activity-empty">
-                <strong>No activity found</strong>
-                No recorded activities match this search or filter.
-            </div>
-        `;
+        container.innerHTML = `<div class="activity-empty"><strong>No activity found</strong>No recorded activities match this search or filter.</div>`;
         return;
     }
 
@@ -2267,8 +1860,7 @@ document.getElementById("storeActivityFilter").addEventListener("change",()=>ren
 
 document.getElementById("ordersContainer").addEventListener("change",event=>{
     const select = event.target.closest("[data-status-select]");
-    if(!select) return;
-    if(!select.value) return;
+    if(!select || !select.value) return;
     select.className = "status-select status-"+select.value;
 });
 
@@ -2299,15 +1891,6 @@ document.getElementById("ordersContainer").addEventListener("click",async event=
     if(action==="payment-status") await updatePaymentStatus(orderId,button);
 });
 
-/* NAVIGATION */
-
-document.querySelectorAll(".nav-link").forEach(link=>{
-    link.addEventListener("click",()=>{
-        document.querySelectorAll(".nav-link").forEach(item=>item.classList.remove("active"));
-        link.classList.add("active");
-    });
-});
-
 /* SIGN OUT */
 
 document.getElementById("logoutBtn").addEventListener("click",async()=>{
@@ -2328,6 +1911,8 @@ async function startDashboard(){
 
     const authorised = await checkAdminAccess();
     if(!authorised) return;
+
+    showDashboardSection("overview");
 
     await loadOrders();
 
