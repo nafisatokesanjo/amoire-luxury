@@ -361,6 +361,39 @@ select option{background:#302635;color:#E9E0E8}
     .section{padding:14px}
     .sidebar{padding:15px}
 }
+
+/* MOBILE ORDER DETAILS: compact, full-width, and easy to scan */
+@media(max-width:650px){
+    .orders-table{min-width:0;width:100%;table-layout:fixed}
+    .orders-table th,.orders-table td{padding:9px 6px;font-size:10px;white-space:normal;overflow-wrap:anywhere}
+    .orders-table th{font-size:9px;letter-spacing:.2px}
+    .orders-table .customer-name,.orders-table .customer-email,.orders-table .order-ref,.orders-table .order-date-cell,.orders-table .amount-cell{white-space:normal;overflow-wrap:anywhere;font-size:10px}
+    .orders-table .details-btn{width:30px;height:30px;font-size:16px}
+    .orders-table .cancelled-delete-btn{padding:7px 6px;font-size:9px;white-space:normal}
+    .details-cell{width:100%;min-width:0;padding:0!important}
+    .order-details{width:100%;min-width:0;padding:13px;border-top:1px solid #514454}
+    .details-heading{flex-direction:row;align-items:center;gap:8px;margin-bottom:13px}
+    .details-heading h3{font-size:24px}
+    .details-heading .badge{font-size:9px;padding:5px 8px}
+    .order-details .eyebrow{font-size:9px;letter-spacing:1.2px;margin-bottom:4px}
+    .details-grid{grid-template-columns:minmax(0,1fr);gap:9px;margin-bottom:14px}
+    .detail-box{padding:11px 12px;border-radius:9px}
+    .info-label{font-size:9px;letter-spacing:.7px;margin-bottom:5px}
+    .info-value{font-size:12px;line-height:1.6;overflow-wrap:anywhere}
+    .items-title{font-size:22px;margin:13px 0 6px}
+    .item-row{gap:9px;padding:10px 0;font-size:12px;line-height:1.5}
+    .item-row>div{min-width:0;overflow-wrap:anywhere}
+    .item-row>strong{flex-shrink:0;text-align:right}
+    .small-note{font-size:10px;line-height:1.55}
+    .controls{grid-template-columns:minmax(0,1fr);gap:10px;margin-top:14px;padding-top:13px}
+    .control-group{padding:12px}
+    .control-group label{font-size:9px;margin-bottom:8px}
+    .control-row{display:flex;flex-direction:column;gap:8px}
+    .control-row select,.control-row button{width:100%;min-width:0;min-height:42px;font-size:12px}
+    .status-guidance{font-size:10px;line-height:1.55}
+    .table-wrap{overflow-x:hidden}
+}
+
 </style>
 </head>
 
