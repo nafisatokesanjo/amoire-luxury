@@ -1,0 +1,595 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Administrator Access | Amoire Luxury</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            background: #211B26;
+            color: #FFFFFF;
+            font-family: 'Montserrat', sans-serif;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 30px 20px;
+        }
+
+        .admin-wrapper {
+            width: 100%;
+            max-width: 1000px;
+            min-height: 590px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            background: #2B2431;
+            border: 1px solid rgba(201, 164, 92, 0.25);
+            box-shadow: 0 25px 80px rgba(0,0,0,0.35);
+        }
+
+        .admin-brand {
+            background:
+                linear-gradient(rgba(33,27,38,0.86), rgba(33,27,38,0.95)),
+                url("images/boutique-banner.png") center/cover;
+            padding: 55px 45px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            border-right: 1px solid rgba(201,164,92,0.2);
+        }
+
+        .brand-name {
+            color: #C9A45C;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 43px;
+            font-weight: 600;
+            letter-spacing: 2px;
+            margin: 0;
+        }
+
+        .brand-tagline {
+            color: #D8C9B0;
+            font-size: 9px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-top: 8px;
+        }
+
+        .brand-message h2 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 48px;
+            line-height: 1.1;
+            font-weight: 500;
+            margin: 0 0 20px;
+            color: #FFF9F2;
+        }
+
+        .brand-message p {
+            color: #BEB4C1;
+            font-size: 12px;
+            line-height: 2;
+            max-width: 330px;
+        }
+
+        .brand-footer {
+            color: #827987;
+            font-size: 9px;
+            letter-spacing: 1px;
+        }
+
+        .admin-login {
+            padding: 65px 55px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .security-icon {
+            width: 48px;
+            height: 48px;
+            border: 1px solid rgba(201,164,92,0.5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #C9A45C;
+            margin-bottom: 28px;
+        }
+
+        .security-icon svg {
+            width: 23px;
+            height: 23px;
+        }
+
+        .eyebrow {
+            color: #C9A45C;
+            font-size: 9px;
+            font-weight: 600;
+            letter-spacing: 2.5px;
+            text-transform: uppercase;
+            margin-bottom: 12px;
+        }
+
+        .admin-login h1 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 43px;
+            font-weight: 600;
+            color: #FFF9F2;
+            margin: 0 0 10px;
+        }
+
+        .intro {
+            color: #AFA5B3;
+            font-size: 11px;
+            line-height: 1.8;
+            margin-bottom: 30px;
+        }
+
+        .restricted-notice {
+            padding: 13px 15px;
+            background: rgba(201,164,92,0.08);
+            border-left: 2px solid #C9A45C;
+            color: #D8C9B0;
+            font-size: 9px;
+            line-height: 1.8;
+            margin-bottom: 27px;
+        }
+
+        #admin-login-form {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        #admin-login-form label {
+            color: #D8D0DC;
+            font-size: 10px;
+            font-weight: 600;
+            margin-top: 5px;
+        }
+
+        #admin-login-form input {
+            width: 100%;
+            padding: 15px;
+            background: #211B26;
+            border: 1px solid #514657;
+            outline: none;
+            color: #FFFFFF;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 11px;
+            transition: border 0.3s;
+        }
+
+        #admin-login-form input:focus {
+            border-color: #C9A45C;
+        }
+
+        #admin-login-form input::placeholder {
+            color: #827987;
+        }
+
+        .password-wrapper {
+            position: relative;
+        }
+
+        .password-wrapper input {
+            padding-right: 50px !important;
+        }
+
+        .password-toggle {
+            position: absolute;
+            right: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            color: #C9A45C;
+            cursor: pointer;
+            padding: 5px;
+        }
+
+        .password-toggle svg {
+            width: 20px;
+            height: 20px;
+        }
+
+        .forgot-password {
+            text-align: right;
+            margin: 8px 0 12px;
+        }
+
+        .forgot-password a {
+            color: #C9A45C;
+            text-decoration: none;
+            font-size: 10px;
+        }
+
+        .forgot-password a:hover {
+            text-decoration: underline;
+        }
+
+        .admin-button {
+            width: 100%;
+            padding: 17px;
+            background: #C9A45C;
+            color: #211B26;
+            border: none;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .admin-button:hover {
+            background: #E0BD79;
+        }
+
+        .admin-button:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        #login-message {
+            display: none;
+            padding: 12px;
+            margin: 8px 0;
+            font-size: 10px;
+            line-height: 1.8;
+            text-align: center;
+        }
+
+        #login-message.success {
+            display: block;
+            color: #A9D9B5;
+            background: rgba(46,125,70,0.15);
+            border: 1px solid rgba(100,180,120,0.3);
+        }
+
+        #login-message.error {
+            display: block;
+            color: #F0A8AF;
+            background: rgba(155,38,59,0.15);
+            border: 1px solid rgba(220,100,120,0.3);
+        }
+
+        .back-link {
+            display: block;
+            text-align: center;
+            margin-top: 28px;
+            color: #AFA5B3;
+            font-size: 10px;
+            text-decoration: none;
+        }
+
+        .back-link:hover {
+            color: #C9A45C;
+        }
+
+        .login-footer {
+            margin-top: 35px;
+            text-align: center;
+            color: #756C7B;
+            font-size: 8px;
+            letter-spacing: 1px;
+        }
+
+        @media (max-width: 750px) {
+            .admin-wrapper {
+                max-width: 480px;
+                grid-template-columns: 1fr;
+            }
+
+            .admin-brand {
+                min-height: 190px;
+                padding: 30px;
+                border-right: none;
+                border-bottom: 1px solid rgba(201,164,92,0.2);
+            }
+
+            .brand-message {
+                display: none;
+            }
+
+            .brand-footer {
+                margin-top: 25px;
+            }
+
+            .brand-name {
+                font-size: 35px;
+            }
+
+            .admin-login {
+                padding: 40px 30px;
+            }
+        }
+
+        @media (max-width: 380px) {
+            .admin-login {
+                padding: 35px 22px;
+            }
+
+            .admin-login h1 {
+                font-size: 36px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <main class="admin-wrapper">
+
+        <section class="admin-brand">
+
+            <div>
+                <h2 class="brand-name">AMOIRE</h2>
+                <p class="brand-tagline">Luxury · Elegance · Excellence</p>
+            </div>
+
+            <div class="brand-message">
+                <h2>Behind Every Detail Is Excellence.</h2>
+                <p>
+                    Manage the Amoire Luxury experience through
+                    your dedicated administration portal.
+                </p>
+            </div>
+
+            <div class="brand-footer">
+                AMOIRE LUXURY ADMINISTRATION PORTAL
+            </div>
+
+        </section>
+
+        <section class="admin-login">
+
+            <div class="security-icon">
+                <svg viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="1.5"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="4" y="10" width="16" height="11" rx="1"/>
+                    <path d="M8 10V7a4 4 0 0 1 8 0v3"/>
+                    <circle cx="12" cy="15" r="1"/>
+                    <path d="M12 16v2"/>
+                </svg>
+            </div>
+
+            <div class="eyebrow">Secure Administrator Portal</div>
+
+            <h1>Administrator Access</h1>
+
+            <p class="intro">
+                Sign in using your authorised administrator credentials
+                to access the Amoire Luxury management dashboard.
+            </p>
+
+            <div class="restricted-notice">
+                RESTRICTED ACCESS — This portal is exclusively for
+                approved Amoire Luxury administrators.
+            </div>
+
+            <form id="admin-login-form">
+
+                <label for="email">Administrator Email</label>
+
+                <input
+                    type="email"
+                    id="email"
+                    placeholder="Enter administrator email"
+                    autocomplete="username"
+                    required
+                >
+
+                <label for="password">Password</label>
+
+                <div class="password-wrapper">
+                    <input
+                        type="password"
+                        id="password"
+                        placeholder="Enter your password"
+                        autocomplete="current-password"
+                        required
+                    >
+
+                    <button
+                        type="button"
+                        class="password-toggle"
+                        id="password-toggle"
+                        aria-label="Show password"
+                    >
+                        <svg id="eye-icon" viewBox="0 0 24 24"
+                            fill="none" stroke="currentColor"
+                            stroke-width="1.7" stroke-linecap="round"
+                            stroke-linejoin="round">
+                            <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7z"/>
+                            <circle cx="12" cy="12" r="3"/>
+                        </svg>
+                    </button>
+                </div>
+
+                <p class="forgot-password">
+                    <a href="forgot-password.html">Forgot Password?</a>
+                </p>
+
+                <div id="login-message" role="status" aria-live="polite"></div>
+
+                <button
+                    type="submit"
+                    class="admin-button"
+                    id="login-button"
+                >
+                    ACCESS ADMIN DASHBOARD
+                </button>
+
+            </form>
+
+            <a href="index.html" class="back-link">
+                Return to Amoire Luxury Website
+            </a>
+
+            <div class="login-footer">
+                © 2026 AMOIRE LUXURY. ALL RIGHTS RESERVED.
+            </div>
+
+        </section>
+
+    </main>
+
+    <script>
+        const SUPABASE_URL =
+            "https://dnaonlfkleawalmxjmjk.supabase.co";
+
+        const SUPABASE_PUBLISHABLE_KEY =
+            "sb_publishable_M2dTUO1VVp7to3b2Jdat_Q_aKSYAFoQ";
+
+        const supabaseClient = window.supabase.createClient(
+            SUPABASE_URL,
+            SUPABASE_PUBLISHABLE_KEY
+        );
+
+        const loginForm = document.getElementById("admin-login-form");
+        const emailInput = document.getElementById("email");
+        const passwordInput = document.getElementById("password");
+        const loginButton = document.getElementById("login-button");
+        const loginMessage = document.getElementById("login-message");
+        const passwordToggle = document.getElementById("password-toggle");
+        const eyeIcon = document.getElementById("eye-icon");
+
+        function showMessage(message, type) {
+            loginMessage.textContent = message;
+            loginMessage.className = type;
+        }
+
+        passwordToggle.addEventListener("click", function() {
+            const showing = passwordInput.type === "password";
+
+            passwordInput.type = showing ? "text" : "password";
+
+            eyeIcon.innerHTML = showing
+                ? `<path d="M3 3l18 18"/>
+                   <path d="M10.6 10.6a2 2 0 0 0 2.8 2.8"/>
+                   <path d="M9.9 5.2A10.8 10.8 0 0 1 12 5c6.4 0 10 7 10 7a15.8 15.8 0 0 1-3 3.8"/>
+                   <path d="M6.2 6.2C3.5 8 2 12 2 12s3.6 7 10 7a10 10 0 0 0 4-.8"/>`
+                : `<path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7z"/>
+                   <circle cx="12" cy="12" r="3"/>`;
+
+            passwordToggle.setAttribute(
+                "aria-label",
+                showing ? "Hide password" : "Show password"
+            );
+        });
+
+        loginForm.addEventListener("submit", async function(event) {
+            event.preventDefault();
+
+            const email = emailInput.value.trim();
+            const password = passwordInput.value;
+
+            loginButton.disabled = true;
+            loginButton.textContent = "VERIFYING ACCESS...";
+            loginMessage.className = "";
+
+            try {
+                const { data, error } =
+                    await supabaseClient.auth.signInWithPassword({
+                        email: email,
+                        password: password
+                    });
+
+                if (error) throw error;
+
+                if (!data.session) {
+                    throw new Error("Unable to establish your login session.");
+                }
+
+                // VERIFY ADMINISTRATOR PERMISSION
+
+                const { data: isAdmin, error: adminError } =
+                    await supabaseClient.rpc("is_amoire_admin");
+
+                if (adminError) {
+                    throw new Error(
+                        "Administrator verification failed. Please contact the system administrator."
+                    );
+                }
+
+                if (isAdmin !== true) {
+                    await supabaseClient.auth.signOut();
+
+                    throw new Error(
+                        "Access denied. This account is not authorised to access the administrator portal."
+                    );
+                }
+
+                showMessage(
+                    "Access verified. Opening administrator dashboard...",
+                    "success"
+                );
+
+                loginButton.textContent = "ACCESS GRANTED";
+
+                setTimeout(function() {
+                    window.location.href = "admin.html";
+                }, 1000);
+
+            } catch (error) {
+                console.error("Administrator login error:", error);
+
+                let message =
+                    error.message ||
+                    "Unable to sign in. Please check your credentials.";
+
+                if (
+                    error.message &&
+                    error.message.toLowerCase().includes("invalid login credentials")
+                ) {
+                    message =
+                        "The email address or password is incorrect.";
+                } else if (
+                    error.message &&
+                    error.message.toLowerCase().includes("email not confirmed")
+                ) {
+                    message =
+                        "Please confirm your email address before signing in.";
+                } else if (
+                    error.message &&
+                    error.message.toLowerCase().includes("failed to fetch")
+                ) {
+                    message =
+                        "Connection problem. Please check your internet connection.";
+                }
+
+                showMessage(message, "error");
+
+                loginButton.disabled = false;
+                loginButton.textContent = "ACCESS ADMIN DASHBOARD";
+            }
+        });
+
+        if (!window.supabase) {
+            showMessage(
+                "The login service could not load. Please refresh the page.",
+                "error"
+            );
+
+            loginButton.disabled = true;
+        }
+    </script>
+
+</body>
+</html>
