@@ -1,4 +1,4 @@
-
+```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -655,13 +655,9 @@
             </div>
 
             <div class="delivery-message">
-                <h3>What Happens Next?</h3>
-                <p>
-                    Our team will review your order and contact you with
-                    delivery arrangements and any outstanding information.
-                    Please note that selecting a payment preference does not
-                    mean that payment has been completed. Payment confirmation
-                    will be reflected separately once verified.
+                <h3 id="next-step-heading">What Happens Next?</h3>
+                <p id="next-step-message">
+                    Your order has been received. We will update you as it progresses.
                 </p>
             </div>
 
@@ -843,6 +839,94 @@ function formatPaymentMethod(method) {
     return "Not available";
 }
 
+/*
+    DYNAMIC NEXT-STEP MESSAGE
+
+    This uses the actual payment and order statuses
+    retrieved from Supabase. It does not assume that
+    an order has been paid.
+*/
+
+function getNextStepMessage(order) {
+    const paymentStatus = safeText(order.payment_status)
+        .trim()
+        .toLowerCase();
+
+    const orderStatus = safeText(order.order_status)
+        .trim()
+        .toLowerCase();
+
+    if (orderStatus === "cancelled") {
+        return {
+            heading: "Order Cancelled",
+            message: "This order has been cancelled. If you have questions about the cancellation or any payment associated with this order, please contact Amoire support."
+        };
+    }
+
+    if (paymentStatus === "refunded" || paymentStatus === "partially_refunded") {
+        return {
+            heading: "Payment Refunded",
+            message: paymentStatus === "partially_refunded"
+                ? "A partial refund has been recorded for this order. Please contact Amoire support if you need further information about the refund."
+                : "Your payment has been marked as refunded. Please contact Amoire support if you need further information."
+        };
+    }
+
+    if (paymentStatus === "failed") {
+        return {
+            heading: "Payment Unsuccessful",
+            message: "Your payment was unsuccessful. Please contact Amoire support for assistance before attempting another payment."
+        };
+    }
+
+    if (paymentStatus === "paid") {
+        if (orderStatus === "delivered") {
+            return {
+                heading: "Order Delivered",
+                message: "Your payment has been successfully verified, and your order is marked as delivered. Thank you for choosing Amoire Luxury."
+            };
+        }
+
+        if (orderStatus === "shipped") {
+            return {
+                heading: "Your Order Is on Its Way",
+                message: "Your payment has been successfully verified, and your order has been marked as shipped. Please look out for delivery updates from our team."
+            };
+        }
+
+        if (orderStatus === "processing") {
+            return {
+                heading: "Payment Confirmed",
+                message: "Your payment has been successfully verified. Your order is now being processed, and our team will contact you with delivery arrangements and further updates."
+            };
+        }
+
+        if (orderStatus === "confirmed") {
+            return {
+                heading: "Payment Confirmed",
+                message: "Your payment has been successfully verified, and your order has been confirmed. Our team will contact you with the next delivery arrangements."
+            };
+        }
+
+        return {
+            heading: "Payment Confirmed",
+            message: "Your payment has been successfully verified and recorded. Our team will review your order and contact you with the next steps."
+        };
+    }
+
+    if (paymentStatus === "pending") {
+        return {
+            heading: "Payment Awaiting Verification",
+            message: "Your order has been received, but payment has not yet been verified. If you selected bank transfer, please allow time for your payment to be checked. Your order will progress once payment is confirmed."
+        };
+    }
+
+    return {
+        heading: "Order Received",
+        message: "Your order has been received. Our team will review the order and update you as its payment and delivery status progresses."
+    };
+}
+
 /* BUILD PRODUCT ROWS FROM DATABASE RECORDS */
 
 function addOrderItem(item) {
@@ -966,6 +1050,14 @@ function displayConfirmation(order, items) {
 
     document.getElementById("payment-status").textContent =
         formatPaymentStatus(order.payment_status);
+
+    const nextStep = getNextStepMessage(order);
+
+    document.getElementById("next-step-heading").textContent =
+        nextStep.heading;
+
+    document.getElementById("next-step-message").textContent =
+        nextStep.message;
 
     const date = order.created_at
         ? new Date(order.created_at)
@@ -1126,3 +1218,4 @@ loadOrderConfirmation();
 
 </body>
 </html>
+```
