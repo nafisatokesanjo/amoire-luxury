@@ -25,7 +25,6 @@
     --delivered-bg:#2D4439;--delivered-text:#A5D5B6;--delivered-border:#496B55;
     --cancelled-bg:#4B3035;--cancelled-text:#E7A5A5;--cancelled-border:#74464C;
 }
-
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;scroll-padding-top:25px}
 body{font-family:'DM Sans',sans-serif;background:var(--wine);color:var(--text);min-height:100vh;font-size:15px;line-height:1.6}
@@ -101,11 +100,9 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 .stat-note{font-size:11px;color:#B8AAB9;margin-top:7px;line-height:1.5}
 .stat-card.sales .stat-note{color:#DCCBD9}
 
-/* SECTION NAVIGATION */
+/* SECTIONS */
 .dashboard-view{display:none}
 .dashboard-view.active-view{display:block}
-
-/* SECTIONS AND BUTTONS */
 .section{background:#302635;border:1px solid #514454;border-radius:16px;padding:26px;margin-bottom:25px;box-shadow:var(--shadow)}
 .section .eyebrow{color:var(--gold)}
 .section-heading{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:21px}
@@ -117,7 +114,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 .danger-btn{background:#743C43;color:#FFE7E6;border-color:#92515A}
 .danger-btn:hover{background:#8B454E}
 
-/* FILTERS AND INPUTS */
+/* FILTERS */
 .filters{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:18px}
 .filters input,.filters select,.admin-form input,.admin-form select,.control-row select,.role-select,.delivery-form input,.delivery-form select,.delivery-form textarea{border:1px solid #594A5D;background:#261F2C;padding:11px 13px;border-radius:9px;font-size:13px;color:#E9E0E8;min-height:44px}
 .filters input{flex:1;min-width:220px}
@@ -194,6 +191,13 @@ select option{background:#302635;color:#E9E0E8}
 .control-row button:disabled{opacity:.55;cursor:not-allowed}
 .status-guidance,.small-note{font-size:12px;color:#B8AAB9;line-height:1.7}
 .status-guidance{margin-top:10px}
+
+/* CANCELLED ORDERS */
+.cancelled-order-actions{display:flex;align-items:center;gap:8px}
+.cancelled-order-note{font-size:12px;color:#B8AAB9;margin-top:13px;line-height:1.7}
+.cancelled-delete-btn{padding:9px 13px;background:#743C43;border:1px solid #92515A;color:#FFE7E6;border-radius:8px;font-size:12px;font-weight:800}
+.cancelled-delete-btn:hover{background:#8B454E}
+.cancelled-delete-btn:disabled{opacity:.6;cursor:not-allowed}
 
 /* DELIVERY MANAGEMENT */
 .delivery-stats{display:grid;grid-template-columns:repeat(5,minmax(125px,1fr));gap:12px;margin:20px 0}
@@ -371,6 +375,7 @@ select option{background:#302635;color:#E9E0E8}
     <nav>
         <a href="#overview" class="nav-link active"><span class="nav-icon">⌂</span> Dashboard</a>
         <a href="#orders" class="nav-link"><span class="nav-icon">▤</span> Customer Orders</a>
+        <a href="#cancelledOrdersView" class="nav-link"><span class="nav-icon">×</span> Cancelled Orders</a>
         <a href="#deliveries" class="nav-link hidden" id="deliveryNav"><span class="nav-icon">➜</span> Delivery Management</a>
         <a href="#administrators" class="nav-link hidden" id="adminNav"><span class="nav-icon">♙</span> Administrators</a>
         <a href="#activityLogs" class="nav-link hidden" id="activityNav"><span class="nav-icon">◷</span> Activity Logs</a>
@@ -390,9 +395,7 @@ select option{background:#302635;color:#E9E0E8}
 
 <main class="main">
 
-<!-- DASHBOARD OVERVIEW -->
 <div class="dashboard-view active-view" id="overview">
-
 <header class="topbar">
     <div>
         <div class="eyebrow">AMOIRE LUXURY · ADMINISTRATION</div>
@@ -430,37 +433,15 @@ select option{background:#302635;color:#E9E0E8}
 </div>
 
 <section class="stats">
-    <div class="stat-card">
-        <div class="stat-top"><p>Total Orders</p><span class="stat-icon">▤</span></div>
-        <h2 id="totalOrders">—</h2><div class="stat-note">All customer orders</div>
-    </div>
-    <div class="stat-card">
-        <div class="stat-top"><p>Pending</p><span class="stat-icon">◷</span></div>
-        <h2 id="pendingOrders">—</h2><div class="stat-note">Awaiting verification</div>
-    </div>
-    <div class="stat-card">
-        <div class="stat-top"><p>Processing</p><span class="stat-icon">↗</span></div>
-        <h2 id="processingOrders">—</h2><div class="stat-note">Being prepared</div>
-    </div>
-    <div class="stat-card">
-        <div class="stat-top"><p>Shipped</p><span class="stat-icon">➜</span></div>
-        <h2 id="shippedOrders">—</h2><div class="stat-note">Dispatched orders</div>
-    </div>
-    <div class="stat-card">
-        <div class="stat-top"><p>Delivered</p><span class="stat-icon">✓</span></div>
-        <h2 id="deliveredOrders">—</h2><div class="stat-note">Completed orders</div>
-    </div>
-    <div class="stat-card">
-        <div class="stat-top"><p>Cancelled</p><span class="stat-icon">×</span></div>
-        <h2 id="cancelledOrders">—</h2><div class="stat-note">Cancelled orders</div>
-    </div>
-    <div class="stat-card sales" id="salesStatCard">
-        <div class="stat-top"><p>Confirmed Sales</p><span class="stat-icon">₦</span></div>
-        <h2 id="totalSales">—</h2><div class="stat-note">Paid, non-cancelled orders</div>
-    </div>
+    <div class="stat-card"><div class="stat-top"><p>Total Orders</p><span class="stat-icon">▤</span></div><h2 id="totalOrders">—</h2><div class="stat-note">All customer orders</div></div>
+    <div class="stat-card"><div class="stat-top"><p>Pending</p><span class="stat-icon">◷</span></div><h2 id="pendingOrders">—</h2><div class="stat-note">Awaiting verification</div></div>
+    <div class="stat-card"><div class="stat-top"><p>Processing</p><span class="stat-icon">↗</span></div><h2 id="processingOrders">—</h2><div class="stat-note">Being prepared</div></div>
+    <div class="stat-card"><div class="stat-top"><p>Shipped</p><span class="stat-icon">➜</span></div><h2 id="shippedOrders">—</h2><div class="stat-note">Dispatched orders</div></div>
+    <div class="stat-card"><div class="stat-top"><p>Delivered</p><span class="stat-icon">✓</span></div><h2 id="deliveredOrders">—</h2><div class="stat-note">Completed orders</div></div>
+    <div class="stat-card"><div class="stat-top"><p>Cancelled</p><span class="stat-icon">×</span></div><h2 id="cancelledOrders">—</h2><div class="stat-note">Cancelled orders</div></div>
+    <div class="stat-card sales" id="salesStatCard"><div class="stat-top"><p>Confirmed Sales</p><span class="stat-icon">₦</span></div><h2 id="totalSales">—</h2><div class="stat-note">Paid, non-cancelled orders</div></div>
 </section>
 </div>
-<!-- END DASHBOARD OVERVIEW -->
 
 <!-- CUSTOMER ORDERS -->
 <section class="section dashboard-view" id="orders">
@@ -475,16 +456,33 @@ select option{background:#302635;color:#E9E0E8}
     <div class="filters">
         <input type="search" id="searchOrders" placeholder="Search customer, email or order reference...">
         <select id="statusFilter">
-            <option value="all">All Order Statuses</option>
+            <option value="all">All Active Order Statuses</option>
             <option value="pending">Pending</option>
             <option value="processing">Processing</option>
             <option value="shipped">Shipped</option>
             <option value="delivered">Delivered</option>
-            <option value="cancelled">Cancelled</option>
         </select>
     </div>
     <div id="orderMessage" class="message" role="status" aria-live="polite"></div>
     <div id="ordersContainer" class="loading">Loading customer orders...</div>
+</section>
+
+<!-- CANCELLED ORDERS -->
+<section class="section dashboard-view" id="cancelledOrdersView">
+    <div class="section-heading">
+        <div>
+            <div class="eyebrow">ORDER ARCHIVE</div>
+            <h2 class="section-title">Cancelled Orders</h2>
+            <p class="section-subtitle">Cancelled orders are kept here separately from active customer orders.</p>
+        </div>
+        <button class="refresh-btn" id="refreshCancelledBtn">↻ &nbsp; Refresh Cancelled Orders</button>
+    </div>
+    <div class="filters">
+        <input type="search" id="searchCancelledOrders" placeholder="Search cancelled order reference or customer...">
+    </div>
+    <div id="cancelledOrdersMessage" class="message" role="status" aria-live="polite"></div>
+    <div id="cancelledOrdersContainer" class="loading">Loading cancelled orders...</div>
+    <p class="cancelled-order-note">Only the Owner can permanently delete cancelled orders. Deletion also removes the associated order items and delivery record and cannot be undone.</p>
 </section>
 
 <!-- DELIVERY MANAGEMENT -->
@@ -497,7 +495,6 @@ select option{background:#302635;color:#E9E0E8}
         </div>
         <button class="refresh-btn" id="refreshDeliveriesBtn">↻ &nbsp; Refresh Deliveries</button>
     </div>
-
     <div class="delivery-stats">
         <div class="delivery-stat"><span>Pending</span><strong id="deliveryPendingCount">0</strong><small>Awaiting assignment</small></div>
         <div class="delivery-stat"><span>Ready for Dispatch</span><strong id="deliveryReadyCount">0</strong><small>Prepared for collection</small></div>
@@ -505,7 +502,6 @@ select option{background:#302635;color:#E9E0E8}
         <div class="delivery-stat"><span>Delivered</span><strong id="deliveryDeliveredCount">0</strong><small>Successfully completed</small></div>
         <div class="delivery-stat"><span>Failed / Returned</span><strong id="deliveryProblemCount">0</strong><small>Requires attention</small></div>
     </div>
-
     <div class="filters">
         <input type="search" id="searchDeliveries" placeholder="Search order reference, customer, provider or tracking...">
         <select id="deliveryStatusFilter">
@@ -520,7 +516,6 @@ select option{background:#302635;color:#E9E0E8}
             <option value="returned">Returned</option>
         </select>
     </div>
-
     <div id="deliveryMessage" class="message" role="status" aria-live="polite"></div>
     <div id="deliveriesContainer" class="loading">Loading delivery records...</div>
 
@@ -533,42 +528,18 @@ select option{background:#302635;color:#E9E0E8}
             </div>
             <button class="secondary-btn" id="closeDeliveryEditorBtn">Close</button>
         </div>
-
         <div class="delivery-order-summary">
             <div class="delivery-summary-item"><span>Customer</span><strong id="deliveryCustomerName">—</strong></div>
             <div class="delivery-summary-item"><span>Order Total</span><strong id="deliveryOrderTotal">—</strong></div>
             <div class="delivery-summary-item"><span>Order Date</span><strong id="deliveryOrderDate">—</strong></div>
         </div>
-
         <div class="delivery-readonly hidden" id="deliveryReadOnlyNotice">You have permission to view delivery records, but you cannot edit or save delivery information.</div>
-
         <div class="delivery-form" id="deliveryEditFields">
-            <div class="delivery-field">
-                <label for="deliveryProvider">Delivery Provider / Rider</label>
-                <input type="text" id="deliveryProvider" maxlength="150" placeholder="Enter delivery company or rider name">
-            </div>
-            <div class="delivery-field">
-                <label for="deliveryTracking">Tracking Reference</label>
-                <input type="text" id="deliveryTracking" maxlength="150" placeholder="Enter tracking number or reference">
-            </div>
-            <div class="delivery-field full">
-                <label for="deliveryStatus">Delivery Status</label>
-                <select id="deliveryStatus">
-                    <option value="pending">Pending</option>
-                    <option value="ready_for_dispatch">Ready for Dispatch</option>
-                    <option value="dispatched">Dispatched</option>
-                    <option value="in_transit">In Transit</option>
-                    <option value="delivered">Delivered</option>
-                    <option value="failed">Failed</option>
-                    <option value="returned">Returned</option>
-                </select>
-            </div>
-            <div class="delivery-field full">
-                <label for="deliveryNotes">Delivery Notes</label>
-                <textarea id="deliveryNotes" maxlength="2000" placeholder="Add delivery instructions, dispatch notes or relevant updates..."></textarea>
-            </div>
+            <div class="delivery-field"><label for="deliveryProvider">Delivery Provider / Rider</label><input type="text" id="deliveryProvider" maxlength="150" placeholder="Enter delivery company or rider name"></div>
+            <div class="delivery-field"><label for="deliveryTracking">Tracking Reference</label><input type="text" id="deliveryTracking" maxlength="150" placeholder="Enter tracking number or reference"></div>
+            <div class="delivery-field full"><label for="deliveryStatus">Delivery Status</label><select id="deliveryStatus"><option value="pending">Pending</option><option value="ready_for_dispatch">Ready for Dispatch</option><option value="dispatched">Dispatched</option><option value="in_transit">In Transit</option><option value="delivered">Delivered</option><option value="failed">Failed</option><option value="returned">Returned</option></select></div>
+            <div class="delivery-field full"><label for="deliveryNotes">Delivery Notes</label><textarea id="deliveryNotes" maxlength="2000" placeholder="Add delivery instructions, dispatch notes or relevant updates..."></textarea></div>
         </div>
-
         <div class="delivery-actions" id="deliveryEditorActions">
             <button class="primary-btn" id="saveDeliveryBtn">Save Delivery Information</button>
             <button class="secondary-btn" id="cancelDeliveryEditBtn">Cancel</button>
@@ -581,28 +552,17 @@ select option{background:#302635;color:#E9E0E8}
     <div class="eyebrow">ACCESS MANAGEMENT</div>
     <h2 class="section-title">Administrator Management</h2>
     <p class="section-subtitle">Add administrators, assign roles, customise permissions and revoke access. Only the Owner can manage administrator accounts.</p>
-
     <div class="admin-management">
         <div class="admin-count-card"><strong id="adminCount">—</strong><span>Registered administrators</span></div>
         <div></div>
-        <div class="admin-form">
-            <input type="email" id="newAdminEmail" placeholder="Enter verified account email">
-            <button class="primary-btn" id="addAdminBtn">+ Add Administrator</button>
-        </div>
+        <div class="admin-form"><input type="email" id="newAdminEmail" placeholder="Enter verified account email"><button class="primary-btn" id="addAdminBtn">+ Add Administrator</button></div>
     </div>
-
     <div id="adminMessage" class="message" role="status" aria-live="polite"></div>
-
     <div class="section-heading" style="margin-top:27px;margin-bottom:13px">
-        <div>
-            <h3 class="section-title" style="font-size:27px">Registered Administrators</h3>
-            <p class="section-subtitle">Review and manage access for each account.</p>
-        </div>
+        <div><h3 class="section-title" style="font-size:27px">Registered Administrators</h3><p class="section-subtitle">Review and manage access for each account.</p></div>
         <button class="secondary-btn" id="refreshAdminsBtn">↻ Refresh List</button>
     </div>
-
     <div id="adminList" class="loading">Loading administrators...</div>
-
     <div class="permission-panel hidden" id="permissionPanel">
         <h3>Edit Administrator Access</h3>
         <p class="section-subtitle" id="editingAdminEmail"></p>
@@ -627,52 +587,32 @@ select option{background:#302635;color:#E9E0E8}
                 <label class="permission-option"><input type="checkbox" data-permission="delivery.view"> View delivery records</label>
             </div>
         </div>
-        <div class="permission-actions">
-            <button class="primary-btn" id="saveAdminPermissionsBtn">Save Changes</button>
-            <button class="secondary-btn" id="cancelAdminEditBtn">Cancel</button>
-        </div>
+        <div class="permission-actions"><button class="primary-btn" id="saveAdminPermissionsBtn">Save Changes</button><button class="secondary-btn" id="cancelAdminEditBtn">Cancel</button></div>
     </div>
 </section>
 
 <!-- ACTIVITY LOGS -->
 <section class="section dashboard-view hidden" id="activityLogs">
     <div class="section-heading">
-        <div>
-            <div class="eyebrow">SECURITY AND ACCOUNTABILITY</div>
-            <h2 class="section-title">Activity Logs</h2>
-            <p class="section-subtitle">Monitor administrator actions and store operations independently.</p>
-        </div>
+        <div><div class="eyebrow">SECURITY AND ACCOUNTABILITY</div><h2 class="section-title">Activity Logs</h2><p class="section-subtitle">Monitor administrator actions and store operations independently.</p></div>
         <button class="refresh-btn" id="refreshActivityBtn">↻ &nbsp; Refresh All Logs</button>
     </div>
     <div id="activityMessage" class="message" role="status" aria-live="polite"></div>
-
     <div class="activity-panels">
         <div class="activity-space">
-            <div class="activity-space-heading">
-                <div><h3>Administrator Activities</h3><p>Account additions, permission changes and access removals.</p></div>
-                <div class="activity-count" id="adminActivityCount">0</div>
-            </div>
+            <div class="activity-space-heading"><div><h3>Administrator Activities</h3><p>Account additions, permission changes and access removals.</p></div><div class="activity-count" id="adminActivityCount">0</div></div>
             <input type="search" id="searchAdminActivity" class="activity-search" placeholder="Search administrator activities...">
             <select id="adminActivityFilter" class="activity-filter">
-                <option value="all">All Administrator Activities</option>
-                <option value="administrator_added">Administrator Added</option>
-                <option value="administrator_updated">Permissions Updated</option>
-                <option value="administrator_removed">Administrator Removed</option>
+                <option value="all">All Administrator Activities</option><option value="administrator_added">Administrator Added</option><option value="administrator_updated">Permissions Updated</option><option value="administrator_removed">Administrator Removed</option>
             </select>
             <div id="adminActivityList" class="activity-list"><div class="loading">Loading administrator activities...</div></div>
             <div class="activity-panel-footer"><span>Administrator records</span><strong id="adminActivityFooterCount">0 records</strong></div>
         </div>
-
         <div class="activity-space">
-            <div class="activity-space-heading">
-                <div><h3>Store Activities</h3><p>Order progress and payment status changes.</p></div>
-                <div class="activity-count" id="storeActivityCount">0</div>
-            </div>
+            <div class="activity-space-heading"><div><h3>Store Activities</h3><p>Order progress and payment status changes.</p></div><div class="activity-count" id="storeActivityCount">0</div></div>
             <input type="search" id="searchStoreActivity" class="activity-search" placeholder="Search store activities...">
             <select id="storeActivityFilter" class="activity-filter">
-                <option value="all">All Store Activities</option>
-                <option value="order_status_changed">Order Status Changes</option>
-                <option value="payment_status_changed">Payment Status Changes</option>
+                <option value="all">All Store Activities</option><option value="order_status_changed">Order Status Changes</option><option value="payment_status_changed">Payment Status Changes</option>
             </select>
             <div id="storeActivityList" class="activity-list"><div class="loading">Loading store activities...</div></div>
             <div class="activity-panel-footer"><span>Store records</span><strong id="storeActivityFooterCount">0 records</strong></div>
@@ -717,17 +657,12 @@ const ACTION_NAMES = {
 };
 
 /* SECTION NAVIGATION */
-
 function showDashboardSection(sectionId){
     const target = document.getElementById(sectionId);
-
     if(!target || !target.classList.contains("dashboard-view")) return;
     if(target.classList.contains("hidden")) return;
 
-    document.querySelectorAll(".dashboard-view").forEach(section=>{
-        section.classList.remove("active-view");
-    });
-
+    document.querySelectorAll(".dashboard-view").forEach(section=>section.classList.remove("active-view"));
     target.classList.add("active-view");
 
     document.querySelectorAll(".nav-link").forEach(link=>{
@@ -742,13 +677,11 @@ function showDashboardSection(sectionId){
 document.querySelectorAll(".nav-link").forEach(link=>{
     link.addEventListener("click",event=>{
         event.preventDefault();
-        const sectionId = link.getAttribute("href").replace("#","");
-        showDashboardSection(sectionId);
+        showDashboardSection(link.getAttribute("href").replace("#",""));
     });
 });
 
 /* GENERAL HELPERS */
-
 function normaliseStatus(value){
     return String(value || "pending").toLowerCase().trim();
 }
@@ -768,7 +701,7 @@ function getAllowedNextStatuses(status){
         delivered:[],
         cancelled:[]
     };
-    return transitions[status] || [];
+    return transitions[normaliseStatus(status)] || [];
 }
 
 const money = amount => new Intl.NumberFormat("en-NG",{
@@ -789,8 +722,7 @@ function getAdministratorName(user){
 
     const emailPrefix = user?.email?.split("@")[0];
     if(emailPrefix){
-        return emailPrefix.replace(/[._-]+/g," ")
-            .replace(/\b\w/g,letter=>letter.toUpperCase()).split(/\s+/)[0];
+        return emailPrefix.replace(/[._-]+/g," ").replace(/\b\w/g,letter=>letter.toUpperCase()).split(/\s+/)[0];
     }
     return "Administrator";
 }
@@ -819,41 +751,38 @@ function hideMessage(id){
 
 function updateDateDisplay(){
     document.getElementById("currentDate").textContent =
-        new Date().toLocaleDateString("en-NG",{
-            weekday:"long",day:"numeric",month:"long",year:"numeric"
-        });
+        new Date().toLocaleDateString("en-NG",{weekday:"long",day:"numeric",month:"long",year:"numeric"});
 }
 
 /* PERMISSIONS */
-
 function hasPermission(permission){
     if(currentProfile?.role==="owner") return true;
 
     if(currentProfile?.role==="super_admin"){
         return ["orders.view","orders.update","payments.view","payments.update","customers.view","delivery.view"].includes(permission);
     }
-
     if(currentProfile?.role==="order_manager"){
         return ["orders.view","orders.update","customers.view","delivery.view"].includes(permission);
     }
-
     if(currentProfile?.role==="payment_manager"){
         return ["orders.view","payments.view","payments.update"].includes(permission);
     }
-
     if(currentProfile?.role==="viewer"){
         return ["orders.view","customers.view"].includes(permission);
     }
-
     if(currentProfile?.role==="custom"){
         return currentPermissions?.[permission]===true;
     }
-
     return false;
 }
 
 function isOwner(){
     return currentProfile?.role==="owner" && currentAdmin?.id===OWNER_ID;
+}
+
+// Permanent order deletion is restricted to the Owner and Super Admin.
+function canPermanentlyDeleteOrders(){
+    return isOwner() || currentProfile?.role==="super_admin";
 }
 
 function canViewDeliveries(){
@@ -868,7 +797,7 @@ async function checkAdminAccess(){
     const {data:sessionData,error:sessionError} = await supabaseClient.auth.getSession();
 
     if(sessionError || !sessionData.session){
-        window.location.replace("login.html");
+        window.location.replace("admin-login.html");
         return false;
     }
 
@@ -880,7 +809,7 @@ async function checkAdminAccess(){
     if(adminError || isAdmin!==true){
         alert("Access denied. This account is not an authorised administrator.");
         await supabaseClient.auth.signOut();
-        window.location.replace("login.html");
+        window.location.replace("admin-login.html");
         return false;
     }
 
@@ -891,11 +820,11 @@ async function checkAdminAccess(){
     if(profileError || !profile){
         alert("Your administrator profile could not be loaded. Please contact the Owner.");
         await supabaseClient.auth.signOut();
-        window.location.replace("login.html");
+        window.location.replace("admin-login.html");
         return false;
     }
 
-    currentProfile = profile;
+    currentProfile = {...profile,id:profile.user_id};
     currentPermissions = profile.permissions || {};
 
     const roleName = ROLE_NAMES[profile.role] || "Administrator";
@@ -918,12 +847,12 @@ async function checkAdminAccess(){
 }
 
 /* ORDERS */
-
 async function loadOrders(){
     const container = document.getElementById("ordersContainer");
 
     if(!hasPermission("orders.view")){
         container.innerHTML = '<div class="empty-state"><strong>Access restricted</strong>Your role does not include permission to view customer orders.</div>';
+        document.getElementById("cancelledOrdersContainer").innerHTML = '<div class="empty-state"><strong>Access restricted</strong>Your role does not include permission to view cancelled orders.</div>';
         return;
     }
 
@@ -953,21 +882,20 @@ async function loadOrders(){
     }
 
     currentOrders = currentOrders.map(order=>({
-        ...order,items:items.filter(item=>item.order_id===order.id)
+        ...order,items:items.filter(item=>String(item.order_id)===String(order.id))
     }));
 
     updateStatistics();
     renderOrders();
+    renderCancelledOrders();
 
     document.getElementById("lastUpdated").textContent =
-        "Last updated · "+new Date().toLocaleTimeString("en-NG",{
-            hour:"2-digit",minute:"2-digit"
-        });
+        "Last updated · "+new Date().toLocaleTimeString("en-NG",{hour:"2-digit",minute:"2-digit"});
 }
 
 function updateStatistics(){
     const orders = currentOrders;
-    const count = status=>orders.filter(order=>order.order_status===status).length;
+    const count = status=>orders.filter(order=>normaliseStatus(order.order_status)===status).length;
 
     document.getElementById("totalOrders").textContent = orders.length;
     document.getElementById("pendingOrders").textContent = count("pending");
@@ -980,7 +908,8 @@ function updateStatistics(){
 
     if(hasPermission("payments.view")){
         const confirmedSales = orders.filter(order=>
-            order.payment_status==="paid" && order.order_status!=="cancelled"
+            normaliseStatus(order.payment_status)==="paid" &&
+            normaliseStatus(order.order_status)!=="cancelled"
         ).reduce((sum,order)=>sum+Number(order.total || 0),0);
 
         document.getElementById("totalSales").textContent = money(confirmedSales);
@@ -997,9 +926,9 @@ function renderStatusControl(order){
 
     const allowed = getAllowedNextStatuses(order.order_status);
 
-    if(!VALID_STATUSES.includes(order.order_status) || allowed.length===0){
+    if(!VALID_STATUSES.includes(normaliseStatus(order.order_status)) || allowed.length===0){
         return `
-            <select disabled class="status-select status-${escapeHTML(order.order_status)}">
+            <select disabled class="status-select status-${escapeHTML(normaliseStatus(order.order_status))}">
                 <option>${escapeHTML(order.order_status)} — Final status</option>
             </select>
             <button disabled>Update</button>
@@ -1008,15 +937,15 @@ function renderStatusControl(order){
     }
 
     return `
-        <select id="order-status-${escapeHTML(order.id)}" class="status-select status-${escapeHTML(order.order_status)}" data-status-select>
+        <select id="order-status-${escapeHTML(order.id)}" class="status-select status-${escapeHTML(normaliseStatus(order.order_status))}" data-status-select>
             <option value="">Select next status</option>
             ${allowed.map(value=>`<option value="${value}">${value.charAt(0).toUpperCase()+value.slice(1)}</option>`).join("")}
         </select>
         <button data-action="order-status" data-id="${escapeHTML(order.id)}">Update</button>
         <p class="status-guidance">
-            ${order.order_status==="pending"
+            ${normaliseStatus(order.order_status)==="pending"
                 ?"Verify payment separately before changing the order to Processing."
-                :order.order_status==="processing"
+                :normaliseStatus(order.order_status)==="processing"
                 ?"Move to Shipped after dispatch. Cancellation is also available at this stage."
                 :"Move to Delivered once the customer has received the order."}
         </p>
@@ -1024,12 +953,11 @@ function renderStatusControl(order){
 }
 
 function renderPaymentControl(order){
-    const paymentStatus = String(order.payment_status || "pending").toLowerCase();
+    const paymentStatus = normaliseStatus(order.payment_status || "pending");
 
     if(!hasPermission("payments.view")){
         return '<p class="small-note">Your role does not include access to payment records.</p>';
     }
-
     if(!hasPermission("payments.update")){
         return `${statusBadgeHTML(paymentStatus)}<p class="status-guidance">Read-only payment access.</p>`;
     }
@@ -1048,7 +976,7 @@ function renderPaymentControl(order){
 }
 
 function renderOrderDetails(order){
-    const itemsHTML = order.items.map(item=>`
+    const itemsHTML = (order.items || []).map(item=>`
         <div class="item-row">
             <div>
                 <strong>${escapeHTML(item.product_name)}</strong>
@@ -1068,10 +996,7 @@ function renderOrderDetails(order){
             <div class="info-value"><strong>${escapeHTML(order.customer_name)}</strong><br>${escapeHTML(order.customer_email)}<br>${escapeHTML(order.customer_phone)}</div>
         </div>
     `:`
-        <div class="detail-box">
-            <div class="info-label">Customer Information</div>
-            <div class="info-value">Your role does not include customer information access.</div>
-        </div>
+        <div class="detail-box"><div class="info-label">Customer Information</div><div class="info-value">Your role does not include customer information access.</div></div>
     `;
 
     const paymentInformation = hasPermission("payments.view")?`
@@ -1105,14 +1030,8 @@ function renderOrderDetails(order){
             <div class="item-row"><span>Delivery Fee</span><strong>${money(order.delivery_fee)}</strong></div>
             <div class="item-row"><strong>Order Total</strong><strong>${money(order.total)}</strong></div>
             <div class="controls">
-                <div class="control-group">
-                    <label>Manage Order Progress</label>
-                    <div class="control-row">${renderStatusControl(order)}</div>
-                </div>
-                <div class="control-group">
-                    <label>Manage Payment Status</label>
-                    ${renderPaymentControl(order)}
-                </div>
+                <div class="control-group"><label>Manage Order Progress</label><div class="control-row">${renderStatusControl(order)}</div></div>
+                <div class="control-group"><label>Manage Payment Status</label>${renderPaymentControl(order)}</div>
             </div>
         </div>
     `;
@@ -1124,18 +1043,21 @@ function renderOrders(){
     const status = document.getElementById("statusFilter").value;
     const canViewCustomers = hasPermission("customers.view");
     const canViewPayments = hasPermission("payments.view");
+    const canDeleteOrders = canPermanentlyDeleteOrders();
 
-    const filtered = currentOrders.filter(order=>{
+    const activeOrders = currentOrders.filter(order=>normaliseStatus(order.order_status)!=="cancelled");
+
+    const filtered = activeOrders.filter(order=>{
         const searchable = [order.id,...(canViewCustomers?[order.customer_name,order.customer_email,order.customer_phone]:[])].join(" ").toLowerCase();
-        return searchable.includes(search) && (status==="all" || order.order_status===status);
+        return searchable.includes(search) && (status==="all" || normaliseStatus(order.order_status)===status);
     });
 
     if(!filtered.length){
-        container.innerHTML = '<div class="empty-state"><strong>No orders found</strong>There are no customer orders matching your search.</div>';
+        container.innerHTML = '<div class="empty-state"><strong>No active orders found</strong>There are no customer orders matching your search.</div>';
         return;
     }
 
-    const columnCount = 5+(canViewPayments?1:0)+(canViewCustomers?1:0);
+    const columnCount = 5+(canViewPayments?1:0)+(canViewCustomers?1:0)+(canDeleteOrders?1:0);
 
     container.innerHTML = `
         <div class="table-wrap">
@@ -1145,10 +1067,11 @@ function renderOrders(){
                     <th>Order Reference</th><th>Date</th><th>Amount</th>
                     ${canViewPayments?"<th>Payment</th>":""}
                     <th>Order Status</th><th>Details</th>
+                    ${canDeleteOrders?"<th>Action</th>":""}
                 </tr></thead>
                 <tbody>
                     ${filtered.map(order=>{
-                        const payment = String(order.payment_status || "pending").toLowerCase();
+                        const payment = normaliseStatus(order.payment_status || "pending");
                         return `
                             <tr class="order-row">
                                 ${canViewCustomers?`<td><span class="customer-name">${escapeHTML(order.customer_name)}</span><span class="customer-email">${escapeHTML(order.customer_email)}</span></td>`:""}
@@ -1158,6 +1081,7 @@ function renderOrders(){
                                 ${canViewPayments?`<td>${statusBadgeHTML(payment)}</td>`:""}
                                 <td>${statusBadgeHTML(order.order_status)}</td>
                                 <td><button class="details-btn" data-action="toggle-details" data-id="${escapeHTML(order.id)}" aria-label="View order details" title="View order details">→</button></td>
+                                ${canDeleteOrders?`<td class="order-delete-cell"><button class="cancelled-delete-btn" data-action="delete-order" data-id="${escapeHTML(order.id)}">Delete Permanently</button></td>`:""}
                             </tr>
                             <tr class="details-row" id="details-${escapeHTML(order.id)}">
                                 <td colspan="${columnCount}" class="details-cell">${renderOrderDetails(order)}</td>
@@ -1167,19 +1091,146 @@ function renderOrders(){
                 </tbody>
             </table>
         </div>
-        <p class="small-note" style="margin-top:12px">Showing ${filtered.length} of ${currentOrders.length} orders. On smaller screens, swipe horizontally to see all columns.</p>
+        <p class="small-note" style="margin-top:12px">Showing ${filtered.length} of ${activeOrders.length} active orders. Cancelled orders are listed separately. On smaller screens, swipe horizontally to see all columns.</p>
     `;
 }
 
-/* ORDER UPDATES */
+/* CANCELLED ORDERS */
+function renderCancelledOrders(){
+    const container = document.getElementById("cancelledOrdersContainer");
 
+    if(!hasPermission("orders.view")){
+        container.innerHTML = '<div class="empty-state"><strong>Access restricted</strong>Your role does not include permission to view cancelled orders.</div>';
+        return;
+    }
+
+    const search = document.getElementById("searchCancelledOrders").value.toLowerCase().trim();
+    const canViewCustomers = hasPermission("customers.view");
+    const canViewPayments = hasPermission("payments.view");
+    const canDeleteOrders = canPermanentlyDeleteOrders();
+
+    const cancelled = currentOrders.filter(order=>normaliseStatus(order.order_status)==="cancelled");
+
+    const filtered = cancelled.filter(order=>{
+        const searchable = [
+            order.id,
+            ...(canViewCustomers?[order.customer_name,order.customer_email,order.customer_phone]:[])
+        ].join(" ").toLowerCase();
+
+        return searchable.includes(search);
+    });
+
+    if(!filtered.length){
+        container.innerHTML = '<div class="empty-state"><strong>No cancelled orders</strong>There are currently no cancelled orders matching your search.</div>';
+        return;
+    }
+
+    container.innerHTML = `
+        <div class="table-wrap">
+            <table class="orders-table">
+                <thead>
+                    <tr>
+                        ${canViewCustomers?"<th>Customer</th>":""}
+                        <th>Order Reference</th>
+                        <th>Date</th>
+                        <th>Amount</th>
+                        ${canViewPayments?"<th>Payment</th>":""}
+                        <th>Order Status</th>
+                        ${canDeleteOrders?"<th>Action</th>":""}
+                    </tr>
+                </thead>
+                <tbody>
+                    ${filtered.map(order=>`
+                        <tr class="order-row">
+                            ${canViewCustomers?`
+                                <td>
+                                    <span class="customer-name">${escapeHTML(order.customer_name || "Unavailable")}</span>
+                                    <span class="customer-email">${escapeHTML(order.customer_email || "")}</span>
+                                </td>
+                            `:""}
+                            <td><span class="order-ref">#${escapeHTML(String(order.id).slice(0,8).toUpperCase())}</span></td>
+                            <td class="order-date-cell">${order.created_at?new Date(order.created_at).toLocaleDateString("en-NG",{day:"numeric",month:"short",year:"numeric"}):"Unavailable"}</td>
+                            <td class="amount-cell">${money(order.total)}</td>
+                            ${canViewPayments?`<td>${statusBadgeHTML(order.payment_status || "pending")}</td>`:""}
+                            <td>${statusBadgeHTML("cancelled")}</td>
+                            ${canDeleteOrders?`
+                                <td class="order-delete-cell">
+                                    <button class="cancelled-delete-btn" data-action="delete-order" data-id="${escapeHTML(order.id)}">Delete Permanently</button>
+                                </td>
+                            `:""}
+                        </tr>
+                    `).join("")}
+                </tbody>
+            </table>
+        </div>
+        <p class="small-note" style="margin-top:12px">Showing ${filtered.length} of ${cancelled.length} cancelled orders.</p>
+    `;
+}
+
+// Shared deletion handler for active and cancelled orders.
+async function deleteOrderPermanently(orderId,button){
+    if(!canPermanentlyDeleteOrders()){
+        showMessage("orderMessage","Only the Owner and Super Admin can permanently delete orders.","error");
+        return;
+    }
+
+    const order = currentOrders.find(item=>String(item.id)===String(orderId));
+
+    if(!order){
+        showMessage("orderMessage","Order not found. Please refresh the orders list and try again.","error");
+        return;
+    }
+
+    const isCancelled = normaliseStatus(order.order_status)==="cancelled";
+    const orderReference = "#"+String(order.id).slice(0,8).toUpperCase();
+    const messageId = isCancelled?"cancelledOrdersMessage":"orderMessage";
+
+    const confirmed = confirm(
+        `Permanently delete ${isCancelled?"cancelled":"active"} order ${orderReference}?\\n\\n`+
+        "This will permanently remove the order, its associated order items, and its delivery record. "+
+        "Product records will not be deleted. This action cannot be undone.\\n\\nContinue?"
+    );
+
+    if(!confirmed) return;
+
+    button.disabled = true;
+    button.textContent = "Deleting...";
+
+    try{
+        const {error} = await supabaseClient.rpc("admin_delete_cancelled_order",{
+            p_order_id:orderId
+        });
+
+        if(error) throw error;
+
+        // Reload from Supabase so dashboard counts and both order tables stay in sync.
+        await loadOrders();
+
+        if(canViewDeliveries()){
+            await loadDeliveries();
+        }
+
+        showMessage(
+            messageId,
+            `${isCancelled?"Cancelled":"Active"} order ${orderReference} permanently deleted.`,
+            "success"
+        );
+    }catch(error){
+        console.error("Order deletion failed:",error);
+        showMessage(messageId,error.message || "Unable to delete order.","error");
+        button.disabled = false;
+        button.textContent = "Delete Permanently";
+    }
+}
+
+/* ORDER UPDATES */
 async function updateOrderStatus(orderId,button){
     if(!hasPermission("orders.update")){
         showMessage("orderMessage","You do not have permission to update orders.","error");
         return;
     }
 
-    const order = currentOrders.find(item=>item.id===orderId);
+    const order = currentOrders.find(item=>String(item.id)===String(orderId));
     if(!order) return;
 
     const select = document.getElementById("order-status-"+orderId);
@@ -1197,7 +1248,7 @@ async function updateOrderStatus(orderId,button){
 
     if(newStatus==="cancelled" && !confirm("Are you sure you want to cancel this order?")) return;
 
-    if(order.order_status==="pending" && newStatus==="processing"){
+    if(normaliseStatus(order.order_status)==="pending" && newStatus==="processing"){
         if(!confirm("Have you verified the customer's payment?\n\nChanging the order status will not automatically mark payment as paid.")) return;
     }
 
@@ -1216,6 +1267,7 @@ async function updateOrderStatus(orderId,button){
 
     showMessage("orderMessage","Order status updated successfully.","success");
     await loadOrders();
+
     if(isOwner()) await loadActivityLogs();
 }
 
@@ -1243,13 +1295,13 @@ async function updatePaymentStatus(orderId,button){
 
     showMessage("orderMessage","Payment status updated successfully.","success");
     await loadOrders();
+
     if(isOwner()) await loadActivityLogs();
 }
 
 /* DELIVERY MANAGEMENT */
-
 function getDeliveryRecord(orderId){
-    return deliveryRecords.find(record=>record.order_id===orderId) || null;
+    return deliveryRecords.find(record=>String(record.order_id)===String(orderId)) || null;
 }
 
 function getDeliveryStatus(orderId){
@@ -1282,17 +1334,11 @@ async function loadDeliveries(){
 
 function renderDeliveryMetrics(){
     const statuses = deliveryRecords.map(record=>record.delivery_status);
-    const pending = statuses.filter(status=>status==="pending").length;
-    const ready = statuses.filter(status=>status==="ready_for_dispatch").length;
-    const transit = statuses.filter(status=>["dispatched","in_transit"].includes(status)).length;
-    const delivered = statuses.filter(status=>status==="delivered").length;
-    const problems = statuses.filter(status=>["failed","returned"].includes(status)).length;
-
-    document.getElementById("deliveryPendingCount").textContent = pending;
-    document.getElementById("deliveryReadyCount").textContent = ready;
-    document.getElementById("deliveryTransitCount").textContent = transit;
-    document.getElementById("deliveryDeliveredCount").textContent = delivered;
-    document.getElementById("deliveryProblemCount").textContent = problems;
+    document.getElementById("deliveryPendingCount").textContent = statuses.filter(status=>status==="pending").length;
+    document.getElementById("deliveryReadyCount").textContent = statuses.filter(status=>status==="ready_for_dispatch").length;
+    document.getElementById("deliveryTransitCount").textContent = statuses.filter(status=>["dispatched","in_transit"].includes(status)).length;
+    document.getElementById("deliveryDeliveredCount").textContent = statuses.filter(status=>status==="delivered").length;
+    document.getElementById("deliveryProblemCount").textContent = statuses.filter(status=>["failed","returned"].includes(status)).length;
 }
 
 function renderDeliveries(){
@@ -1301,7 +1347,9 @@ function renderDeliveries(){
     const filter = document.getElementById("deliveryStatusFilter").value;
     const canSeeCustomers = hasPermission("customers.view");
 
-    const filtered = currentOrders.filter(order=>{
+    const activeOrders = currentOrders.filter(order=>normaliseStatus(order.order_status)!=="cancelled");
+
+    const filtered = activeOrders.filter(order=>{
         const record = getDeliveryRecord(order.id);
         const status = record?.delivery_status || "not_configured";
         const searchable = [order.id,canSeeCustomers?order.customer_name:"",record?.delivery_provider,record?.tracking_reference].join(" ").toLowerCase();
@@ -1309,7 +1357,7 @@ function renderDeliveries(){
     });
 
     if(!filtered.length){
-        container.innerHTML = '<div class="empty-state"><strong>No delivery records found</strong>No orders match your search or selected delivery status.</div>';
+        container.innerHTML = '<div class="empty-state"><strong>No delivery records found</strong>No active orders match your search or selected delivery status.</div>';
         return;
     }
 
@@ -1336,13 +1384,13 @@ function renderDeliveries(){
                 </tbody>
             </table>
         </div>
-        <p class="small-note" style="margin-top:12px">Showing ${filtered.length} of ${currentOrders.length} orders. Delivery progress is recorded separately from order progress.</p>
+        <p class="small-note" style="margin-top:12px">Showing ${filtered.length} of ${activeOrders.length} active orders. Delivery progress is recorded separately from order progress.</p>
     `;
 }
 
 function openDeliveryEditor(orderId){
-    const order = currentOrders.find(item=>item.id===orderId);
-    if(!order) return;
+    const order = currentOrders.find(item=>String(item.id)===String(orderId));
+    if(!order || normaliseStatus(order.order_status)==="cancelled") return;
 
     const record = getDeliveryRecord(orderId);
     editingDeliveryOrderId = orderId;
@@ -1362,7 +1410,6 @@ function openDeliveryEditor(orderId){
     document.getElementById("deliveryEditorActions").classList.toggle("hidden",!canEdit);
     document.getElementById("deliveryEditor").classList.remove("hidden");
     hideMessage("deliveryMessage");
-
     document.getElementById("deliveryEditor").scrollIntoView({behavior:"smooth",block:"start"});
 }
 
@@ -1376,7 +1423,6 @@ async function saveDelivery(){
         showMessage("deliveryMessage","Your administrator role cannot manage deliveries.","error");
         return;
     }
-
     if(!editingDeliveryOrderId){
         showMessage("deliveryMessage","Please select an order first.","error");
         return;
@@ -1391,8 +1437,7 @@ async function saveDelivery(){
         showMessage("deliveryMessage","Please select a valid delivery status.","error");
         return;
     }
-
-    if((status==="dispatched" || status==="in_transit" || status==="delivered") && !provider){
+    if(["dispatched","in_transit","delivered"].includes(status) && !provider){
         showMessage("deliveryMessage","Enter a delivery provider or rider before recording this delivery stage.","error");
         return;
     }
@@ -1409,7 +1454,6 @@ async function saveDelivery(){
             p_delivery_status:status,
             p_delivery_notes:notes || null
         });
-
         if(error) throw error;
 
         showMessage("deliveryMessage","Delivery information saved successfully.","success");
@@ -1424,7 +1468,6 @@ async function saveDelivery(){
 }
 
 /* ADMINISTRATOR MANAGEMENT */
-
 async function loadAdministrators(){
     if(!isOwner()) return;
 
@@ -1460,14 +1503,12 @@ async function loadAdministrators(){
                                 <td><div class="admin-email">${escapeHTML(admin.email || "Email unavailable")}</div>${owner?'<span class="owner-label">✦ Permanent Owner</span>':""}</td>
                                 <td><span class="badge ${escapeHTML(role)}">${escapeHTML(ROLE_NAMES[role] || role)}</span></td>
                                 <td class="admin-date">${admin.created_at?new Date(admin.created_at).toLocaleDateString("en-NG",{day:"numeric",month:"short",year:"numeric"}):"—"}</td>
-                                <td>
-                                    ${owner?'<span class="owner-label">Protected account</span>':`
-                                        <div class="admin-actions">
-                                            <button class="secondary-btn" data-admin-action="edit" data-id="${escapeHTML(admin.user_id)}">Edit Access</button>
-                                            <button class="danger-btn" data-admin-action="remove" data-id="${escapeHTML(admin.user_id)}">Revoke Access</button>
-                                        </div>
-                                    `}
-                                </td>
+                                <td>${owner?'<span class="owner-label">Protected account</span>':`
+                                    <div class="admin-actions">
+                                        <button class="secondary-btn" data-admin-action="edit" data-id="${escapeHTML(admin.user_id)}">Edit Access</button>
+                                        <button class="danger-btn" data-admin-action="remove" data-id="${escapeHTML(admin.user_id)}">Revoke Access</button>
+                                    </div>
+                                `}</td>
                             </tr>
                         `;
                     }).join("")}
@@ -1479,7 +1520,6 @@ async function loadAdministrators(){
 
 async function addAdministrator(){
     hideMessage("adminMessage");
-
     if(!isOwner()){
         showMessage("adminMessage","Only the Owner can add administrators.","error");
         return;
@@ -1498,7 +1538,7 @@ async function addAdministrator(){
     button.textContent = "Adding...";
 
     try{
-        const {data,error} = await supabaseClient.rpc("add_amoire_admin",{p_email:email});
+        const {error} = await supabaseClient.rpc("add_amoire_admin",{p_email:email});
         if(error) throw error;
 
         input.value = "";
@@ -1545,7 +1585,6 @@ async function saveAdministratorPermissions(){
         showMessage("adminMessage","Only the Owner can change administrator permissions.","error");
         return;
     }
-
     if(editingAdminId===OWNER_ID){
         showMessage("adminMessage","The Owner account cannot be modified.","error");
         return;
@@ -1568,13 +1607,11 @@ async function saveAdministratorPermissions(){
         const {error} = await supabaseClient.rpc("update_amoire_admin",{
             p_user_id:editingAdminId,p_role:role,p_permissions:permissions
         });
-
         if(error) throw error;
 
         showMessage("adminMessage","Administrator permissions updated successfully.","success");
         document.getElementById("permissionPanel").classList.add("hidden");
         editingAdminId = null;
-
         await loadAdministrators();
         await loadActivityLogs();
     }catch(error){
@@ -1590,7 +1627,6 @@ async function revokeAdministrator(userId){
         showMessage("adminMessage","Only the Owner can revoke administrator access.","error");
         return;
     }
-
     if(userId===OWNER_ID){
         showMessage("adminMessage","The Owner account cannot be removed.","error");
         return;
@@ -1606,7 +1642,6 @@ async function revokeAdministrator(userId){
         "The person will no longer be authorised to use the admin portal.\n\n"+
         "Do you want to continue?"
     );
-
     if(!confirmed) return;
 
     hideMessage("adminMessage");
@@ -1629,10 +1664,8 @@ async function revokeAdministrator(userId){
 }
 
 /* ACTIVITY LOGS */
-
 function formatActivityDate(value){
     if(!value) return {date:"Date unavailable",time:""};
-
     const date = new Date(value);
     if(Number.isNaN(date.getTime())) return {date:"Date unavailable",time:""};
 
@@ -1663,14 +1696,9 @@ function renderActivityDetails(log){
         const newStatus = details.new_status || "pending";
         return `
             <div class="activity-description">Status changed:</div>
-            <div class="activity-transition">
-                ${statusBadgeHTML(oldStatus)}
-                <span class="activity-transition-arrow">→</span>
-                ${statusBadgeHTML(newStatus)}
-            </div>
+            <div class="activity-transition">${statusBadgeHTML(oldStatus)}<span class="activity-transition-arrow">→</span>${statusBadgeHTML(newStatus)}</div>
         `;
     }
-
     return `<div class="activity-description">${escapeHTML(describeActivityDetails(log))}</div>`;
 }
 
@@ -1682,7 +1710,6 @@ function getActivityPresentation(actionType){
         order_status_changed:{icon:"↗",style:"order",label:"Order Status Changed"},
         payment_status_changed:{icon:"₦",style:"payment",label:"Payment Status Changed"}
     };
-
     return presentation[actionType] || {icon:"•",style:"",label:ACTION_NAMES[actionType] || actionType || "Activity Recorded"};
 }
 
@@ -1697,11 +1724,7 @@ function renderSingleActivity(log){
                 <div class="activity-topline"><span class="activity-action-badge ${presentation.style}">${escapeHTML(presentation.label)}</span></div>
                 <div class="activity-actor">${escapeHTML(log.actor_email || "Former administrator")}</div>
                 ${renderActivityDetails(log)}
-                <div class="activity-record">
-                    <strong>${escapeHTML(log.target_type || "Record")}</strong>
-                    <span>·</span>
-                    <span>${escapeHTML(log.target_id || "Reference unavailable")}</span>
-                </div>
+                <div class="activity-record"><strong>${escapeHTML(log.target_type || "Record")}</strong><span>·</span><span>${escapeHTML(log.target_id || "Reference unavailable")}</span></div>
                 <div class="activity-time"><strong>${escapeHTML(date.time)}</strong><span>${escapeHTML(date.date)}</span></div>
             </div>
         </article>
@@ -1711,7 +1734,6 @@ function renderSingleActivity(log){
 function renderActivityPanel(type){
     const isAdminPanel = type==="admin";
     const container = document.getElementById(isAdminPanel?"adminActivityList":"storeActivityList");
-
     const search = document.getElementById(isAdminPanel?"searchAdminActivity":"searchStoreActivity").value.toLowerCase().trim();
     const filter = document.getElementById(isAdminPanel?"adminActivityFilter":"storeActivityFilter").value;
 
@@ -1734,10 +1756,9 @@ function renderActivityPanel(type){
     document.getElementById(footerId).textContent = filtered.length+(filtered.length===1?" record":" records");
 
     if(!filtered.length){
-        container.innerHTML = `<div class="activity-empty"><strong>No activity found</strong>No recorded activities match this search or filter.</div>`;
+        container.innerHTML = '<div class="activity-empty"><strong>No activity found</strong>No recorded activities match this search or filter.</div>';
         return;
     }
-
     container.innerHTML = filtered.map(renderSingleActivity).join("");
 }
 
@@ -1770,13 +1791,11 @@ async function loadActivityLogs(){
 }
 
 /* EVENT LISTENERS */
-
 document.getElementById("refreshBtn").addEventListener("click",async()=>{
     hideMessage("orderMessage");
     const button = document.getElementById("refreshBtn");
     button.disabled = true;
     button.textContent = "Refreshing...";
-
     try{
         await loadOrders();
         if(canViewDeliveries()) await loadDeliveries();
@@ -1789,11 +1808,30 @@ document.getElementById("refreshBtn").addEventListener("click",async()=>{
 document.getElementById("searchOrders").addEventListener("input",renderOrders);
 document.getElementById("statusFilter").addEventListener("change",renderOrders);
 
+document.getElementById("refreshCancelledBtn").addEventListener("click",async()=>{
+    const button = document.getElementById("refreshCancelledBtn");
+    button.disabled = true;
+    button.textContent = "Refreshing...";
+    try{
+        await loadOrders();
+    }finally{
+        button.disabled = false;
+        button.textContent = "↻  Refresh Cancelled Orders";
+    }
+});
+
+document.getElementById("searchCancelledOrders").addEventListener("input",renderCancelledOrders);
+
+document.getElementById("cancelledOrdersContainer").addEventListener("click",async event=>{
+    const button = event.target.closest('button[data-action="delete-order"]');
+    if(!button || button.disabled) return;
+    await deleteOrderPermanently(button.dataset.id,button);
+});
+
 document.getElementById("refreshDeliveriesBtn").addEventListener("click",async()=>{
     const button = document.getElementById("refreshDeliveriesBtn");
     button.disabled = true;
     button.textContent = "Refreshing...";
-
     try{
         await loadOrders();
         await loadDeliveries();
@@ -1844,7 +1882,6 @@ document.getElementById("refreshActivityBtn").addEventListener("click",async()=>
     const button = document.getElementById("refreshActivityBtn");
     button.disabled = true;
     button.textContent = "Refreshing...";
-
     try{
         await loadActivityLogs();
     }finally{
@@ -1876,7 +1913,6 @@ document.getElementById("ordersContainer").addEventListener("click",async event=
         if(!details) return;
 
         const wasOpen = details.classList.contains("open");
-
         document.querySelectorAll(".details-row.open").forEach(row=>row.classList.remove("open"));
         document.querySelectorAll('button[data-action="toggle-details"]').forEach(item=>item.textContent="→");
 
@@ -1889,23 +1925,20 @@ document.getElementById("ordersContainer").addEventListener("click",async event=
 
     if(action==="order-status") await updateOrderStatus(orderId,button);
     if(action==="payment-status") await updatePaymentStatus(orderId,button);
+    if(action==="delete-order") await deleteOrderPermanently(orderId,button);
 });
 
 /* SIGN OUT */
-
 document.getElementById("logoutBtn").addEventListener("click",async()=>{
     const {error} = await supabaseClient.auth.signOut();
-
     if(error){
         alert("Unable to sign out: "+error.message);
         return;
     }
-
-    window.location.replace("login.html");
+    window.location.replace("admin-login.html");
 });
 
 /* START DASHBOARD */
-
 async function startDashboard(){
     updateDateDisplay();
 
@@ -1913,12 +1946,9 @@ async function startDashboard(){
     if(!authorised) return;
 
     showDashboardSection("overview");
-
     await loadOrders();
 
-    if(canViewDeliveries()){
-        await loadDeliveries();
-    }
+    if(canViewDeliveries()) await loadDeliveries();
 
     if(isOwner()){
         await loadAdministrators();
