@@ -299,6 +299,39 @@ select option{background:#302635;color:#E9E0E8}
 .footer{text-align:center;padding:24px 10px;color:#AFA1B2;font-size:10px;letter-spacing:2px}
 .footer span{color:var(--gold)}
 
+/* ADMIN MODAL */
+.modal-backdrop{position:fixed;inset:0;background:rgba(10,7,13,.76);backdrop-filter:blur(5px);z-index:100;display:none;align-items:center;justify-content:center;padding:24px}
+.modal-backdrop.open{display:flex}
+.admin-modal{width:min(980px,100%);max-height:min(90vh,900px);background:#302635;border:1px solid #756477;border-radius:18px;box-shadow:0 25px 80px rgba(0,0,0,.5);display:flex;flex-direction:column;overflow:hidden}
+.admin-modal-header{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 23px;border-bottom:1px solid #514454;background:#29212F;flex-shrink:0}
+.admin-modal-header h2{font-family:'Instrument Serif',serif;font-size:29px;font-weight:400;color:#F2E8F0}
+.modal-close{width:40px;height:40px;border:1px solid #68566C;border-radius:10px;background:#403342;color:#F0E6EF;font-size:24px;line-height:1}
+.modal-close:hover{background:#59445D;border-color:var(--gold)}
+.admin-modal-body{padding:22px;overflow:auto;overscroll-behavior:contain}
+.admin-modal-body .order-details{padding:0;border:0}
+.admin-modal-body .delivery-form-panel{margin:0;border:0;background:transparent;padding:0}
+body.modal-open{overflow:hidden}
+.mobile-menu-toggle,.mobile-nav-scrim{display:none}
+@media(max-width:850px){
+ .mobile-menu-toggle{display:grid;place-items:center;position:fixed;right:16px;top:15px;width:48px;height:48px;border-radius:12px;border:1px solid #806B78;background:#302635;color:#E9D6B4;font-size:25px;z-index:91;box-shadow:0 8px 25px rgba(0,0,0,.35)}
+ .mobile-nav-scrim{display:block;position:fixed;inset:0;background:rgba(8,5,10,.65);z-index:89;opacity:0;visibility:hidden;transition:.25s}
+ .mobile-nav-scrim.open{opacity:1;visibility:visible}
+ .sidebar{position:fixed;inset:0 0 0 auto;width:min(330px,86vw);height:100dvh;padding:27px 21px 22px;transform:translateX(105%);transition:transform .28s ease;z-index:90;overflow-y:auto;box-shadow:-12px 0 35px rgba(0,0,0,.35);border-left:1px solid #493B4E;border-right:0}
+ .sidebar.mobile-open{transform:translateX(0)}
+ .sidebar nav{display:flex;flex-direction:column;gap:5px;overflow:visible;padding:0}
+ .portal-label,.sidebar-label{display:flex}
+ .sidebar-label{display:block}
+ .nav-link{white-space:normal;margin:0;padding:13px 14px;flex-shrink:0}
+ .sidebar-bottom{margin-top:auto;padding-top:20px;display:block;border-top:1px solid #493B4E}
+ .profile-mini{margin-bottom:17px}
+ .logout-btn{width:100%}
+ .main{margin-left:0;padding:78px 18px 22px}
+ .admin-modal{max-height:calc(100dvh - 24px);height:calc(100dvh - 24px);width:100%;border-radius:15px}
+ .modal-backdrop{padding:12px}
+ .admin-modal-body{padding:15px}
+}
+@media(min-width:851px){.mobile-menu-toggle,.mobile-nav-scrim{display:none!important}}
+
 /* RESPONSIVE */
 @media(max-width:1450px){
     .main{padding:32px 25px}
@@ -313,16 +346,9 @@ select option{background:#302635;color:#E9E0E8}
     .activity-panels{grid-template-columns:1fr}
 }
 @media(max-width:850px){
-    .sidebar{position:relative;width:100%;height:auto;padding:19px;background:#29212F}
     .brand{font-size:36px}
-    .brand-sub{margin-bottom:17px}
-    .portal-label,.sidebar-label{display:none}
-    .sidebar nav{display:flex;gap:7px;overflow-x:auto;padding-bottom:7px}
-    .nav-link{white-space:nowrap;margin:0;padding:10px 12px;flex-shrink:0}
-    .sidebar-bottom{margin-top:14px;padding-top:13px;display:flex;justify-content:space-between;align-items:center;gap:12px;border-top-color:#493B4E}
-    .profile-mini{margin-bottom:0}
-    .logout-btn{width:auto;padding:10px 15px}
-    .main{margin-left:0;padding:25px 18px}
+    .brand-sub{margin-bottom:30px}
+    .main{margin-left:0;padding:78px 18px 22px}
 }
 @media(max-width:650px){
     .topbar{align-items:flex-start;flex-direction:column}
@@ -391,15 +417,16 @@ select option{background:#302635;color:#E9E0E8}
     .control-row{display:flex;flex-direction:column;gap:8px}
     .control-row select,.control-row button{width:100%;min-width:0;min-height:42px;font-size:12px}
     .status-guidance{font-size:10px;line-height:1.55}
-    .table-wrap{overflow-x:hidden}
+    .table-wrap{overflow-x:auto}
 }
 
 </style>
 </head>
 
 <body>
-
-<aside class="sidebar">
+<button class="mobile-menu-toggle" id="mobileMenuToggle" type="button" aria-label="Open navigation" aria-expanded="false">☰</button>
+<div class="mobile-nav-scrim" id="mobileNavScrim"></div>
+<aside class="sidebar" id="adminSidebar">
     <div class="brand">Amoire</div>
     <div class="brand-sub">ELEGANCE IN EVERY DETAIL</div>
     <div class="portal-label"><span class="portal-dot"></span> ADMIN PORTAL</div>
@@ -656,6 +683,13 @@ select option{background:#302635;color:#E9E0E8}
 <footer class="footer">AMOIRE LUXURY <span>·</span> ELEGANCE IN EVERY DETAIL</footer>
 </main>
 
+<div class="modal-backdrop" id="adminModal" aria-hidden="true">
+  <section class="admin-modal" role="dialog" aria-modal="true" aria-labelledby="adminModalTitle">
+    <header class="admin-modal-header"><h2 id="adminModalTitle">Record details</h2><button type="button" class="modal-close" id="adminModalClose" aria-label="Close dialog">×</button></header>
+    <div class="admin-modal-body" id="adminModalBody"></div>
+  </section>
+</div>
+
 <script>
 const SUPABASE_URL = "https://dnaonlfkleawalmxjmjk.supabase.co";
 const SUPABASE_ANON_KEY = "sb_publishable_M2dTUO1VVp7to3b2Jdat_Q_aKSYAFoQ";
@@ -689,6 +723,72 @@ const ACTION_NAMES = {
     payment_status_changed:"Payment Status Changed"
 };
 
+/* SHARED MODAL AND MOBILE NAVIGATION */
+const adminModal = document.getElementById("adminModal");
+const adminModalBody = document.getElementById("adminModalBody");
+const deliveryEditorHome = document.createElement("div");
+deliveryEditorHome.id = "deliveryEditorHome";
+const deliveryEditorElement = document.getElementById("deliveryEditor");
+deliveryEditorElement.parentNode.insertBefore(deliveryEditorHome,deliveryEditorElement);
+const permissionPanelElement = document.getElementById("permissionPanel");
+const permissionPanelHome = document.createElement("div");
+permissionPanelHome.id = "permissionPanelHome";
+permissionPanelElement.parentNode.insertBefore(permissionPanelHome,permissionPanelElement);
+
+function openAdminModal(title,content){
+    document.getElementById("adminModalTitle").textContent = title;
+    if(content instanceof Node){adminModalBody.replaceChildren(content);}else{adminModalBody.innerHTML = content;}
+    adminModal.classList.add("open");
+    adminModal.setAttribute("aria-hidden","false");
+    document.body.classList.add("modal-open");
+    document.getElementById("adminModalClose").focus();
+}
+function closeAdminModal(){
+    adminModal.classList.remove("open");
+    adminModal.setAttribute("aria-hidden","true");
+    document.body.classList.remove("modal-open");
+    if(deliveryEditorElement.parentElement===adminModalBody){
+        deliveryEditorElement.classList.add("hidden");
+        deliveryEditorHome.after(deliveryEditorElement);
+        editingDeliveryOrderId=null;
+    }
+    if(permissionPanelElement.parentElement===adminModalBody){
+        permissionPanelElement.classList.add("hidden");
+        permissionPanelHome.after(permissionPanelElement);
+    }
+    adminModalBody.innerHTML="";
+}
+function openOrderModal(orderId){
+    const order=currentOrders.find(item=>String(item.id)===String(orderId));
+    if(!order)return;
+    openAdminModal("Order #"+String(order.id).slice(0,8).toUpperCase(),renderOrderDetails(order));
+}
+function openMobileNavigation(){
+    const sidebar=document.getElementById("adminSidebar");
+    sidebar.classList.add("mobile-open");
+    document.getElementById("mobileNavScrim").classList.add("open");
+    document.getElementById("mobileMenuToggle").setAttribute("aria-expanded","true");
+    document.getElementById("mobileMenuToggle").textContent="×";
+}
+function closeMobileNavigation(){
+    document.getElementById("adminSidebar").classList.remove("mobile-open");
+    document.getElementById("mobileNavScrim").classList.remove("open");
+    document.getElementById("mobileMenuToggle").setAttribute("aria-expanded","false");
+    document.getElementById("mobileMenuToggle").textContent="☰";
+}
+document.getElementById("mobileMenuToggle").addEventListener("click",()=>{
+    document.getElementById("adminSidebar").classList.contains("mobile-open")?closeMobileNavigation():openMobileNavigation();
+});
+document.getElementById("mobileNavScrim").addEventListener("click",closeMobileNavigation);
+document.getElementById("adminModalClose").addEventListener("click",closeAdminModal);
+adminModal.addEventListener("click",event=>{if(event.target===adminModal)closeAdminModal();});
+document.addEventListener("keydown",event=>{
+    if(event.key==="Escape"){
+        if(adminModal.classList.contains("open"))closeAdminModal();
+        closeMobileNavigation();
+    }
+});
+
 /* SECTION NAVIGATION */
 function showDashboardSection(sectionId){
     const target = document.getElementById(sectionId);
@@ -711,6 +811,7 @@ document.querySelectorAll(".nav-link").forEach(link=>{
     link.addEventListener("click",event=>{
         event.preventDefault();
         showDashboardSection(link.getAttribute("href").replace("#",""));
+        closeMobileNavigation();
     });
 });
 
@@ -1090,8 +1191,6 @@ function renderOrders(){
         return;
     }
 
-    const columnCount = 5+(canViewPayments?1:0)+(canViewCustomers?1:0)+(canDeleteOrders?1:0);
-
     container.innerHTML = `
         <div class="table-wrap">
             <table class="orders-table">
@@ -1113,18 +1212,15 @@ function renderOrders(){
                                 <td class="amount-cell">${money(order.total)}</td>
                                 ${canViewPayments?`<td>${statusBadgeHTML(payment)}</td>`:""}
                                 <td>${statusBadgeHTML(order.order_status)}</td>
-                                <td><button class="details-btn" data-action="toggle-details" data-id="${escapeHTML(order.id)}" aria-label="View order details" title="View order details">→</button></td>
+                                <td><button class="details-btn" data-action="view-order" data-id="${escapeHTML(order.id)}" aria-label="View order details" title="View order details">↗</button></td>
                                 ${canDeleteOrders?`<td class="order-delete-cell"><button class="cancelled-delete-btn" data-action="delete-order" data-id="${escapeHTML(order.id)}">Delete Permanently</button></td>`:""}
-                            </tr>
-                            <tr class="details-row" id="details-${escapeHTML(order.id)}">
-                                <td colspan="${columnCount}" class="details-cell">${renderOrderDetails(order)}</td>
                             </tr>
                         `;
                     }).join("")}
                 </tbody>
             </table>
         </div>
-        <p class="small-note" style="margin-top:12px">Showing ${filtered.length} of ${activeOrders.length} active orders. Cancelled orders are listed separately. On smaller screens, swipe horizontally to see all columns.</p>
+        <p class="small-note" style="margin-top:12px">Showing ${filtered.length} of ${activeOrders.length} active orders. Select View Details to open the full order record.</p>
     `;
 }
 
@@ -1169,6 +1265,7 @@ function renderCancelledOrders(){
                         <th>Amount</th>
                         ${canViewPayments?"<th>Payment</th>":""}
                         <th>Order Status</th>
+                        <th>Details</th>
                         ${canDeleteOrders?"<th>Action</th>":""}
                     </tr>
                 </thead>
@@ -1186,6 +1283,7 @@ function renderCancelledOrders(){
                             <td class="amount-cell">${money(order.total)}</td>
                             ${canViewPayments?`<td>${statusBadgeHTML(order.payment_status || "pending")}</td>`:""}
                             <td>${statusBadgeHTML("cancelled")}</td>
+                            <td><button class="details-btn" data-action="view-order" data-id="${escapeHTML(order.id)}" aria-label="View cancelled order details" title="View cancelled order details">↗</button></td>
                             ${canDeleteOrders?`
                                 <td class="order-delete-cell">
                                     <button class="cancelled-delete-btn" data-action="delete-order" data-id="${escapeHTML(order.id)}">Delete Permanently</button>
@@ -1441,14 +1539,20 @@ function openDeliveryEditor(orderId){
     document.getElementById("deliveryReadOnlyNotice").classList.toggle("hidden",canEdit);
     document.getElementById("deliveryEditFields").classList.toggle("hidden",!canEdit);
     document.getElementById("deliveryEditorActions").classList.toggle("hidden",!canEdit);
-    document.getElementById("deliveryEditor").classList.remove("hidden");
+    deliveryEditorElement.classList.remove("hidden");
     hideMessage("deliveryMessage");
-    document.getElementById("deliveryEditor").scrollIntoView({behavior:"smooth",block:"start"});
+    openAdminModal("Delivery · Order #"+String(order.id).slice(0,8).toUpperCase(),"");
+    adminModalBody.appendChild(deliveryEditorElement);
+    deliveryEditorElement.scrollIntoView({block:"start"});
 }
 
 function closeDeliveryEditor(){
-    editingDeliveryOrderId = null;
-    document.getElementById("deliveryEditor").classList.add("hidden");
+    if(adminModal.classList.contains("open"))closeAdminModal();
+    else{
+        editingDeliveryOrderId=null;
+        deliveryEditorElement.classList.add("hidden");
+        deliveryEditorHome.after(deliveryEditorElement);
+    }
 }
 
 async function saveDelivery(){
@@ -1604,8 +1708,10 @@ function openAdminEditor(userId){
     });
 
     toggleCustomPermissions();
-    document.getElementById("permissionPanel").classList.remove("hidden");
-    document.getElementById("permissionPanel").scrollIntoView({behavior:"smooth",block:"nearest"});
+    permissionPanelElement.classList.remove("hidden");
+    openAdminModal("Administrator Access","");
+    adminModalBody.appendChild(permissionPanelElement);
+    permissionPanelElement.scrollIntoView({block:"start"});
 }
 
 function toggleCustomPermissions(){
@@ -1643,7 +1749,7 @@ async function saveAdministratorPermissions(){
         if(error) throw error;
 
         showMessage("adminMessage","Administrator permissions updated successfully.","success");
-        document.getElementById("permissionPanel").classList.add("hidden");
+        closeAdminModal();
         editingAdminId = null;
         await loadAdministrators();
         await loadActivityLogs();
@@ -1685,7 +1791,7 @@ async function revokeAdministrator(userId){
 
         if(editingAdminId===userId){
             editingAdminId = null;
-            document.getElementById("permissionPanel").classList.add("hidden");
+            closeAdminModal();
         }
 
         showMessage("adminMessage","Administrator access successfully revoked for "+admin.email+".","success");
@@ -1897,7 +2003,7 @@ document.getElementById("saveAdminPermissionsBtn").addEventListener("click",save
 
 document.getElementById("cancelAdminEditBtn").addEventListener("click",()=>{
     editingAdminId = null;
-    document.getElementById("permissionPanel").classList.add("hidden");
+    closeAdminModal();
 });
 
 document.getElementById("adminList").addEventListener("click",event=>{
@@ -1941,24 +2047,26 @@ document.getElementById("ordersContainer").addEventListener("click",async event=
     const orderId = button.dataset.id;
     const action = button.dataset.action;
 
-    if(action==="toggle-details"){
-        const details = document.getElementById("details-"+orderId);
-        if(!details) return;
-
-        const wasOpen = details.classList.contains("open");
-        document.querySelectorAll(".details-row.open").forEach(row=>row.classList.remove("open"));
-        document.querySelectorAll('button[data-action="toggle-details"]').forEach(item=>item.textContent="→");
-
-        if(!wasOpen){
-            details.classList.add("open");
-            button.textContent = "↓";
-        }
+    if(action==="view-order"){
+        openOrderModal(orderId);
         return;
     }
 
     if(action==="order-status") await updateOrderStatus(orderId,button);
     if(action==="payment-status") await updatePaymentStatus(orderId,button);
     if(action==="delete-order") await deleteOrderPermanently(orderId,button);
+});
+
+adminModalBody.addEventListener("change",event=>{
+    const select=event.target.closest("[data-status-select]");
+    if(select)select.className="status-select status-"+select.value;
+});
+adminModalBody.addEventListener("click",async event=>{
+    const button=event.target.closest("button[data-action]");
+    if(!button||button.disabled)return;
+    const orderId=button.dataset.id;
+    if(button.dataset.action==="order-status")await updateOrderStatus(orderId,button);
+    if(button.dataset.action==="payment-status")await updatePaymentStatus(orderId,button);
 });
 
 /* SIGN OUT */
