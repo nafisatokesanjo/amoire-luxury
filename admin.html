@@ -332,6 +332,10 @@ body.modal-open{overflow:hidden}
 }
 @media(min-width:851px){.mobile-menu-toggle,.mobile-nav-scrim{display:none!important}}
 
+
+/* ADMIN PERFORMANCE */
+.performance-note{padding:14px 17px;border:1px solid #66536A;background:#3A3040;border-radius:12px;color:#D8C8D8;margin:0 0 20px;font-size:13px}.performance-note.warning{border-color:#8C7047;background:#453927;color:#F0D8A8}.performance-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:22px}.performance-kpi{background:#302635;border:1px solid #514454;border-radius:14px;padding:19px}.performance-kpi span{display:block;color:#B8AAB9;font-size:12px}.performance-kpi strong{display:block;font-size:30px;color:#E9D6B4;margin-top:7px}.performance-table-wrap{overflow:auto;border:1px solid #514454;border-radius:12px}.performance-table{width:100%;border-collapse:collapse;min-width:700px}.performance-table th,.performance-table td{padding:13px 14px;text-align:left;border-bottom:1px solid #514454;font-size:13px}.performance-table th{color:#C5A46D;font-size:10px;letter-spacing:1px;text-transform:uppercase;background:#29212F}.performance-link{border:0;background:transparent;color:#E9D6B4;font-weight:800;text-decoration:underline;text-underline-offset:3px;padding:3px}.performance-pill{display:inline-flex;border-radius:30px;padding:5px 9px;font-size:11px;font-weight:800;background:#493A29;color:#E7C47D}.performance-pill.good{background:#2D4439;color:#A5D5B6}.performance-pill.late{background:#4B3035;color:#E7A5A5}.performance-detail-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:14px 0 20px}.performance-detail-card{background:#29212F;border:1px solid #514454;border-radius:12px;padding:14px}.performance-detail-card span{display:block;color:#B8AAB9;font-size:11px}.performance-detail-card strong{display:block;color:#F2E8F0;font-size:19px;margin-top:4px}.performance-modal-actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:14px}.performance-modal-actions select{min-width:220px;padding:10px;border-radius:8px;background:#29212F;color:#F2E8F0;border:1px solid #68566C}@media(max-width:800px){.performance-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.performance-detail-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:480px){.performance-kpi{padding:13px}.performance-kpi strong{font-size:23px}.performance-detail-grid{grid-template-columns:1fr 1fr}}
+
 /* RESPONSIVE */
 @media(max-width:1450px){
     .main{padding:32px 25px}
@@ -420,6 +424,8 @@ body.modal-open{overflow:hidden}
     .table-wrap{overflow-x:auto}
 }
 
+
+.dispatch-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.dispatch-claim-btn{border:1px solid #B9955F;background:#B9955F;color:#211B26;border-radius:8px;padding:8px 12px;font-weight:800;font-size:12px}.dispatch-claim-btn:hover{background:#D2B47D}.dispatch-claim-btn:disabled{opacity:.6;cursor:not-allowed}.dispatch-table{width:100%;border-collapse:collapse;min-width:680px}.dispatch-table th,.dispatch-table td{padding:13px 14px;text-align:left;border-bottom:1px solid #514454;font-size:13px}.dispatch-table th{color:#C5A46D;font-size:10px;letter-spacing:1px;text-transform:uppercase;background:#29212F}.dispatch-empty{padding:20px;color:#B8AAB9;background:#29212F;border:1px dashed #594A5D;border-radius:10px;font-size:13px}
 </style>
 </head>
 
@@ -439,6 +445,8 @@ body.modal-open{overflow:hidden}
         <a href="#deliveries" class="nav-link hidden" id="deliveryNav"><span class="nav-icon">➜</span> Delivery Management</a>
         <a href="#administrators" class="nav-link hidden" id="adminNav"><span class="nav-icon">♙</span> Administrators</a>
         <a href="#activityLogs" class="nav-link hidden" id="activityNav"><span class="nav-icon">◷</span> Activity Logs</a>
+        <a href="#myDispatch" class="nav-link" id="myDispatchNav"><span class="nav-icon">⇢</span> My Dispatch</a>
+        <a href="#adminPerformance" class="nav-link hidden" id="performanceNav"><span class="nav-icon">♛</span> Admin Performance</a>
     </nav>
 
     <div class="sidebar-bottom">
@@ -678,6 +686,18 @@ body.modal-open{overflow:hidden}
             <div class="activity-panel-footer"><span>Store records</span><strong id="storeActivityFooterCount">0 records</strong></div>
         </div>
     </div>
+</section>
+
+<section class="dashboard-view hidden" id="adminPerformance"><header class="topbar"><div><div class="eyebrow">OWNER & SUPER ADMIN · RESTRICTED</div><h1 class="welcome-title">Administrator <em>Performance.</em></h1><p class="welcome-description">Monitor dispatch deadlines, workload and individual administrator performance. Owner and Super Admin can assign or reassign any team order.</p></div><button class="refresh-btn" id="refreshPerformanceBtn">↻ Refresh Performance</button></header><div class="performance-note" id="performanceNotice">Loading secure performance records…</div><div class="performance-kpis" id="performanceKpis"></div><section class="section"><div class="section-heading"><div><div class="eyebrow">DISPATCH MONITOR</div><h2 class="section-title">Orders awaiting dispatch</h2><p class="section-subtitle">3-business-day target; 5-business-day maximum, starting from confirmed payment.</p></div></div><div id="performanceOrders" class="loading">Loading orders…</div></section><section class="section"><div class="section-heading"><div><div class="eyebrow">TEAM OVERVIEW</div><h2 class="section-title">Administrator performance</h2><p class="section-subtitle">Select an administrator to open their individual performance record.</p></div></div><div id="performanceAdmins" class="loading">Loading administrators…</div></section></section>
+
+<section class="dashboard-view hidden" id="myDispatch">
+  <header class="topbar">
+    <div><div class="eyebrow">TEAM DISPATCH · SHARED RESPONSIBILITY</div><h1 class="welcome-title">My <em>Dispatch.</em></h1><p class="welcome-description">Claim an unassigned paid order or monitor orders assigned to you. Every administrator on the team can participate.</p></div>
+    <button class="refresh-btn" id="refreshMyDispatchBtn">↻ Refresh Dispatch</button>
+  </header>
+  <div class="performance-note" id="myDispatchNotice">The 3-business-day target and 5-business-day maximum start from the original payment confirmation. Reassignment never resets the timer.</div>
+  <section class="section"><div class="section-heading"><div><div class="eyebrow">AVAILABLE TO CLAIM</div><h2 class="section-title">Unassigned paid orders</h2><p class="section-subtitle">Any active administrator can claim an available order.</p></div></div><div id="dispatchAvailableOrders" class="loading">Loading available orders…</div></section>
+  <section class="section"><div class="section-heading"><div><div class="eyebrow">YOUR RESPONSIBILITY</div><h2 class="section-title">Orders assigned to you</h2><p class="section-subtitle">You are responsible for progressing these orders to dispatch.</p></div></div><div id="dispatchMyOrders" class="loading">Loading your orders…</div></section>
 </section>
 
 <footer class="footer">AMOIRE LUXURY <span>·</span> ELEGANCE IN EVERY DETAIL</footer>
@@ -960,6 +980,8 @@ async function checkAdminAccess(){
 
     currentProfile = {...profile,id:profile.user_id};
     currentPermissions = profile.permissions || {};
+    // The shared dispatch queue is available to every active administrator.
+    document.getElementById("myDispatch").classList.remove("hidden");
 
     const roleName = ROLE_NAMES[profile.role] || "Administrator";
     document.getElementById("sidebarRole").textContent = roleName;
@@ -971,6 +993,7 @@ async function checkAdminAccess(){
         document.getElementById("activityLogs").classList.remove("hidden");
         document.getElementById("activityNav").classList.remove("hidden");
     }
+    if(isOwner() || currentProfile?.role==="super_admin"){document.getElementById("adminPerformance").classList.remove("hidden");document.getElementById("performanceNav").classList.remove("hidden");}
 
     if(canViewDeliveries()){
         document.getElementById("deliveries").classList.remove("hidden");
@@ -1929,6 +1952,77 @@ async function loadActivityLogs(){
     renderActivityLogs();
 }
 
+/* SHARED TEAM DISPATCH: all active administrators */
+function dispatchBusinessDays(startValue,endValue=new Date()){
+    if(!startValue)return null;
+    const start=new Date(startValue),end=new Date(endValue);
+    if(Number.isNaN(start.getTime())||Number.isNaN(end.getTime()))return null;
+    const parts=d=>new Date(d.toLocaleString("en-US",{timeZone:"Africa/Lagos"}));
+    const a=parts(start),b=parts(end);let count=0;
+    const day=new Date(a.getFullYear(),a.getMonth(),a.getDate());
+    const last=new Date(b.getFullYear(),b.getMonth(),b.getDate());
+    while(day<last){day.setDate(day.getDate()+1);if(day.getDay()!==0&&day.getDay()!==6)count++;}
+    return count;
+}
+function teamDispatchStatus(order){
+    if(order.dispatch_completed_at||["shipped","delivered"].includes(normaliseStatus(order.order_status)))return {label:"Dispatched",cls:"good",days:null};
+    const days=dispatchBusinessDays(order.payment_confirmed_at);
+    if(days===null)return {label:"Payment date missing",cls:"",days:null};
+    if(days>5)return {label:"Overdue · escalation",cls:"late",days};
+    if(days>3)return {label:"At risk · day 4–5",cls:"",days};
+    if(days===3)return {label:"Target day",cls:"",days};
+    return {label:"Within target",cls:"good",days};
+}
+function dispatchTableHTML(rows,allowClaim){
+    if(!rows.length)return '<div class="dispatch-empty">'+(allowClaim?'There are currently no unassigned paid orders.':'You do not have any orders assigned to you yet.')+'</div>';
+    return `<div class="performance-table-wrap"><table class="dispatch-table"><thead><tr><th>Order</th><th>Payment confirmed</th><th>Elapsed</th><th>Deadline status</th><th>Action</th></tr></thead><tbody>${rows.map(o=>{const s=teamDispatchStatus(o);return `<tr><td><strong>#${escapeHTML(String(o.id).slice(0,8).toUpperCase())}</strong><br><span class="small-note">${escapeHTML(o.customer_name||'Customer order')}</span></td><td>${perfDate(o.payment_confirmed_at)}</td><td>${s.days===null?'—':s.days+' business days'}</td><td><span class="performance-pill ${s.cls}">${s.label}</span></td><td>${allowClaim?`<button class="dispatch-claim-btn" data-claim-order="${escapeHTML(o.id)}">Claim order</button>`:'<span class="small-note">Assigned to you</span>'}</td></tr>`}).join('')}</tbody></table></div>`;
+}
+async function loadMyDispatch(){
+    const available=document.getElementById('dispatchAvailableOrders'),mine=document.getElementById('dispatchMyOrders'),notice=document.getElementById('myDispatchNotice');
+    if(!currentAdmin||!currentProfile){return;}
+    available.innerHTML='<div class="loading">Loading available orders…</div>';mine.innerHTML='<div class="loading">Loading your orders…</div>';
+    try{
+        const {data,error}=await supabaseClient.rpc('amoire_dispatch_team_queue');
+        if(error)throw error;
+        const rows=Array.isArray(data?.orders)?data.orders:[];
+        const unassigned=rows.filter(o=>!o.dispatch_assigned_admin_id);
+        const assigned=rows.filter(o=>String(o.dispatch_assigned_admin_id)===String(currentAdmin.id));
+        available.innerHTML=dispatchTableHTML(unassigned,true);
+        mine.innerHTML=dispatchTableHTML(assigned,false);
+        notice.className='performance-note';notice.textContent='Live team queue. Weekends are excluded. The original payment confirmation timestamp is preserved when an order is claimed or reassigned.';
+    }catch(error){
+        available.innerHTML='<div class="dispatch-empty">Unable to load available orders: '+escapeHTML(error.message||'Database setup required.')+'</div>';
+        mine.innerHTML='<div class="dispatch-empty">Unable to load your assigned orders.</div>';
+        notice.className='performance-note warning';notice.textContent='Apply the shared team dispatch SQL migration in Supabase, then refresh. '+(error.message||'');
+    }
+}
+async function claimDispatchOrder(orderId,button){
+    if(!currentAdmin||!currentProfile)return;
+    if(!confirm('Claim this order? It will become your dispatch responsibility.'))return;
+    button.disabled=true;button.textContent='Claiming…';
+    try{
+        const {data,error}=await supabaseClient.rpc('amoire_claim_dispatch_order',{p_order_id:orderId});
+        if(error)throw error;
+        if(data!==true)throw new Error('This order may already have been claimed. Refresh the dispatch queue.');
+        await loadMyDispatch();
+        if(canViewAdminPerformance())await loadAdminPerformance();
+    }catch(error){alert(error.message||'Unable to claim this order.');button.disabled=false;button.textContent='Claim order';}
+}
+document.getElementById('dispatchAvailableOrders').addEventListener('click',event=>{const button=event.target.closest('[data-claim-order]');if(button)claimDispatchOrder(button.dataset.claimOrder,button);});
+document.getElementById('refreshMyDispatchBtn').addEventListener('click',loadMyDispatch);
+
+/* ADMIN PERFORMANCE: owner and super-admin only */
+function canViewAdminPerformance(){return Boolean(currentAdmin&&(isOwner()||currentProfile?.role==="super_admin"));}
+function businessDaysBetween(startValue,endValue=new Date()){if(!startValue)return null;const a=new Date(startValue),b=new Date(endValue);if(isNaN(a)||isNaN(b))return null;let n=0,d=new Date(a.getFullYear(),a.getMonth(),a.getDate()),last=new Date(b.getFullYear(),b.getMonth(),b.getDate());while(d<last){d.setDate(d.getDate()+1);if(d.getDay()!==0&&d.getDay()!==6)n++;}return n;}
+function dispatchState(o){if(o.dispatch_completed_at||["shipped","delivered"].includes(normaliseStatus(o.order_status)))return {label:"Dispatched",cls:"good",days:null};if(!o.payment_confirmed_at)return {label:"Awaiting payment",cls:"",days:null};const days=businessDaysBetween(o.payment_confirmed_at);return days>5?{label:"Overdue",cls:"late",days}:days>3?{label:"At risk · day 4–5",cls:"",days}:{label:"Within target",cls:"good",days};}
+function perfDate(v){return v?new Date(v).toLocaleString("en-NG",{day:"numeric",month:"short",year:"numeric",hour:"2-digit",minute:"2-digit"}):"—";}
+let performanceSnapshot={admins:[],orders:[]};
+async function loadAdminPerformance(){if(!canViewAdminPerformance()){document.getElementById("adminPerformance").classList.add("hidden");return;}const note=document.getElementById("performanceNotice");try{const {data,error}=await supabaseClient.rpc("amoire_admin_performance_dashboard");if(error)throw error;performanceSnapshot={admins:data?.admins||[],orders:data?.orders||[]};renderAdminPerformance();note.className="performance-note";note.textContent="Live database records. Countdown uses business days from confirmed payment; weekends are excluded.";}catch(e){note.className="performance-note warning";note.textContent="Database setup required: apply amoire_dispatch_performance.sql in Supabase SQL Editor, then refresh. "+(e.message||"");document.getElementById("performanceKpis").innerHTML="";document.getElementById("performanceOrders").innerHTML='<div class="empty-state"><strong>Dispatch tracking is not configured</strong>Install the supplied database migration before using live performance metrics.</div>';document.getElementById("performanceAdmins").innerHTML="";}}
+function renderAdminPerformance(){if(!canViewAdminPerformance())return;const {admins,orders}=performanceSnapshot;const active=orders.filter(o=>o.payment_confirmed_at&&!o.dispatch_completed_at&&!['cancelled','shipped','delivered'].includes(normaliseStatus(o.order_status)));const dispatched=orders.filter(o=>o.dispatch_completed_at||['shipped','delivered'].includes(normaliseStatus(o.order_status)));const ontime=dispatched.filter(o=>{const n=businessDaysBetween(o.payment_confirmed_at,o.dispatch_completed_at);return n!==null&&n<=3;});const overdue=active.filter(o=>businessDaysBetween(o.payment_confirmed_at)>5);const pct=dispatched.length?Math.round(ontime.length/dispatched.length*100):0;document.getElementById("performanceKpis").innerHTML=[["Registered administrators",admins.length],["Awaiting dispatch",active.length],["Dispatched on time",pct+"%"],["Overdue orders",overdue.length]].map(x=>`<div class="performance-kpi"><span>${x[0]}</span><strong>${x[1]}</strong></div>`).join("");const pending=active.sort((a,b)=>new Date(a.payment_confirmed_at)-new Date(b.payment_confirmed_at));document.getElementById("performanceOrders").innerHTML=pending.length?`<div class="performance-table-wrap"><table class="performance-table"><thead><tr><th>Order</th><th>Payment confirmed</th><th>Assigned admin</th><th>Elapsed</th><th>Status</th><th></th></tr></thead><tbody>${pending.map(o=>{const x=dispatchState(o);return `<tr><td>#${escapeHTML(String(o.id).slice(0,8).toUpperCase())}</td><td>${perfDate(o.payment_confirmed_at)}</td><td>${escapeHTML(o.assigned_admin_name||o.assigned_admin_email||"Unassigned")}</td><td>${x.days??"—"} ${x.days===null?"":"business days"}</td><td><span class="performance-pill ${x.cls}">${x.label}</span></td><td><button class="performance-link" data-perf-order="${escapeHTML(o.id)}">View ↗</button></td></tr>`}).join("")}</tbody></table></div>`:'<div class="empty-state">No paid orders are awaiting dispatch.</div>';document.getElementById("performanceAdmins").innerHTML=admins.length?`<div class="performance-table-wrap"><table class="performance-table"><thead><tr><th>Administrator</th><th>Assigned</th><th>On time</th><th>Overdue</th><th>Average time</th><th>Performance</th></tr></thead><tbody>${admins.map(a=>`<tr><td><button class="performance-link" data-perf-admin="${escapeHTML(a.user_id)}">${escapeHTML(a.full_name||a.email||"Administrator")} ↗</button></td><td>${a.assigned_orders||0}</td><td>${a.on_time_orders||0}</td><td>${a.overdue_orders||0}</td><td>${a.average_business_days==null?"—":Number(a.average_business_days).toFixed(1)+" days"}</td><td>${a.performance_percent||0}%</td></tr>`).join("")}</tbody></table></div>`:'<div class="empty-state">No administrator performance records found.</div>';}
+function openPerformanceOrder(id){if(!canViewAdminPerformance())return;const o=performanceSnapshot.orders.find(x=>String(x.id)===String(id));if(!o)return;const x=dispatchState(o),elapsed=o.dispatch_completed_at?businessDaysBetween(o.payment_confirmed_at,o.dispatch_completed_at):x.days;const opts=performanceSnapshot.admins.map(a=>`<option value="${escapeHTML(a.user_id)}" ${String(a.user_id)===String(o.dispatch_assigned_admin_id)?"selected":""}>${escapeHTML(a.full_name||a.email||"Admin")}</option>`).join("");openAdminModal("Dispatch record · #"+String(o.id).slice(0,8).toUpperCase(),`<div class="performance-detail-grid"><div class="performance-detail-card"><span>Payment confirmed</span><strong>${perfDate(o.payment_confirmed_at)}</strong></div><div class="performance-detail-card"><span>Dispatched</span><strong>${perfDate(o.dispatch_completed_at)}</strong></div><div class="performance-detail-card"><span>Time taken</span><strong>${elapsed===null?"—":elapsed+" business days"}</strong></div></div><p><span class="performance-pill ${x.cls}">${x.label}</span></p><p style="margin-top:12px">Assigned to: <strong>${escapeHTML(o.assigned_admin_name||o.assigned_admin_email||"Unassigned")}</strong></p><div class="performance-modal-actions"><select id="perfAssignAdmin"><option value="">Select administrator</option>${opts}</select><button class="primary-btn" id="perfSaveAssign" data-id="${escapeHTML(o.id)}">Save assignment</button></div><p id="perfAssignMsg" class="small-note" style="margin-top:10px">Reassignment does not reset the original payment date or timer.</p>`);document.getElementById("perfSaveAssign").addEventListener("click",async e=>{const b=e.currentTarget,msg=document.getElementById("perfAssignMsg"),uid=document.getElementById("perfAssignAdmin").value;if(!uid){msg.textContent="Select an administrator first.";return;}b.disabled=true;try{const {error}=await supabaseClient.rpc("amoire_assign_dispatch_order",{p_order_id:b.dataset.id,p_admin_user_id:uid});if(error)throw error;msg.textContent="Assignment saved.";await loadAdminPerformance();setTimeout(closeAdminModal,500);}catch(err){msg.textContent=err.message||"Unable to assign order.";}finally{b.disabled=false;}});}
+function openPerformanceAdmin(uid){if(!canViewAdminPerformance())return;const a=performanceSnapshot.admins.find(x=>String(x.user_id)===String(uid));if(!a)return;const rows=performanceSnapshot.orders.filter(o=>String(o.dispatch_assigned_admin_id)===String(uid));const completed=rows.filter(o=>o.dispatch_completed_at&&o.payment_confirmed_at);const avg=completed.length?(completed.reduce((n,o)=>n+businessDaysBetween(o.payment_confirmed_at,o.dispatch_completed_at),0)/completed.length).toFixed(1)+" days":"—";const ontime=completed.filter(o=>businessDaysBetween(o.payment_confirmed_at,o.dispatch_completed_at)<=3).length;const overdue=rows.filter(o=>{const n=businessDaysBetween(o.payment_confirmed_at,o.dispatch_completed_at||new Date());return n>5;}).length;openAdminModal((a.full_name||a.email||"Administrator")+" · Performance",`<div class="performance-detail-grid"><div class="performance-detail-card"><span>Assigned</span><strong>${rows.length}</strong></div><div class="performance-detail-card"><span>On time</span><strong>${ontime}</strong></div><div class="performance-detail-card"><span>Overdue</span><strong>${overdue}</strong></div><div class="performance-detail-card"><span>Average time</span><strong>${avg}</strong></div><div class="performance-detail-card"><span>Performance</span><strong>${a.performance_percent||0}%</strong></div></div><h3 class="items-title">Individual order history</h3>${rows.length?`<div class="performance-table-wrap"><table class="performance-table"><thead><tr><th>Order</th><th>Paid</th><th>Dispatched</th><th>Time</th><th></th></tr></thead><tbody>${rows.map(o=>`<tr><td>#${escapeHTML(String(o.id).slice(0,8).toUpperCase())}</td><td>${perfDate(o.payment_confirmed_at)}</td><td>${perfDate(o.dispatch_completed_at)}</td><td>${o.payment_confirmed_at?(businessDaysBetween(o.payment_confirmed_at,o.dispatch_completed_at||new Date())+" days"):"—"}</td><td><button class="performance-link" data-perf-order="${escapeHTML(o.id)}">Open ↗</button></td></tr>`).join("")}</tbody></table></div>`:'<div class="empty-state">No orders assigned to this administrator.</div>'}`);}
+document.getElementById("performanceOrders").addEventListener("click",e=>{const b=e.target.closest("[data-perf-order]");if(b)openPerformanceOrder(b.dataset.perfOrder);});document.getElementById("performanceAdmins").addEventListener("click",e=>{const b=e.target.closest("[data-perf-admin]");if(b)openPerformanceAdmin(b.dataset.perfAdmin);});document.getElementById("adminModalBody").addEventListener("click",e=>{const b=e.target.closest("[data-perf-order]");if(b)openPerformanceOrder(b.dataset.perfOrder);});document.getElementById("refreshPerformanceBtn").addEventListener("click",loadAdminPerformance);
+
 /* EVENT LISTENERS */
 document.getElementById("refreshBtn").addEventListener("click",async()=>{
     hideMessage("orderMessage");
@@ -2088,6 +2182,7 @@ async function startDashboard(){
 
     showDashboardSection("overview");
     await loadOrders();
+    await loadMyDispatch();
 
     if(canViewDeliveries()) await loadDeliveries();
 
@@ -2095,6 +2190,7 @@ async function startDashboard(){
         await loadAdministrators();
         await loadActivityLogs();
     }
+    if(isOwner() || currentProfile?.role==="super_admin") await loadAdminPerformance();
 }
 
 startDashboard();

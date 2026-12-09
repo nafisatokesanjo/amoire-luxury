@@ -1,0 +1,2338 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Portal | Amoire Luxury</title>
+<meta name="theme-color" content="#211B26">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<style>
+:root{
+    --wine:#211B26;--wine-light:#302635;--wine-soft:#403342;
+    --gold:#C5A46D;--gold-dark:#D8B77D;--cream:#302635;
+    --white:#382D3D;--text:#E9E0E8;--muted:#B8AAB9;
+    --border:#514454;--green:#80B99A;--red:#D98D8D;
+    --blue:#8BAED8;--shadow:0 10px 30px rgba(0,0,0,.20);
+    --pending-bg:#493A29;--pending-text:#E7C47D;--pending-border:#75603B;
+    --processing-bg:#293C50;--processing-text:#A9C9EF;--processing-border:#405C78;
+    --shipped-bg:#40334F;--shipped-text:#C9B1E8;--shipped-border:#65517B;
+    --delivered-bg:#2D4439;--delivered-text:#A5D5B6;--delivered-border:#496B55;
+    --cancelled-bg:#4B3035;--cancelled-text:#E7A5A5;--cancelled-border:#74464C;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:25px}
+body{font-family:'DM Sans',sans-serif;background:var(--wine);color:var(--text);min-height:100vh;font-size:15px;line-height:1.6}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid rgba(197,164,109,.8);outline-offset:3px}
+.serif{font-family:'Instrument Serif',serif}
+
+/* SIDEBAR */
+.sidebar{position:fixed;inset:0 auto 0 0;width:260px;background:#29212F;color:var(--text);padding:34px 22px 24px;display:flex;flex-direction:column;z-index:20;box-shadow:5px 0 25px rgba(0,0,0,.2);border-right:1px solid #493B4E}
+.brand{font-family:'Instrument Serif',serif;font-size:43px;color:#E9D6B4;line-height:1}
+.brand-sub{font-size:10px;letter-spacing:2px;color:#B8AAB9;margin-top:10px;margin-bottom:48px}
+.portal-label{display:flex;align-items:center;gap:10px;color:var(--gold);font-size:11px;letter-spacing:2px;font-weight:800;margin:0 10px 17px}
+.portal-dot{width:8px;height:8px;border-radius:50%;background:var(--gold)}
+.sidebar-label{color:#9F91A2;font-size:11px;font-weight:700;letter-spacing:2px;margin:12px 10px}
+.nav-link{display:flex;align-items:center;gap:13px;color:#C6B9C8;text-decoration:none;padding:13px 14px;border-radius:10px;font-size:14px;font-weight:600;margin-bottom:8px;border:1px solid transparent;transition:.2s}
+.nav-link:hover{background:#3A2E40;color:#F2E7D5;border-color:#59475C}
+.nav-link.active{background:#443649;color:#E5C58E;border-color:#715B66}
+.nav-icon{width:22px;text-align:center;font-size:19px}
+.sidebar-bottom{margin-top:auto;border-top:1px solid #493B4E;padding-top:21px}
+.profile-mini{display:flex;align-items:center;gap:12px;margin-bottom:18px}
+.avatar{width:43px;height:43px;flex-shrink:0;border-radius:50%;background:var(--gold);color:#29212F;display:grid;place-items:center;font-family:'Instrument Serif',serif;font-size:25px}
+.profile-info{min-width:0}
+.profile-info strong{display:block;font-size:14px;color:#F0E7EF;overflow-wrap:anywhere}
+.profile-info span{font-size:12px;color:var(--gold);display:block;margin-top:3px}
+.logout-btn{width:100%;padding:11px;background:#382D3D;border:1px solid #68566C;color:#E9E0E8;border-radius:9px;font-size:14px;font-weight:700;transition:.2s}
+.logout-btn:hover{background:#49384D;border-color:var(--gold)}
+
+/* MAIN */
+.main{margin-left:260px;padding:38px 40px 22px;max-width:1900px;min-height:100vh;background:var(--wine)}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:20px;margin-bottom:27px}
+.eyebrow{color:var(--gold);font-size:11px;font-weight:800;letter-spacing:2px;text-transform:uppercase;margin-bottom:10px}
+.welcome-title{font-family:'Instrument Serif',serif;font-size:clamp(38px,3.5vw,53px);font-weight:400;color:#F4EBF2;line-height:1.12}
+.welcome-title em{color:var(--gold);font-weight:400}
+.welcome-description{color:#C6B9C8;font-size:14px;margin-top:10px;line-height:1.7}
+.topbar-right{display:flex;align-items:center;gap:15px}
+.portal-pill{display:inline-flex;align-items:center;gap:9px;background:rgba(197,164,109,.13);color:var(--gold);border:1px solid rgba(197,164,109,.35);border-radius:30px;padding:10px 15px;font-size:11px;font-weight:800;letter-spacing:1px;white-space:nowrap}
+.portal-pill span{width:8px;height:8px;border-radius:50%;background:var(--gold)}
+.date-display{color:#C6B9C8;font-size:12px;text-align:right;line-height:1.7}
+
+/* HERO */
+.hero-panel{position:relative;overflow:hidden;background:radial-gradient(ellipse at 90% 20%,rgba(197,164,109,.2),transparent 35%),linear-gradient(115deg,#352A3B,#49374A);border:1px solid rgba(197,164,109,.32);border-radius:18px;padding:29px 31px;margin-bottom:30px;color:white;box-shadow:0 12px 32px rgba(0,0,0,.2)}
+.hero-panel:after{content:"A";position:absolute;right:40px;top:-55px;font-family:'Instrument Serif',serif;font-size:220px;line-height:1;color:rgba(197,164,109,.1);pointer-events:none}
+.hero-panel-content{position:relative;z-index:1}
+.hero-kicker{color:var(--gold);font-size:11px;font-weight:800;letter-spacing:2.5px;margin-bottom:9px}
+.hero-title{font-family:'Instrument Serif',serif;font-size:36px;font-weight:400;color:#F5EAF2}
+.hero-description{color:#D6CAD8;font-size:14px;line-height:1.8;max-width:650px;margin-top:8px}
+.hero-bottom{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-top:21px}
+.hero-admin{display:flex;align-items:center;gap:12px}
+.hero-admin .avatar{width:40px;height:40px}
+.hero-admin strong{display:block;font-size:14px}
+.hero-admin span{display:block;color:var(--gold);font-size:12px;margin-top:3px}
+.hero-date{color:#D6CAD8;font-size:13px}
+
+/* HEADINGS */
+.section-title{font-family:'Instrument Serif',serif;color:#E9E0E8;font-size:31px;font-weight:400}
+.section-subtitle{color:var(--muted);font-size:13px;line-height:1.7;margin-top:5px}
+.stats-heading{margin:27px 0 15px}
+.stats-heading .section-title{color:#F2E8F0}
+.stats-heading .section-subtitle{color:#B8AAB9}
+
+/* STATISTICS */
+.stats{display:grid;grid-template-columns:repeat(7,minmax(135px,1fr));gap:13px;margin-bottom:32px}
+.stat-card{background:#302635;border:1px solid #514454;border-radius:13px;padding:16px 14px;box-shadow:var(--shadow);min-width:0;transition:.2s}
+.stat-card:hover{transform:translateY(-3px);background:#382D3D;border-color:#806B78;box-shadow:0 12px 26px rgba(0,0,0,.24)}
+.stat-top{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.stat-card p{color:#B8AAB9;font-size:10px;font-weight:800;letter-spacing:.5px;text-transform:uppercase}
+.stat-icon{display:grid;place-items:center;width:32px;height:32px;border-radius:9px;background:#49394C;color:var(--gold);font-size:16px}
+.stat-card h2{font-size:27px;font-weight:800;color:#F0E6EF;margin-top:13px;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+.stat-card.sales{background:linear-gradient(145deg,#46364A,#594052);border-color:#80634F}
+.stat-card.sales p,.stat-card.sales h2{color:#FFF3E5}
+.stat-card.sales .stat-icon{background:rgba(197,164,109,.2);color:#E4C58F}
+.stat-note{font-size:11px;color:#B8AAB9;margin-top:7px;line-height:1.5}
+.stat-card.sales .stat-note{color:#DCCBD9}
+
+/* SECTIONS */
+.dashboard-view{display:none}
+.dashboard-view.active-view{display:block}
+.section{background:#302635;border:1px solid #514454;border-radius:16px;padding:26px;margin-bottom:25px;box-shadow:var(--shadow)}
+.section .eyebrow{color:var(--gold)}
+.section-heading{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:21px}
+.refresh-btn,.primary-btn,.secondary-btn,.danger-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:#B9955F;color:#211B26;border:1px solid #B9955F;border-radius:9px;padding:11px 16px;font-size:13px;font-weight:800;transition:.2s}
+.refresh-btn:hover,.primary-btn:hover{background:#D2B47D;border-color:#D2B47D;transform:translateY(-1px)}
+.refresh-btn:disabled,.primary-btn:disabled,.danger-btn:disabled{opacity:.6;cursor:not-allowed;transform:none}
+.secondary-btn{background:#403342;color:#E9E0E8;border-color:#66556A}
+.secondary-btn:hover{background:#514057;border-color:var(--gold)}
+.danger-btn{background:#743C43;color:#FFE7E6;border-color:#92515A}
+.danger-btn:hover{background:#8B454E}
+
+/* FILTERS */
+.filters{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+.filters input,.filters select,.admin-form input,.admin-form select,.control-row select,.role-select,.delivery-form input,.delivery-form select,.delivery-form textarea{border:1px solid #594A5D;background:#261F2C;padding:11px 13px;border-radius:9px;font-size:13px;color:#E9E0E8;min-height:44px}
+.filters input{flex:1;min-width:220px}
+.filters select{min-width:175px}
+.filters input::placeholder,.admin-form input::placeholder,.delivery-form input::placeholder,.activity-search::placeholder{color:#938596}
+.filters input:focus,.filters select:focus,.admin-form input:focus,.admin-form select:focus,.control-row select:focus,.role-select:focus,.delivery-form input:focus,.delivery-form select:focus,.delivery-form textarea:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(197,164,109,.16)}
+select option{background:#302635;color:#E9E0E8}
+
+/* TABLES */
+.table-wrap{width:100%;overflow-x:auto;border:1px solid #514454;border-radius:11px;scrollbar-width:thin;scrollbar-color:#8C704C #302635}
+.orders-table,.admin-table,.delivery-table{width:100%;border-collapse:collapse;text-align:left}
+.orders-table{min-width:1040px}
+.delivery-table{min-width:1050px}
+.orders-table thead,.admin-table thead,.delivery-table thead{background:#403342}
+.orders-table th,.admin-table th,.delivery-table th{color:#E5D3B5;font-size:11px;font-weight:800;letter-spacing:.7px;text-transform:uppercase;padding:15px 13px;white-space:nowrap}
+.orders-table td,.admin-table td,.delivery-table td{padding:14px 13px;font-size:13px;border-top:1px solid #493C4D;vertical-align:middle;color:#DCD1DC}
+.orders-table tbody tr.order-row:hover,.admin-table tr:hover,.delivery-table tbody tr:hover{background:#3A2E40}
+.customer-name{font-size:13px;font-weight:700;color:#F0E6EF;white-space:nowrap}
+.customer-email{display:block;font-size:11px;color:#B8AAB9;margin-top:4px}
+.order-ref{font-weight:700;color:#E5C58E;white-space:nowrap}
+.order-date-cell{color:#B8AAB9;white-space:nowrap}
+.amount-cell{font-weight:700;color:#E8D8BD;white-space:nowrap}
+
+/* BADGES */
+.badge{display:inline-flex;align-items:center;justify-content:center;padding:6px 10px;border-radius:30px;border:1px solid transparent;font-size:11px;font-weight:800;text-transform:capitalize;white-space:nowrap;line-height:1.3}
+.badge.pending,.badge.payment-pending,.badge.ready_for_dispatch{background:var(--pending-bg);color:var(--pending-text);border-color:var(--pending-border)}
+.badge.processing,.badge.in_transit{background:var(--processing-bg);color:var(--processing-text);border-color:var(--processing-border)}
+.badge.shipped,.badge.dispatched,.badge.returned{background:var(--shipped-bg);color:var(--shipped-text);border-color:var(--shipped-border)}
+.badge.delivered,.badge.paid{background:var(--delivered-bg);color:var(--delivered-text);border-color:var(--delivered-border)}
+.badge.cancelled,.badge.failed{background:var(--cancelled-bg);color:var(--cancelled-text);border-color:var(--cancelled-border)}
+.badge.refunded{background:var(--shipped-bg);color:var(--shipped-text);border-color:var(--shipped-border)}
+.badge.owner{background:var(--pending-bg);color:var(--pending-text);border-color:var(--pending-border)}
+.badge.super_admin{background:var(--processing-bg);color:var(--processing-text);border-color:var(--processing-border)}
+.badge.order_manager{background:var(--shipped-bg);color:var(--shipped-text);border-color:var(--shipped-border)}
+.badge.payment_manager{background:var(--delivered-bg);color:var(--delivered-text);border-color:var(--delivered-border)}
+.badge.viewer{background:#443A46;color:#D2C4D3;border-color:#65566A}
+.badge.custom{background:#49394C;color:#E1C9E7;border-color:#725A78}
+
+/* STATUS SELECTS */
+.status-select{font-weight:800!important;border-width:1px!important;border-style:solid!important;transition:background .2s,color .2s,border-color .2s}
+.status-select.status-pending{background:var(--pending-bg)!important;color:var(--pending-text)!important;border-color:var(--pending-border)!important}
+.status-select.status-processing{background:var(--processing-bg)!important;color:var(--processing-text)!important;border-color:var(--processing-border)!important}
+.status-select.status-shipped,.status-select.status-dispatched,.status-select.status-returned{background:var(--shipped-bg)!important;color:var(--shipped-text)!important;border-color:var(--shipped-border)!important}
+.status-select.status-delivered,.status-select.status-paid{background:var(--delivered-bg)!important;color:var(--delivered-text)!important;border-color:var(--delivered-border)!important}
+.status-select.status-cancelled,.status-select.status-failed{background:var(--cancelled-bg)!important;color:var(--cancelled-text)!important;border-color:var(--cancelled-border)!important}
+.status-select.status-refunded{background:var(--shipped-bg)!important;color:var(--shipped-text)!important;border-color:var(--shipped-border)!important}
+.status-select.status-ready_for_dispatch{background:var(--pending-bg)!important;color:var(--pending-text)!important;border-color:var(--pending-border)!important}
+.status-select.status-in_transit{background:var(--processing-bg)!important;color:var(--processing-text)!important;border-color:var(--processing-border)!important}
+.details-btn{width:36px;height:36px;border:1px solid #68566C;border-radius:50%;background:#403342;color:#E5C58E;font-size:19px;transition:.2s}
+.details-btn:hover{background:#B9955F;color:#211B26;border-color:#B9955F}
+.details-row{display:none}
+.details-row.open{display:table-row}
+.details-cell{padding:0!important;background:#29212F}
+
+/* ORDER DETAILS */
+.order-details{padding:22px;border-top:1px solid #514454}
+.details-heading{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:18px}
+.details-heading h3{font-family:'Instrument Serif',serif;font-size:27px;font-weight:400;color:#E9E0E8}
+.details-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-bottom:19px}
+.detail-box{padding:15px;background:#382D3D;border:1px solid #514454;border-radius:10px;min-width:0}
+.info-label{font-size:11px;color:#B8AAB9;text-transform:uppercase;letter-spacing:1px;font-weight:800;margin-bottom:8px}
+.info-value{font-size:13px;line-height:1.8;overflow-wrap:anywhere;color:#E4D9E4}
+.items-title{font-family:'Instrument Serif',serif;font-size:24px;color:#E5C58E;font-weight:400;margin:19px 0 10px}
+.item-row{display:flex;justify-content:space-between;align-items:flex-start;gap:15px;padding:11px 0;font-size:13px;border-bottom:1px solid #493C4D;color:#DCD1DC}
+.item-row:last-child{border-bottom:none}
+.item-row strong{font-weight:700;color:#E9E0E8}
+.controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:21px;padding-top:19px;border-top:1px solid #514454}
+.control-group{min-width:0;background:#382D3D;border:1px solid #514454;border-radius:10px;padding:15px}
+.control-group label{display:block;font-size:11px;color:#E5C58E;margin-bottom:11px;text-transform:uppercase;letter-spacing:1px;font-weight:800}
+.control-row{display:flex;gap:9px}
+.control-row select{flex:1;min-width:0;padding:10px;background:#261F2C;font-size:13px}
+.control-row button{padding:10px 14px;background:#B9955F;color:#211B26;border:none;border-radius:8px;font-size:13px;font-weight:800;white-space:nowrap}
+.control-row button:hover{background:#D2B47D}
+.control-row button:disabled{opacity:.55;cursor:not-allowed}
+.status-guidance,.small-note{font-size:12px;color:#B8AAB9;line-height:1.7}
+.status-guidance{margin-top:10px}
+
+/* CANCELLED ORDERS */
+.cancelled-order-actions{display:flex;align-items:center;gap:8px}
+.cancelled-order-note{font-size:12px;color:#B8AAB9;margin-top:13px;line-height:1.7}
+.cancelled-delete-btn{padding:9px 13px;background:#743C43;border:1px solid #92515A;color:#FFE7E6;border-radius:8px;font-size:12px;font-weight:800}
+.cancelled-delete-btn:hover{background:#8B454E}
+.cancelled-delete-btn:disabled{opacity:.6;cursor:not-allowed}
+
+/* DELIVERY MANAGEMENT */
+.delivery-stats{display:grid;grid-template-columns:repeat(5,minmax(125px,1fr));gap:12px;margin:20px 0}
+.delivery-stat{background:#29212F;border:1px solid #514454;border-radius:11px;padding:15px;min-width:0}
+.delivery-stat span{display:block;color:#B8AAB9;font-size:10px;font-weight:800;letter-spacing:.7px;text-transform:uppercase}
+.delivery-stat strong{display:block;color:#E5C58E;font-size:26px;margin-top:7px;font-variant-numeric:tabular-nums}
+.delivery-stat small{display:block;color:#AFA1B2;font-size:10px;margin-top:3px}
+.delivery-order{font-weight:800;color:#E5C58E;white-space:nowrap}
+.delivery-provider{font-weight:700;color:#E9E0E8}
+.delivery-tracking{color:#B8AAB9;font-size:12px;overflow-wrap:anywhere}
+.delivery-edit-btn{padding:8px 12px;border:1px solid #806B78;background:#403342;color:#E5C58E;border-radius:8px;font-size:12px;font-weight:800}
+.delivery-edit-btn:hover{background:#B9955F;color:#211B26;border-color:#B9955F}
+.delivery-form-panel{margin-top:22px;padding:21px;background:#29212F;border:1px solid #594A5D;border-radius:12px}
+.delivery-form-heading{display:flex;justify-content:space-between;align-items:flex-start;gap:15px;margin-bottom:18px}
+.delivery-form-heading h3{font-family:'Instrument Serif',serif;font-size:27px;color:#E5C58E;font-weight:400}
+.delivery-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.delivery-field{min-width:0}
+.delivery-field.full{grid-column:1/-1}
+.delivery-field label{display:block;color:#E5C58E;font-size:11px;font-weight:800;letter-spacing:.8px;text-transform:uppercase;margin-bottom:7px}
+.delivery-form input,.delivery-form select,.delivery-form textarea{width:100%}
+.delivery-form textarea{min-height:90px;resize:vertical}
+.delivery-order-summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:17px}
+.delivery-summary-item{background:#382D3D;border:1px solid #514454;border-radius:9px;padding:12px;min-width:0}
+.delivery-summary-item span{display:block;color:#B8AAB9;font-size:10px;text-transform:uppercase;font-weight:800}
+.delivery-summary-item strong{display:block;color:#E9E0E8;font-size:13px;margin-top:5px;overflow-wrap:anywhere}
+.delivery-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:17px}
+.delivery-readonly{padding:13px;background:#382D3D;border:1px solid #514454;border-radius:9px;color:#B8AAB9;font-size:12px;line-height:1.7}
+
+/* ADMINISTRATORS */
+.admin-management{display:grid;grid-template-columns:1fr auto 1.4fr;align-items:center;gap:20px;margin-top:22px}
+.admin-count-card{display:flex;align-items:center;gap:14px;background:#403342;border:1px solid #594A5D;border-radius:11px;padding:15px 18px;white-space:nowrap}
+.admin-count-card strong{font-size:29px;color:#E5C58E;font-variant-numeric:tabular-nums}
+.admin-count-card span{color:#B8AAB9;font-size:12px}
+.admin-form{display:flex;gap:10px}
+.admin-form input{flex:1;min-width:0}
+.admin-list-wrap{margin-top:20px;border:1px solid #514454;border-radius:11px;overflow-x:auto}
+.admin-table{min-width:750px}
+.admin-table th{padding:15px}
+.admin-table td{padding:15px}
+.admin-email{font-weight:700;color:#E9E0E8;overflow-wrap:anywhere}
+.admin-date{color:#B8AAB9;white-space:nowrap}
+.admin-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.admin-actions button{font-size:12px;padding:9px 11px}
+.role-select{min-width:160px;padding:10px;font-size:13px}
+.owner-label{display:inline-flex;align-items:center;gap:6px;color:var(--gold);font-weight:800;font-size:12px}
+.permission-panel{margin-top:20px;padding:21px;background:#29212F;border:1px solid #594A5D;border-radius:11px}
+.permission-panel h3{font-family:'Instrument Serif',serif;font-size:27px;color:#E5C58E;font-weight:400;margin-bottom:5px}
+.permission-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px;margin:17px 0}
+.permission-option{display:flex;align-items:center;gap:11px;padding:13px;background:#382D3D;border:1px solid #514454;border-radius:9px;font-size:13px;color:#E2D7E2}
+.permission-option input{accent-color:#C5A46D;width:18px;height:18px;flex-shrink:0}
+.permission-actions{display:flex;gap:9px;flex-wrap:wrap}
+
+/* ACTIVITY LOGS */
+.activity-panels{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;align-items:start}
+.activity-space{min-width:0;background:#29212F;border:1px solid #514454;border-radius:13px;padding:17px}
+.activity-space-heading{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;padding-bottom:13px;border-bottom:1px solid #514454;margin-bottom:13px}
+.activity-space-heading h3{font-family:'Instrument Serif',serif;color:#E5C58E;font-size:25px;font-weight:400;line-height:1.2}
+.activity-space-heading p{color:#B8AAB9;font-size:11px;margin-top:5px;line-height:1.5}
+.activity-count{display:grid;place-items:center;min-width:34px;height:34px;padding:0 9px;border-radius:9px;background:#49394C;color:#E5C58E;font-size:13px;font-weight:800;font-variant-numeric:tabular-nums}
+.activity-search,.activity-filter{width:100%;min-width:0;padding:10px 12px;border:1px solid #594A5D;border-radius:8px;background:#261F2C;color:#E9E0E8;font-size:12px;margin-bottom:9px}
+.activity-search:focus,.activity-filter:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(197,164,109,.16)}
+.activity-list{display:flex;flex-direction:column;gap:9px;max-height:510px;overflow-y:auto;padding-right:4px;scrollbar-width:thin;scrollbar-color:#8C704C #302635}
+.activity-card{display:grid;grid-template-columns:36px minmax(0,1fr);align-items:start;gap:10px;padding:12px;background:#382D3D;border:1px solid #514454;border-radius:9px;transition:.2s}
+.activity-card:hover{border-color:#806B78;background:#403342}
+.activity-icon{width:35px;height:35px;display:grid;place-items:center;border-radius:9px;background:#49394C;color:#E5C58E;font-size:16px;font-weight:700}
+.activity-icon.added{background:var(--delivered-bg);color:var(--delivered-text);border:1px solid var(--delivered-border)}
+.activity-icon.updated{background:var(--processing-bg);color:var(--processing-text);border:1px solid var(--processing-border)}
+.activity-icon.removed{background:var(--cancelled-bg);color:var(--cancelled-text);border:1px solid var(--cancelled-border)}
+.activity-icon.order{background:var(--processing-bg);color:var(--processing-text);border:1px solid var(--processing-border)}
+.activity-icon.payment{background:var(--pending-bg);color:var(--pending-text);border:1px solid var(--pending-border)}
+.activity-main{min-width:0}
+.activity-topline{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:5px}
+.activity-action-badge{display:inline-flex;align-items:center;background:#49394C;color:#E5C58E;border:1px solid #66536D;padding:5px 8px;border-radius:20px;font-size:9px;font-weight:800;letter-spacing:.4px;text-transform:uppercase}
+.activity-action-badge.added{background:var(--delivered-bg);color:var(--delivered-text);border-color:var(--delivered-border)}
+.activity-action-badge.updated{background:var(--processing-bg);color:var(--processing-text);border-color:var(--processing-border)}
+.activity-action-badge.removed{background:var(--cancelled-bg);color:var(--cancelled-text);border-color:var(--cancelled-border)}
+.activity-action-badge.order{background:var(--processing-bg);color:var(--processing-text);border-color:var(--processing-border)}
+.activity-action-badge.payment{background:var(--pending-bg);color:var(--pending-text);border-color:var(--pending-border)}
+.activity-actor{font-size:11px;font-weight:800;color:#E9E0E8;overflow-wrap:anywhere;margin-bottom:4px}
+.activity-description{color:#B8AAB9;font-size:11px;line-height:1.7;overflow-wrap:anywhere}
+.activity-transition{display:inline-flex;align-items:center;flex-wrap:wrap;gap:6px;margin-top:7px}
+.activity-transition-arrow{color:#B8AAB9;font-weight:800;font-size:12px}
+.activity-record{display:inline-flex;align-items:center;gap:5px;margin-top:7px;padding:4px 7px;border:1px solid #514454;background:#302635;border-radius:5px;color:#B8AAB9;font-size:9px;font-weight:700;overflow-wrap:anywhere;max-width:100%}
+.activity-record strong{color:#E5C58E}
+.activity-time{display:flex;flex-wrap:wrap;align-items:center;gap:7px;margin-top:7px;color:#B8AAB9;font-size:10px}
+.activity-time strong{color:#E5C58E;font-size:10px;font-weight:800}
+.activity-panel-footer{display:flex;justify-content:space-between;align-items:center;gap:8px;padding-top:12px;margin-top:12px;border-top:1px solid #514454;color:#B8AAB9;font-size:10px}
+.activity-panel-footer strong{color:#E5C58E}
+.activity-empty{text-align:center;padding:30px 12px;color:#B8AAB9;font-size:12px;line-height:1.7}
+.activity-empty strong{display:block;font-family:'Instrument Serif',serif;font-size:23px;font-weight:400;color:#E5C58E;margin-bottom:5px}
+
+/* MESSAGES */
+.hidden{display:none!important}
+.message{padding:13px 15px;margin:13px 0;border-radius:9px;font-size:13px;line-height:1.7;display:none}
+.message.success{display:block;background:#2D4439;color:#A5D5B6;border:1px solid #496B55}
+.message.error{display:block;background:#4B3035;color:#E7A5A5;border:1px solid #74464C}
+.empty-state,.loading{text-align:center;padding:38px 16px;color:#B8AAB9;font-size:13px;line-height:1.8}
+.empty-state strong{display:block;color:#E5C58E;font-family:'Instrument Serif',serif;font-size:27px;font-weight:400;margin-bottom:6px}
+.footer{text-align:center;padding:24px 10px;color:#AFA1B2;font-size:10px;letter-spacing:2px}
+.footer span{color:var(--gold)}
+
+/* ADMIN MODAL */
+.modal-backdrop{position:fixed;inset:0;background:rgba(10,7,13,.76);backdrop-filter:blur(5px);z-index:100;display:none;align-items:center;justify-content:center;padding:24px}
+.modal-backdrop.open{display:flex}
+.admin-modal{width:min(980px,100%);max-height:min(90vh,900px);background:#302635;border:1px solid #756477;border-radius:18px;box-shadow:0 25px 80px rgba(0,0,0,.5);display:flex;flex-direction:column;overflow:hidden}
+.admin-modal-header{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 23px;border-bottom:1px solid #514454;background:#29212F;flex-shrink:0}
+.admin-modal-header h2{font-family:'Instrument Serif',serif;font-size:29px;font-weight:400;color:#F2E8F0}
+.modal-close{width:40px;height:40px;border:1px solid #68566C;border-radius:10px;background:#403342;color:#F0E6EF;font-size:24px;line-height:1}
+.modal-close:hover{background:#59445D;border-color:var(--gold)}
+.admin-modal-body{padding:22px;overflow:auto;overscroll-behavior:contain}
+.admin-modal-body .order-details{padding:0;border:0}
+.admin-modal-body .delivery-form-panel{margin:0;border:0;background:transparent;padding:0}
+body.modal-open{overflow:hidden}
+.mobile-menu-toggle,.mobile-nav-scrim{display:none}
+@media(max-width:850px){
+ .mobile-menu-toggle{display:grid;place-items:center;position:fixed;right:16px;top:15px;width:48px;height:48px;border-radius:12px;border:1px solid #806B78;background:#302635;color:#E9D6B4;font-size:25px;z-index:91;box-shadow:0 8px 25px rgba(0,0,0,.35)}
+ .mobile-nav-scrim{display:block;position:fixed;inset:0;background:rgba(8,5,10,.65);z-index:89;opacity:0;visibility:hidden;transition:.25s}
+ .mobile-nav-scrim.open{opacity:1;visibility:visible}
+ .sidebar{position:fixed;inset:0 0 0 auto;width:min(330px,86vw);height:100dvh;padding:27px 21px 22px;transform:translateX(105%);transition:transform .28s ease;z-index:90;overflow-y:auto;box-shadow:-12px 0 35px rgba(0,0,0,.35);border-left:1px solid #493B4E;border-right:0}
+ .sidebar.mobile-open{transform:translateX(0)}
+ .sidebar nav{display:flex;flex-direction:column;gap:5px;overflow:visible;padding:0}
+ .portal-label,.sidebar-label{display:flex}
+ .sidebar-label{display:block}
+ .nav-link{white-space:normal;margin:0;padding:13px 14px;flex-shrink:0}
+ .sidebar-bottom{margin-top:auto;padding-top:20px;display:block;border-top:1px solid #493B4E}
+ .profile-mini{margin-bottom:17px}
+ .logout-btn{width:100%}
+ .main{margin-left:0;padding:78px 18px 22px}
+ .admin-modal{max-height:calc(100dvh - 24px);height:calc(100dvh - 24px);width:100%;border-radius:15px}
+ .modal-backdrop{padding:12px}
+ .admin-modal-body{padding:15px}
+}
+@media(min-width:851px){.mobile-menu-toggle,.mobile-nav-scrim{display:none!important}}
+
+
+/* ADMIN PERFORMANCE */
+.performance-note{padding:14px 17px;border:1px solid #66536A;background:#3A3040;border-radius:12px;color:#D8C8D8;margin:0 0 20px;font-size:13px}.performance-note.warning{border-color:#8C7047;background:#453927;color:#F0D8A8}.performance-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:22px}.performance-kpi{background:#302635;border:1px solid #514454;border-radius:14px;padding:19px}.performance-kpi span{display:block;color:#B8AAB9;font-size:12px}.performance-kpi strong{display:block;font-size:30px;color:#E9D6B4;margin-top:7px}.performance-table-wrap{overflow:auto;border:1px solid #514454;border-radius:12px}.performance-table{width:100%;border-collapse:collapse;min-width:700px}.performance-table th,.performance-table td{padding:13px 14px;text-align:left;border-bottom:1px solid #514454;font-size:13px}.performance-table th{color:#C5A46D;font-size:10px;letter-spacing:1px;text-transform:uppercase;background:#29212F}.performance-link{border:0;background:transparent;color:#E9D6B4;font-weight:800;text-decoration:underline;text-underline-offset:3px;padding:3px}.performance-pill{display:inline-flex;border-radius:30px;padding:5px 9px;font-size:11px;font-weight:800;background:#493A29;color:#E7C47D}.performance-pill.good{background:#2D4439;color:#A5D5B6}.performance-pill.late{background:#4B3035;color:#E7A5A5}.performance-detail-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:14px 0 20px}.performance-detail-card{background:#29212F;border:1px solid #514454;border-radius:12px;padding:14px}.performance-detail-card span{display:block;color:#B8AAB9;font-size:11px}.performance-detail-card strong{display:block;color:#F2E8F0;font-size:19px;margin-top:4px}.performance-modal-actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:14px}.performance-modal-actions select{min-width:220px;padding:10px;border-radius:8px;background:#29212F;color:#F2E8F0;border:1px solid #68566C}@media(max-width:800px){.performance-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.performance-detail-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:480px){.performance-kpi{padding:13px}.performance-kpi strong{font-size:23px}.performance-detail-grid{grid-template-columns:1fr 1fr}}
+
+/* RESPONSIVE */
+@media(max-width:1450px){
+    .main{padding:32px 25px}
+    .stats{grid-template-columns:repeat(4,minmax(140px,1fr))}
+    .delivery-stats{grid-template-columns:repeat(3,minmax(125px,1fr))}
+}
+@media(max-width:1050px){
+    .sidebar{width:230px}
+    .main{margin-left:230px}
+    .admin-management{grid-template-columns:1fr 1fr}
+    .admin-form{grid-column:1/-1}
+    .activity-panels{grid-template-columns:1fr}
+}
+@media(max-width:850px){
+    .brand{font-size:36px}
+    .brand-sub{margin-bottom:30px}
+    .main{margin-left:0;padding:78px 18px 22px}
+}
+@media(max-width:650px){
+    .topbar{align-items:flex-start;flex-direction:column}
+    .topbar-right{width:100%;justify-content:space-between;flex-wrap:wrap}
+    .welcome-title{font-size:40px}
+    .hero-panel{padding:23px}
+    .hero-title{font-size:30px}
+    .hero-date{display:none}
+    .stats{grid-template-columns:repeat(7,160px);overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:11px;margin-right:-18px;padding-right:18px}
+    .stat-card{scroll-snap-align:start}
+    .section{padding:18px}
+    .section-heading{align-items:flex-start;flex-direction:column}
+    .details-grid{grid-template-columns:1fr}
+    .controls{grid-template-columns:1fr}
+    .admin-management{grid-template-columns:1fr}
+    .admin-form{grid-column:auto;flex-direction:column}
+    .filters{flex-direction:column}
+    .filters input,.filters select{width:100%;min-width:0}
+    .details-heading{align-items:flex-start;flex-direction:column}
+    .permission-grid{grid-template-columns:1fr}
+    .activity-space{padding:13px}
+    .activity-list{max-height:430px}
+    .activity-panels{gap:14px}
+    .activity-space-heading h3{font-size:23px}
+    .delivery-stats{grid-template-columns:repeat(5,145px);overflow-x:auto;padding-bottom:8px}
+    .delivery-form{grid-template-columns:1fr}
+    .delivery-field.full{grid-column:auto}
+    .delivery-order-summary{grid-template-columns:1fr}
+    .delivery-form-heading{flex-direction:column}
+}
+@media(max-width:390px){
+    .main{padding:20px 12px}
+    .stats{margin-right:-12px;padding-right:12px}
+    .control-row{flex-direction:column}
+    .control-row button{width:100%}
+    .section{padding:14px}
+    .sidebar{padding:15px}
+}
+
+/* MOBILE ORDER DETAILS: compact, full-width, and easy to scan */
+@media(max-width:650px){
+    .orders-table{min-width:0;width:100%;table-layout:fixed}
+    .orders-table th,.orders-table td{padding:9px 6px;font-size:10px;white-space:normal;overflow-wrap:anywhere}
+    .orders-table th{font-size:9px;letter-spacing:.2px}
+    .orders-table .customer-name,.orders-table .customer-email,.orders-table .order-ref,.orders-table .order-date-cell,.orders-table .amount-cell{white-space:normal;overflow-wrap:anywhere;font-size:10px}
+    .orders-table .details-btn{width:30px;height:30px;font-size:16px}
+    .orders-table .cancelled-delete-btn{padding:7px 6px;font-size:9px;white-space:normal}
+    .details-cell{width:100%;min-width:0;padding:0!important}
+    .order-details{width:100%;min-width:0;padding:13px;border-top:1px solid #514454}
+    .details-heading{flex-direction:row;align-items:center;gap:8px;margin-bottom:13px}
+    .details-heading h3{font-size:24px}
+    .details-heading .badge{font-size:9px;padding:5px 8px}
+    .order-details .eyebrow{font-size:9px;letter-spacing:1.2px;margin-bottom:4px}
+    .details-grid{grid-template-columns:minmax(0,1fr);gap:9px;margin-bottom:14px}
+    .detail-box{padding:11px 12px;border-radius:9px}
+    .info-label{font-size:9px;letter-spacing:.7px;margin-bottom:5px}
+    .info-value{font-size:12px;line-height:1.6;overflow-wrap:anywhere}
+    .items-title{font-size:22px;margin:13px 0 6px}
+    .item-row{gap:9px;padding:10px 0;font-size:12px;line-height:1.5}
+    .item-row>div{min-width:0;overflow-wrap:anywhere}
+    .item-row>strong{flex-shrink:0;text-align:right}
+    .small-note{font-size:10px;line-height:1.55}
+    .controls{grid-template-columns:minmax(0,1fr);gap:10px;margin-top:14px;padding-top:13px}
+    .control-group{padding:12px}
+    .control-group label{font-size:9px;margin-bottom:8px}
+    .control-row{display:flex;flex-direction:column;gap:8px}
+    .control-row select,.control-row button{width:100%;min-width:0;min-height:42px;font-size:12px}
+    .status-guidance{font-size:10px;line-height:1.55}
+    .table-wrap{overflow-x:auto}
+}
+
+
+/* SHARED TEAM DISPATCH */
+.dispatch-summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px;margin:20px 0}
+.dispatch-stat{background:#29212F;border:1px solid #514454;border-radius:11px;padding:16px;min-width:0}
+.dispatch-stat span{display:block;color:#B8AAB9;font-size:10px;font-weight:800;letter-spacing:.7px;text-transform:uppercase}
+.dispatch-stat strong{display:block;color:#E5C58E;font-size:26px;margin-top:7px;font-variant-numeric:tabular-nums}
+.dispatch-table{width:100%;border-collapse:collapse;min-width:850px;text-align:left}
+.dispatch-table th{background:#403342;color:#E5D3B5;font-size:11px;padding:14px;text-transform:uppercase;letter-spacing:.6px;white-space:nowrap}
+.dispatch-table td{padding:14px;border-top:1px solid #493C4D;font-size:13px;color:#DCD1DC;vertical-align:middle}
+.dispatch-table tr:hover{background:#3A2E40}
+.dispatch-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.dispatch-actions select{max-width:190px;min-height:38px;border:1px solid #594A5D;background:#261F2C;padding:8px;border-radius:8px;color:#E9E0E8}
+.dispatch-time{font-weight:800;color:#E5C58E;font-variant-numeric:tabular-nums;white-space:nowrap}
+.dispatch-overdue{color:#E7A5A5}.dispatch-safe{color:#A5D5B6}
+.dispatch-help{font-size:12px;color:#B8AAB9;line-height:1.7;margin-top:12px}
+.dispatch-message{margin:12px 0}
+@media(max-width:650px){.dispatch-summary{grid-template-columns:1fr}.dispatch-actions{align-items:stretch;flex-direction:column}.dispatch-actions select,.dispatch-actions button{max-width:none;width:100%}}
+
+</style>
+</head>
+
+<body>
+<button class="mobile-menu-toggle" id="mobileMenuToggle" type="button" aria-label="Open navigation" aria-expanded="false">☰</button>
+<div class="mobile-nav-scrim" id="mobileNavScrim"></div>
+<aside class="sidebar" id="adminSidebar">
+    <div class="brand">Amoire</div>
+    <div class="brand-sub">ELEGANCE IN EVERY DETAIL</div>
+    <div class="portal-label"><span class="portal-dot"></span> ADMIN PORTAL</div>
+    <div class="sidebar-label">MANAGEMENT</div>
+
+    <nav>
+        <a href="#overview" class="nav-link active"><span class="nav-icon">⌂</span> Dashboard</a>
+        <a href="#orders" class="nav-link"><span class="nav-icon">▤</span> Customer Orders</a>
+        <a href="#cancelledOrdersView" class="nav-link"><span class="nav-icon">×</span> Cancelled Orders</a>
+        <a href="#deliveries" class="nav-link hidden" id="deliveryNav"><span class="nav-icon">➜</span> Delivery Management</a>
+        <a href="#administrators" class="nav-link hidden" id="adminNav"><span class="nav-icon">♙</span> Administrators</a>
+        <a href="#activityLogs" class="nav-link hidden" id="activityNav"><span class="nav-icon">◷</span> Activity Logs</a>
+        <a href="#dispatch" class="nav-link" id="dispatchNav"><span class="nav-icon">➜</span> My Dispatch</a>
+        <a href="#adminPerformance" class="nav-link hidden" id="performanceNav"><span class="nav-icon">♛</span> Admin Performance</a>
+    </nav>
+
+    <div class="sidebar-bottom">
+        <div class="profile-mini">
+            <div class="avatar" id="sidebarAvatar">A</div>
+            <div class="profile-info">
+                <strong id="sidebarAdminName">Administrator</strong>
+                <span id="sidebarRole">Administrator</span>
+            </div>
+        </div>
+        <button class="logout-btn" id="logoutBtn">Sign Out</button>
+    </div>
+</aside>
+
+<main class="main">
+
+<div class="dashboard-view active-view" id="overview">
+<header class="topbar">
+    <div>
+        <div class="eyebrow">AMOIRE LUXURY · ADMINISTRATION</div>
+        <h1 class="welcome-title">Welcome back, <em id="welcomeName">Administrator.</em></h1>
+        <p class="welcome-description">Manage your store, customer orders and daily operations.</p>
+    </div>
+    <div class="topbar-right">
+        <div class="portal-pill"><span></span> ADMIN PORTAL</div>
+        <div class="date-display" id="lastUpdated">Loading dashboard...</div>
+    </div>
+</header>
+
+<section class="hero-panel">
+    <div class="hero-panel-content">
+        <div class="hero-kicker">YOUR STORE AT A GLANCE</div>
+        <h2 class="hero-title">Elegance in every detail.</h2>
+        <p class="hero-description">Welcome to your Amoire Luxury management space. Monitor customer orders, payments and store activity from one organised dashboard.</p>
+        <div class="hero-bottom">
+            <div class="hero-admin">
+                <div class="avatar" id="heroAvatar">A</div>
+                <div>
+                    <strong id="heroAdminName">Administrator</strong>
+                    <span id="heroRole">Store Administrator</span>
+                </div>
+            </div>
+            <div class="hero-date" id="currentDate"></div>
+        </div>
+    </div>
+</section>
+
+<div class="stats-heading">
+    <div class="eyebrow">BUSINESS OVERVIEW</div>
+    <h2 class="section-title">Store at a glance</h2>
+    <p class="section-subtitle">Your key business figures, all in one place.</p>
+</div>
+
+<section class="stats">
+    <div class="stat-card"><div class="stat-top"><p>Total Orders</p><span class="stat-icon">▤</span></div><h2 id="totalOrders">—</h2><div class="stat-note">All customer orders</div></div>
+    <div class="stat-card"><div class="stat-top"><p>Pending</p><span class="stat-icon">◷</span></div><h2 id="pendingOrders">—</h2><div class="stat-note">Awaiting verification</div></div>
+    <div class="stat-card"><div class="stat-top"><p>Processing</p><span class="stat-icon">↗</span></div><h2 id="processingOrders">—</h2><div class="stat-note">Being prepared</div></div>
+    <div class="stat-card"><div class="stat-top"><p>Shipped</p><span class="stat-icon">➜</span></div><h2 id="shippedOrders">—</h2><div class="stat-note">Dispatched orders</div></div>
+    <div class="stat-card"><div class="stat-top"><p>Delivered</p><span class="stat-icon">✓</span></div><h2 id="deliveredOrders">—</h2><div class="stat-note">Completed orders</div></div>
+    <div class="stat-card"><div class="stat-top"><p>Cancelled</p><span class="stat-icon">×</span></div><h2 id="cancelledOrders">—</h2><div class="stat-note">Cancelled orders</div></div>
+    <div class="stat-card sales" id="salesStatCard"><div class="stat-top"><p>Confirmed Sales</p><span class="stat-icon">₦</span></div><h2 id="totalSales">—</h2><div class="stat-note">Paid, non-cancelled orders</div></div>
+</section>
+</div>
+
+<!-- CUSTOMER ORDERS -->
+<section class="section dashboard-view" id="orders">
+    <div class="section-heading">
+        <div>
+            <div class="eyebrow">CUSTOMER MANAGEMENT</div>
+            <h2 class="section-title">Customer Orders</h2>
+            <p class="section-subtitle">Select an order to view its details and manage its progress.</p>
+        </div>
+        <button class="refresh-btn" id="refreshBtn">↻ &nbsp; Refresh Orders</button>
+    </div>
+    <div class="filters">
+        <input type="search" id="searchOrders" placeholder="Search customer, email or order reference...">
+        <select id="statusFilter">
+            <option value="all">All Active Order Statuses</option>
+            <option value="pending">Pending</option>
+            <option value="processing">Processing</option>
+            <option value="shipped">Shipped</option>
+            <option value="delivered">Delivered</option>
+        </select>
+    </div>
+    <div id="orderMessage" class="message" role="status" aria-live="polite"></div>
+    <div id="ordersContainer" class="loading">Loading customer orders...</div>
+</section>
+
+<!-- CANCELLED ORDERS -->
+<section class="section dashboard-view" id="cancelledOrdersView">
+    <div class="section-heading">
+        <div>
+            <div class="eyebrow">ORDER ARCHIVE</div>
+            <h2 class="section-title">Cancelled Orders</h2>
+            <p class="section-subtitle">Cancelled orders are kept here separately from active customer orders.</p>
+        </div>
+        <button class="refresh-btn" id="refreshCancelledBtn">↻ &nbsp; Refresh Cancelled Orders</button>
+    </div>
+    <div class="filters">
+        <input type="search" id="searchCancelledOrders" placeholder="Search cancelled order reference or customer...">
+    </div>
+    <div id="cancelledOrdersMessage" class="message" role="status" aria-live="polite"></div>
+    <div id="cancelledOrdersContainer" class="loading">Loading cancelled orders...</div>
+    <p class="cancelled-order-note">Only the Owner can permanently delete cancelled orders. Deletion also removes the associated order items and delivery record and cannot be undone.</p>
+</section>
+
+<!-- DELIVERY MANAGEMENT -->
+<section class="section dashboard-view hidden" id="deliveries">
+    <div class="section-heading">
+        <div>
+            <div class="eyebrow">FULFILMENT AND LOGISTICS</div>
+            <h2 class="section-title">Delivery Management</h2>
+            <p class="section-subtitle">Assign delivery providers, record tracking references and monitor customer deliveries.</p>
+        </div>
+        <button class="refresh-btn" id="refreshDeliveriesBtn">↻ &nbsp; Refresh Deliveries</button>
+    </div>
+    <div class="delivery-stats">
+        <div class="delivery-stat"><span>Pending</span><strong id="deliveryPendingCount">0</strong><small>Awaiting assignment</small></div>
+        <div class="delivery-stat"><span>Ready for Dispatch</span><strong id="deliveryReadyCount">0</strong><small>Prepared for collection</small></div>
+        <div class="delivery-stat"><span>Dispatched / In Transit</span><strong id="deliveryTransitCount">0</strong><small>On the way</small></div>
+        <div class="delivery-stat"><span>Delivered</span><strong id="deliveryDeliveredCount">0</strong><small>Successfully completed</small></div>
+        <div class="delivery-stat"><span>Failed / Returned</span><strong id="deliveryProblemCount">0</strong><small>Requires attention</small></div>
+    </div>
+    <div class="filters">
+        <input type="search" id="searchDeliveries" placeholder="Search order reference, customer, provider or tracking...">
+        <select id="deliveryStatusFilter">
+            <option value="all">All Delivery Statuses</option>
+            <option value="not_configured">Not Yet Configured</option>
+            <option value="pending">Pending</option>
+            <option value="ready_for_dispatch">Ready for Dispatch</option>
+            <option value="dispatched">Dispatched</option>
+            <option value="in_transit">In Transit</option>
+            <option value="delivered">Delivered</option>
+            <option value="failed">Failed</option>
+            <option value="returned">Returned</option>
+        </select>
+    </div>
+    <div id="deliveryMessage" class="message" role="status" aria-live="polite"></div>
+    <div id="deliveriesContainer" class="loading">Loading delivery records...</div>
+
+    <div class="delivery-form-panel hidden" id="deliveryEditor">
+        <div class="delivery-form-heading">
+            <div>
+                <div class="eyebrow">DELIVERY RECORD</div>
+                <h3>Update Delivery Information</h3>
+                <p class="section-subtitle" id="deliveryEditorReference">Select an order to manage its delivery.</p>
+            </div>
+            <button class="secondary-btn" id="closeDeliveryEditorBtn">Close</button>
+        </div>
+        <div class="delivery-order-summary">
+            <div class="delivery-summary-item"><span>Customer</span><strong id="deliveryCustomerName">—</strong></div>
+            <div class="delivery-summary-item"><span>Order Total</span><strong id="deliveryOrderTotal">—</strong></div>
+            <div class="delivery-summary-item"><span>Order Date</span><strong id="deliveryOrderDate">—</strong></div>
+        </div>
+        <div class="delivery-readonly hidden" id="deliveryReadOnlyNotice">You have permission to view delivery records, but you cannot edit or save delivery information.</div>
+        <div class="delivery-form" id="deliveryEditFields">
+            <div class="delivery-field"><label for="deliveryProvider">Delivery Provider / Rider</label><input type="text" id="deliveryProvider" maxlength="150" placeholder="Enter delivery company or rider name"></div>
+            <div class="delivery-field"><label for="deliveryTracking">Tracking Reference</label><input type="text" id="deliveryTracking" maxlength="150" placeholder="Enter tracking number or reference"></div>
+            <div class="delivery-field full"><label for="deliveryStatus">Delivery Status</label><select id="deliveryStatus"><option value="pending">Pending</option><option value="ready_for_dispatch">Ready for Dispatch</option><option value="dispatched">Dispatched</option><option value="in_transit">In Transit</option><option value="delivered">Delivered</option><option value="failed">Failed</option><option value="returned">Returned</option></select></div>
+            <div class="delivery-field full"><label for="deliveryNotes">Delivery Notes</label><textarea id="deliveryNotes" maxlength="2000" placeholder="Add delivery instructions, dispatch notes or relevant updates..."></textarea></div>
+        </div>
+        <div class="delivery-actions" id="deliveryEditorActions">
+            <button class="primary-btn" id="saveDeliveryBtn">Save Delivery Information</button>
+            <button class="secondary-btn" id="cancelDeliveryEditBtn">Cancel</button>
+        </div>
+    </div>
+</section>
+
+<!-- ADMINISTRATORS -->
+<section class="section dashboard-view hidden" id="administrators">
+    <div class="eyebrow">ACCESS MANAGEMENT</div>
+    <h2 class="section-title">Administrator Management</h2>
+    <p class="section-subtitle">Add administrators, assign roles, customise permissions and revoke access. Only the Owner can manage administrator accounts.</p>
+    <div class="admin-management">
+        <div class="admin-count-card"><strong id="adminCount">—</strong><span>Registered administrators</span></div>
+        <div></div>
+        <div class="admin-form"><input type="email" id="newAdminEmail" placeholder="Enter verified account email"><button class="primary-btn" id="addAdminBtn">+ Add Administrator</button></div>
+    </div>
+    <div id="adminMessage" class="message" role="status" aria-live="polite"></div>
+    <div class="section-heading" style="margin-top:27px;margin-bottom:13px">
+        <div><h3 class="section-title" style="font-size:27px">Registered Administrators</h3><p class="section-subtitle">Review and manage access for each account.</p></div>
+        <button class="secondary-btn" id="refreshAdminsBtn">↻ Refresh List</button>
+    </div>
+    <div id="adminList" class="loading">Loading administrators...</div>
+    <div class="permission-panel hidden" id="permissionPanel">
+        <h3>Edit Administrator Access</h3>
+        <p class="section-subtitle" id="editingAdminEmail"></p>
+        <div style="margin-top:17px">
+            <label class="info-label" for="editAdminRole">Administrator Role</label>
+            <select id="editAdminRole" class="role-select" style="width:100%;max-width:350px">
+                <option value="super_admin">Super Admin</option>
+                <option value="order_manager">Order Manager</option>
+                <option value="payment_manager">Payment Manager</option>
+                <option value="viewer">Viewer</option>
+                <option value="custom">Custom Permissions</option>
+            </select>
+        </div>
+        <div id="customPermissionArea" class="hidden">
+            <p class="small-note" style="margin-top:15px">Select the permissions this administrator should receive.</p>
+            <div class="permission-grid">
+                <label class="permission-option"><input type="checkbox" data-permission="orders.view"> View customer orders</label>
+                <label class="permission-option"><input type="checkbox" data-permission="orders.update"> Update order status</label>
+                <label class="permission-option"><input type="checkbox" data-permission="customers.view"> View customer information</label>
+                <label class="permission-option"><input type="checkbox" data-permission="payments.view"> View payment records</label>
+                <label class="permission-option"><input type="checkbox" data-permission="payments.update"> Update payment status</label>
+                <label class="permission-option"><input type="checkbox" data-permission="delivery.view"> View delivery records</label>
+            </div>
+        </div>
+        <div class="permission-actions"><button class="primary-btn" id="saveAdminPermissionsBtn">Save Changes</button><button class="secondary-btn" id="cancelAdminEditBtn">Cancel</button></div>
+    </div>
+</section>
+
+<!-- ACTIVITY LOGS -->
+<section class="section dashboard-view hidden" id="activityLogs">
+    <div class="section-heading">
+        <div><div class="eyebrow">SECURITY AND ACCOUNTABILITY</div><h2 class="section-title">Activity Logs</h2><p class="section-subtitle">Monitor administrator actions and store operations independently.</p></div>
+        <button class="refresh-btn" id="refreshActivityBtn">↻ &nbsp; Refresh All Logs</button>
+    </div>
+    <div id="activityMessage" class="message" role="status" aria-live="polite"></div>
+    <div class="activity-panels">
+        <div class="activity-space">
+            <div class="activity-space-heading"><div><h3>Administrator Activities</h3><p>Account additions, permission changes and access removals.</p></div><div class="activity-count" id="adminActivityCount">0</div></div>
+            <input type="search" id="searchAdminActivity" class="activity-search" placeholder="Search administrator activities...">
+            <select id="adminActivityFilter" class="activity-filter">
+                <option value="all">All Administrator Activities</option><option value="administrator_added">Administrator Added</option><option value="administrator_updated">Permissions Updated</option><option value="administrator_removed">Administrator Removed</option>
+            </select>
+            <div id="adminActivityList" class="activity-list"><div class="loading">Loading administrator activities...</div></div>
+            <div class="activity-panel-footer"><span>Administrator records</span><strong id="adminActivityFooterCount">0 records</strong></div>
+        </div>
+        <div class="activity-space">
+            <div class="activity-space-heading"><div><h3>Store Activities</h3><p>Order progress and payment status changes.</p></div><div class="activity-count" id="storeActivityCount">0</div></div>
+            <input type="search" id="searchStoreActivity" class="activity-search" placeholder="Search store activities...">
+            <select id="storeActivityFilter" class="activity-filter">
+                <option value="all">All Store Activities</option><option value="order_status_changed">Order Status Changes</option><option value="payment_status_changed">Payment Status Changes</option>
+            </select>
+            <div id="storeActivityList" class="activity-list"><div class="loading">Loading store activities...</div></div>
+            <div class="activity-panel-footer"><span>Store records</span><strong id="storeActivityFooterCount">0 records</strong></div>
+        </div>
+    </div>
+</section>
+
+<section class="dashboard-view hidden" id="adminPerformance"><header class="topbar"><div><div class="eyebrow">OWNER & SUPER ADMIN · RESTRICTED</div><h1 class="welcome-title">Administrator <em>Performance.</em></h1><p class="welcome-description">Monitor dispatch deadlines, workload and individual administrator performance.</p></div><button class="refresh-btn" id="refreshPerformanceBtn">↻ Refresh Performance</button></header><div class="performance-note" id="performanceNotice">Loading secure performance records…</div><div class="performance-kpis" id="performanceKpis"></div><section class="section"><div class="section-heading"><div><div class="eyebrow">DISPATCH MONITOR</div><h2 class="section-title">Orders awaiting dispatch</h2><p class="section-subtitle">3-business-day target; 5-business-day maximum, starting from confirmed payment.</p></div></div><div id="performanceOrders" class="loading">Loading orders…</div></section><section class="section"><div class="section-heading"><div><div class="eyebrow">TEAM OVERVIEW</div><h2 class="section-title">Administrator performance</h2><p class="section-subtitle">Select an administrator to open their individual performance record.</p></div></div><div id="performanceAdmins" class="loading">Loading administrators…</div></section></section>
+
+
+<!-- SHARED TEAM DISPATCH -->
+<section class="section dashboard-view" id="dispatch">
+    <div class="section-heading">
+        <div>
+            <div class="eyebrow">TEAM FULFILMENT</div>
+            <h2 class="section-title">My Dispatch</h2>
+            <p class="section-subtitle">Claim available paid orders, manage your assigned dispatches and meet the 3-business-day target.</p>
+        </div>
+        <button class="refresh-btn" id="refreshDispatchBtn">↻ &nbsp; Refresh Dispatch</button>
+    </div>
+    <div id="dispatchMessage" class="message dispatch-message" role="status" aria-live="polite"></div>
+    <div class="dispatch-summary">
+        <div class="dispatch-stat"><span>Available to claim</span><strong id="dispatchAvailableCount">—</strong></div>
+        <div class="dispatch-stat"><span>Assigned to me</span><strong id="dispatchMineCount">—</strong></div>
+        <div class="dispatch-stat"><span>Past 3-day target</span><strong id="dispatchTargetCount">—</strong></div>
+    </div>
+    <div class="table-wrap">
+        <table class="dispatch-table">
+            <thead><tr><th>Order</th><th>Customer</th><th>Payment confirmed</th><th>Assigned to</th><th>Dispatch timer</th><th>Action</th></tr></thead>
+            <tbody id="dispatchOrdersBody"><tr><td colspan="6"><div class="loading">Loading dispatch orders...</div></td></tr></tbody>
+        </table>
+    </div>
+    <p class="dispatch-help">The timer starts from the original payment confirmation time. Weekends are excluded. Day 3 is the target; day 5 is the maximum. Claiming or reassignment does not restart the timer. Mark an order dispatched only after it has physically left for delivery.</p>
+</section>
+
+<footer class="footer">AMOIRE LUXURY <span>·</span> ELEGANCE IN EVERY DETAIL</footer>
+</main>
+
+<div class="modal-backdrop" id="adminModal" aria-hidden="true">
+  <section class="admin-modal" role="dialog" aria-modal="true" aria-labelledby="adminModalTitle">
+    <header class="admin-modal-header"><h2 id="adminModalTitle">Record details</h2><button type="button" class="modal-close" id="adminModalClose" aria-label="Close dialog">×</button></header>
+    <div class="admin-modal-body" id="adminModalBody"></div>
+  </section>
+</div>
+
+<script>
+const SUPABASE_URL = "https://dnaonlfkleawalmxjmjk.supabase.co";
+const SUPABASE_ANON_KEY = "sb_publishable_M2dTUO1VVp7to3b2Jdat_Q_aKSYAFoQ";
+const OWNER_ID = "f8ab3bbd-1850-4b4d-82dd-3b86e1067881";
+
+const supabaseClient = window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
+
+let currentOrders = [];
+let currentAdmin = null;
+let currentProfile = null;
+let currentPermissions = {};
+let administrators = [];
+let activityLogs = [];
+let deliveryRecords = [];
+let editingAdminId = null;
+let editingDeliveryOrderId = null;
+let dispatchOrders = [];
+let dispatchTeamMembers = [];
+let dispatchTimerInterval = null;
+
+const VALID_STATUSES = ["pending","processing","shipped","delivered","cancelled"];
+const DELIVERY_STATUSES = ["pending","ready_for_dispatch","dispatched","in_transit","delivered","failed","returned"];
+
+const ROLE_NAMES = {
+    owner:"Owner",super_admin:"Super Admin",order_manager:"Order Manager",
+    payment_manager:"Payment Manager",viewer:"Viewer",custom:"Custom"
+};
+
+const ACTION_NAMES = {
+    administrator_added:"Administrator Added",
+    administrator_updated:"Administrator Permissions Updated",
+    administrator_removed:"Administrator Removed",
+    order_status_changed:"Order Status Changed",
+    payment_status_changed:"Payment Status Changed"
+};
+
+/* SHARED MODAL AND MOBILE NAVIGATION */
+const adminModal = document.getElementById("adminModal");
+const adminModalBody = document.getElementById("adminModalBody");
+const deliveryEditorHome = document.createElement("div");
+deliveryEditorHome.id = "deliveryEditorHome";
+const deliveryEditorElement = document.getElementById("deliveryEditor");
+deliveryEditorElement.parentNode.insertBefore(deliveryEditorHome,deliveryEditorElement);
+const permissionPanelElement = document.getElementById("permissionPanel");
+const permissionPanelHome = document.createElement("div");
+permissionPanelHome.id = "permissionPanelHome";
+permissionPanelElement.parentNode.insertBefore(permissionPanelHome,permissionPanelElement);
+
+function openAdminModal(title,content){
+    document.getElementById("adminModalTitle").textContent = title;
+    if(content instanceof Node){adminModalBody.replaceChildren(content);}else{adminModalBody.innerHTML = content;}
+    adminModal.classList.add("open");
+    adminModal.setAttribute("aria-hidden","false");
+    document.body.classList.add("modal-open");
+    document.getElementById("adminModalClose").focus();
+}
+function closeAdminModal(){
+    adminModal.classList.remove("open");
+    adminModal.setAttribute("aria-hidden","true");
+    document.body.classList.remove("modal-open");
+    if(deliveryEditorElement.parentElement===adminModalBody){
+        deliveryEditorElement.classList.add("hidden");
+        deliveryEditorHome.after(deliveryEditorElement);
+        editingDeliveryOrderId=null;
+    }
+    if(permissionPanelElement.parentElement===adminModalBody){
+        permissionPanelElement.classList.add("hidden");
+        permissionPanelHome.after(permissionPanelElement);
+    }
+    adminModalBody.innerHTML="";
+}
+function openOrderModal(orderId){
+    const order=currentOrders.find(item=>String(item.id)===String(orderId));
+    if(!order)return;
+    openAdminModal("Order #"+String(order.id).slice(0,8).toUpperCase(),renderOrderDetails(order));
+}
+function openMobileNavigation(){
+    const sidebar=document.getElementById("adminSidebar");
+    sidebar.classList.add("mobile-open");
+    document.getElementById("mobileNavScrim").classList.add("open");
+    document.getElementById("mobileMenuToggle").setAttribute("aria-expanded","true");
+    document.getElementById("mobileMenuToggle").textContent="×";
+}
+function closeMobileNavigation(){
+    document.getElementById("adminSidebar").classList.remove("mobile-open");
+    document.getElementById("mobileNavScrim").classList.remove("open");
+    document.getElementById("mobileMenuToggle").setAttribute("aria-expanded","false");
+    document.getElementById("mobileMenuToggle").textContent="☰";
+}
+document.getElementById("mobileMenuToggle").addEventListener("click",()=>{
+    document.getElementById("adminSidebar").classList.contains("mobile-open")?closeMobileNavigation():openMobileNavigation();
+});
+document.getElementById("mobileNavScrim").addEventListener("click",closeMobileNavigation);
+document.getElementById("adminModalClose").addEventListener("click",closeAdminModal);
+adminModal.addEventListener("click",event=>{if(event.target===adminModal)closeAdminModal();});
+document.addEventListener("keydown",event=>{
+    if(event.key==="Escape"){
+        if(adminModal.classList.contains("open"))closeAdminModal();
+        closeMobileNavigation();
+    }
+});
+
+/* SECTION NAVIGATION */
+function showDashboardSection(sectionId){
+    const target = document.getElementById(sectionId);
+    if(!target || !target.classList.contains("dashboard-view")) return;
+    if(target.classList.contains("hidden")) return;
+
+    document.querySelectorAll(".dashboard-view").forEach(section=>section.classList.remove("active-view"));
+    target.classList.add("active-view");
+
+    document.querySelectorAll(".nav-link").forEach(link=>{
+        const linkTarget = link.getAttribute("href").replace("#","");
+        link.classList.toggle("active",linkTarget===sectionId);
+    });
+
+    history.replaceState(null,"","#"+sectionId);
+    window.scrollTo({top:0,behavior:"smooth"});
+}
+
+document.querySelectorAll(".nav-link").forEach(link=>{
+    link.addEventListener("click",event=>{
+        event.preventDefault();
+        showDashboardSection(link.getAttribute("href").replace("#",""));
+        closeMobileNavigation();
+    });
+});
+
+/* GENERAL HELPERS */
+function normaliseStatus(value){
+    return String(value || "pending").toLowerCase().trim();
+}
+
+function statusBadgeHTML(value){
+    const status = normaliseStatus(value);
+    const allowed = [...VALID_STATUSES,...DELIVERY_STATUSES,"paid","refunded"];
+    const safeStatus = allowed.includes(status) ? status : "payment-pending";
+    return `<span class="badge ${safeStatus}">${escapeHTML(status.replace(/_/g," "))}</span>`;
+}
+
+function getAllowedNextStatuses(status){
+    const transitions = {
+        pending:["processing","cancelled"],
+        processing:["shipped","cancelled"],
+        shipped:["delivered"],
+        delivered:[],
+        cancelled:[]
+    };
+    return transitions[normaliseStatus(status)] || [];
+}
+
+const money = amount => new Intl.NumberFormat("en-NG",{
+    style:"currency",currency:"NGN",maximumFractionDigits:0
+}).format(Number(amount || 0));
+
+function escapeHTML(value){
+    return String(value ?? "").replace(/[&<>"']/g,character=>({
+        "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"
+    })[character]);
+}
+
+function getAdministratorName(user){
+    const metadata = user?.user_metadata || {};
+    const possibleNames = [metadata.full_name,metadata.name,metadata.display_name,metadata.first_name];
+    const storedName = possibleNames.find(value=>typeof value==="string" && value.trim());
+    if(storedName) return storedName.trim().split(/\s+/)[0];
+
+    const emailPrefix = user?.email?.split("@")[0];
+    if(emailPrefix){
+        return emailPrefix.replace(/[._-]+/g," ").replace(/\b\w/g,letter=>letter.toUpperCase()).split(/\s+/)[0];
+    }
+    return "Administrator";
+}
+
+function displayAdministrator(user){
+    const name = getAdministratorName(user);
+    const initial = name.charAt(0).toUpperCase();
+    document.getElementById("welcomeName").textContent = name + ".";
+    document.getElementById("sidebarAdminName").textContent = name;
+    document.getElementById("heroAdminName").textContent = name;
+    document.getElementById("sidebarAvatar").textContent = initial;
+    document.getElementById("heroAvatar").textContent = initial;
+}
+
+function showMessage(id,message,type){
+    const element = document.getElementById(id);
+    element.textContent = message;
+    element.className = "message " + type;
+}
+
+function hideMessage(id){
+    const element = document.getElementById(id);
+    element.textContent = "";
+    element.className = "message";
+}
+
+function updateDateDisplay(){
+    document.getElementById("currentDate").textContent =
+        new Date().toLocaleDateString("en-NG",{weekday:"long",day:"numeric",month:"long",year:"numeric"});
+}
+
+/* PERMISSIONS */
+function hasPermission(permission){
+    if(currentProfile?.role==="owner") return true;
+
+    if(currentProfile?.role==="super_admin"){
+        return ["orders.view","orders.update","payments.view","payments.update","customers.view","delivery.view"].includes(permission);
+    }
+    if(currentProfile?.role==="order_manager"){
+        return ["orders.view","orders.update","customers.view","delivery.view"].includes(permission);
+    }
+    if(currentProfile?.role==="payment_manager"){
+        return ["orders.view","payments.view","payments.update"].includes(permission);
+    }
+    if(currentProfile?.role==="viewer"){
+        return ["orders.view","customers.view"].includes(permission);
+    }
+    if(currentProfile?.role==="custom"){
+        return currentPermissions?.[permission]===true;
+    }
+    return false;
+}
+
+function isOwner(){
+    return currentProfile?.role==="owner" && currentAdmin?.id===OWNER_ID;
+}
+
+// Permanent order deletion is restricted to the Owner and Super Admin.
+function canPermanentlyDeleteOrders(){
+    return isOwner() || currentProfile?.role==="super_admin";
+}
+
+function canViewDeliveries(){
+    return hasPermission("delivery.view");
+}
+
+function canManageDeliveries(){
+    return ["owner","super_admin","order_manager"].includes(currentProfile?.role);
+}
+
+async function checkAdminAccess(){
+    const {data:sessionData,error:sessionError} = await supabaseClient.auth.getSession();
+
+    if(sessionError || !sessionData.session){
+        window.location.replace("admin-login.html");
+        return false;
+    }
+
+    currentAdmin = sessionData.session.user;
+    displayAdministrator(currentAdmin);
+
+    const {data:isAdmin,error:adminError} = await supabaseClient.rpc("is_amoire_admin");
+
+    if(adminError || isAdmin!==true){
+        alert("Access denied. This account is not an authorised administrator.");
+        await supabaseClient.auth.signOut();
+        window.location.replace("admin-login.html");
+        return false;
+    }
+
+    const {data:profile,error:profileError} = await supabaseClient
+        .from("amoire_admins").select("user_id,role,permissions")
+        .eq("user_id",currentAdmin.id).single();
+
+    if(profileError || !profile){
+        alert("Your administrator profile could not be loaded. Please contact the Owner.");
+        await supabaseClient.auth.signOut();
+        window.location.replace("admin-login.html");
+        return false;
+    }
+
+    currentProfile = {...profile,id:profile.user_id};
+    currentPermissions = profile.permissions || {};
+
+    const roleName = ROLE_NAMES[profile.role] || "Administrator";
+    document.getElementById("sidebarRole").textContent = roleName;
+    document.getElementById("heroRole").textContent = roleName;
+
+    if(isOwner()){
+        document.getElementById("administrators").classList.remove("hidden");
+        document.getElementById("adminNav").classList.remove("hidden");
+        document.getElementById("activityLogs").classList.remove("hidden");
+        document.getElementById("activityNav").classList.remove("hidden");
+    }
+    if(isOwner() || currentProfile?.role==="super_admin"){document.getElementById("adminPerformance").classList.remove("hidden");document.getElementById("performanceNav").classList.remove("hidden");}
+
+    if(canViewDeliveries()){
+        document.getElementById("deliveries").classList.remove("hidden");
+        document.getElementById("deliveryNav").classList.remove("hidden");
+    }
+
+    return true;
+}
+
+/* ORDERS */
+async function loadOrders(){
+    const container = document.getElementById("ordersContainer");
+
+    if(!hasPermission("orders.view")){
+        container.innerHTML = '<div class="empty-state"><strong>Access restricted</strong>Your role does not include permission to view customer orders.</div>';
+        document.getElementById("cancelledOrdersContainer").innerHTML = '<div class="empty-state"><strong>Access restricted</strong>Your role does not include permission to view cancelled orders.</div>';
+        return;
+    }
+
+    container.innerHTML = '<div class="loading">Loading orders...</div>';
+
+    const {data:orders,error} = await supabaseClient
+        .from("orders").select("*").order("created_at",{ascending:false});
+
+    if(error){
+        container.innerHTML = '<div class="empty-state"><strong>Unable to load orders</strong>'+escapeHTML(error.message)+'</div>';
+        return;
+    }
+
+    currentOrders = orders || [];
+    const orderIds = currentOrders.map(order=>order.id);
+    let items = [];
+
+    if(orderIds.length>0){
+        const {data:itemData,error:itemError} = await supabaseClient
+            .from("order_items").select("*").in("order_id",orderIds);
+
+        if(itemError){
+            container.innerHTML = '<div class="empty-state"><strong>Order items unavailable</strong>'+escapeHTML(itemError.message)+'</div>';
+            return;
+        }
+        items = itemData || [];
+    }
+
+    currentOrders = currentOrders.map(order=>({
+        ...order,items:items.filter(item=>String(item.order_id)===String(order.id))
+    }));
+
+    updateStatistics();
+    renderOrders();
+    renderCancelledOrders();
+
+    document.getElementById("lastUpdated").textContent =
+        "Last updated · "+new Date().toLocaleTimeString("en-NG",{hour:"2-digit",minute:"2-digit"});
+}
+
+function updateStatistics(){
+    const orders = currentOrders;
+    const count = status=>orders.filter(order=>normaliseStatus(order.order_status)===status).length;
+
+    document.getElementById("totalOrders").textContent = orders.length;
+    document.getElementById("pendingOrders").textContent = count("pending");
+    document.getElementById("processingOrders").textContent = count("processing");
+    document.getElementById("shippedOrders").textContent = count("shipped");
+    document.getElementById("deliveredOrders").textContent = count("delivered");
+    document.getElementById("cancelledOrders").textContent = count("cancelled");
+
+    const salesCard = document.getElementById("salesStatCard");
+
+    if(hasPermission("payments.view")){
+        const confirmedSales = orders.filter(order=>
+            normaliseStatus(order.payment_status)==="paid" &&
+            normaliseStatus(order.order_status)!=="cancelled"
+        ).reduce((sum,order)=>sum+Number(order.total || 0),0);
+
+        document.getElementById("totalSales").textContent = money(confirmedSales);
+        salesCard.classList.remove("hidden");
+    }else{
+        salesCard.classList.add("hidden");
+    }
+}
+
+function renderStatusControl(order){
+    if(!hasPermission("orders.update")){
+        return '<p class="small-note">Your role allows viewing orders but not changing their status.</p>';
+    }
+
+    const allowed = getAllowedNextStatuses(order.order_status);
+
+    if(!VALID_STATUSES.includes(normaliseStatus(order.order_status)) || allowed.length===0){
+        return `
+            <select disabled class="status-select status-${escapeHTML(normaliseStatus(order.order_status))}">
+                <option>${escapeHTML(order.order_status)} — Final status</option>
+            </select>
+            <button disabled>Update</button>
+            <p class="status-guidance">No further status changes are available.</p>
+        `;
+    }
+
+    return `
+        <select id="order-status-${escapeHTML(order.id)}" class="status-select status-${escapeHTML(normaliseStatus(order.order_status))}" data-status-select>
+            <option value="">Select next status</option>
+            ${allowed.map(value=>`<option value="${value}">${value.charAt(0).toUpperCase()+value.slice(1)}</option>`).join("")}
+        </select>
+        <button data-action="order-status" data-id="${escapeHTML(order.id)}">Update</button>
+        <p class="status-guidance">
+            ${normaliseStatus(order.order_status)==="pending"
+                ?"Verify payment separately before changing the order to Processing."
+                :normaliseStatus(order.order_status)==="processing"
+                ?"Move to Shipped after dispatch. Cancellation is also available at this stage."
+                :"Move to Delivered once the customer has received the order."}
+        </p>
+    `;
+}
+
+function renderPaymentControl(order){
+    const paymentStatus = normaliseStatus(order.payment_status || "pending");
+
+    if(!hasPermission("payments.view")){
+        return '<p class="small-note">Your role does not include access to payment records.</p>';
+    }
+    if(!hasPermission("payments.update")){
+        return `${statusBadgeHTML(paymentStatus)}<p class="status-guidance">Read-only payment access.</p>`;
+    }
+
+    return `
+        <div class="control-row">
+            <select id="payment-status-${escapeHTML(order.id)}" class="status-select status-${escapeHTML(paymentStatus)}" data-status-select>
+                ${["pending","paid","failed","refunded"].map(value=>`
+                    <option value="${value}" ${paymentStatus===value?"selected":""}>${value.charAt(0).toUpperCase()+value.slice(1)}</option>
+                `).join("")}
+            </select>
+            <button data-action="payment-status" data-id="${escapeHTML(order.id)}">Update</button>
+        </div>
+        <p class="status-guidance">Record the verified payment outcome here.</p>
+    `;
+}
+
+function renderOrderDetails(order){
+    const itemsHTML = (order.items || []).map(item=>`
+        <div class="item-row">
+            <div>
+                <strong>${escapeHTML(item.product_name)}</strong>
+                <div class="small-note">
+                    Quantity: ${Number(item.quantity)}
+                    ${item.selected_size?" · Size: "+escapeHTML(item.selected_size):""}
+                    ${item.selected_colour?" · Colour: "+escapeHTML(item.selected_colour):""}
+                </div>
+            </div>
+            <strong>${money(item.line_total)}</strong>
+        </div>
+    `).join("");
+
+    const customerInformation = hasPermission("customers.view")?`
+        <div class="detail-box">
+            <div class="info-label">Customer Information</div>
+            <div class="info-value"><strong>${escapeHTML(order.customer_name)}</strong><br>${escapeHTML(order.customer_email)}<br>${escapeHTML(order.customer_phone)}</div>
+        </div>
+    `:`
+        <div class="detail-box"><div class="info-label">Customer Information</div><div class="info-value">Your role does not include customer information access.</div></div>
+    `;
+
+    const paymentInformation = hasPermission("payments.view")?`
+        <div class="detail-box">
+            <div class="info-label">Payment Information</div>
+            <div class="info-value">${escapeHTML(order.payment_method)}<br>Payment: ${statusBadgeHTML(order.payment_status || "pending")}</div>
+        </div>
+    `:"";
+
+    return `
+        <div class="order-details">
+            <div class="details-heading">
+                <div><div class="eyebrow">ORDER INFORMATION</div><h3>Order details</h3></div>
+                ${statusBadgeHTML(order.order_status)}
+            </div>
+            <div class="details-grid">
+                ${customerInformation}
+                <div class="detail-box">
+                    <div class="info-label">Delivery Address</div>
+                    <div class="info-value">
+                        ${hasPermission("customers.view")
+                            ?escapeHTML(order.delivery_address)+"<br>"+escapeHTML(order.delivery_city)+", "+escapeHTML(order.delivery_state)
+                            :"Your role does not include customer information access."}
+                    </div>
+                </div>
+                ${paymentInformation}
+            </div>
+            <h3 class="items-title">Purchased Items</h3>
+            ${itemsHTML || '<p class="small-note">No items found.</p>'}
+            <div class="item-row"><span>Subtotal</span><strong>${money(order.subtotal)}</strong></div>
+            <div class="item-row"><span>Delivery Fee</span><strong>${money(order.delivery_fee)}</strong></div>
+            <div class="item-row"><strong>Order Total</strong><strong>${money(order.total)}</strong></div>
+            <div class="controls">
+                <div class="control-group"><label>Manage Order Progress</label><div class="control-row">${renderStatusControl(order)}</div></div>
+                <div class="control-group"><label>Manage Payment Status</label>${renderPaymentControl(order)}</div>
+            </div>
+        </div>
+    `;
+}
+
+function renderOrders(){
+    const container = document.getElementById("ordersContainer");
+    const search = document.getElementById("searchOrders").value.toLowerCase().trim();
+    const status = document.getElementById("statusFilter").value;
+    const canViewCustomers = hasPermission("customers.view");
+    const canViewPayments = hasPermission("payments.view");
+    const canDeleteOrders = canPermanentlyDeleteOrders();
+
+    const activeOrders = currentOrders.filter(order=>normaliseStatus(order.order_status)!=="cancelled");
+
+    const filtered = activeOrders.filter(order=>{
+        const searchable = [order.id,...(canViewCustomers?[order.customer_name,order.customer_email,order.customer_phone]:[])].join(" ").toLowerCase();
+        return searchable.includes(search) && (status==="all" || normaliseStatus(order.order_status)===status);
+    });
+
+    if(!filtered.length){
+        container.innerHTML = '<div class="empty-state"><strong>No active orders found</strong>There are no customer orders matching your search.</div>';
+        return;
+    }
+
+    container.innerHTML = `
+        <div class="table-wrap">
+            <table class="orders-table">
+                <thead><tr>
+                    ${canViewCustomers?"<th>Customer</th>":""}
+                    <th>Order Reference</th><th>Date</th><th>Amount</th>
+                    ${canViewPayments?"<th>Payment</th>":""}
+                    <th>Order Status</th><th>Details</th>
+                    ${canDeleteOrders?"<th>Action</th>":""}
+                </tr></thead>
+                <tbody>
+                    ${filtered.map(order=>{
+                        const payment = normaliseStatus(order.payment_status || "pending");
+                        return `
+                            <tr class="order-row">
+                                ${canViewCustomers?`<td><span class="customer-name">${escapeHTML(order.customer_name)}</span><span class="customer-email">${escapeHTML(order.customer_email)}</span></td>`:""}
+                                <td><span class="order-ref">#${escapeHTML(String(order.id).slice(0,8).toUpperCase())}</span></td>
+                                <td class="order-date-cell">${order.created_at?new Date(order.created_at).toLocaleDateString("en-NG",{day:"numeric",month:"short",year:"numeric"}):"Unavailable"}</td>
+                                <td class="amount-cell">${money(order.total)}</td>
+                                ${canViewPayments?`<td>${statusBadgeHTML(payment)}</td>`:""}
+                                <td>${statusBadgeHTML(order.order_status)}</td>
+                                <td><button class="details-btn" data-action="view-order" data-id="${escapeHTML(order.id)}" aria-label="View order details" title="View order details">↗</button></td>
+                                ${canDeleteOrders?`<td class="order-delete-cell"><button class="cancelled-delete-btn" data-action="delete-order" data-id="${escapeHTML(order.id)}">Delete Permanently</button></td>`:""}
+                            </tr>
+                        `;
+                    }).join("")}
+                </tbody>
+            </table>
+        </div>
+        <p class="small-note" style="margin-top:12px">Showing ${filtered.length} of ${activeOrders.length} active orders. Select View Details to open the full order record.</p>
+    `;
+}
+
+/* CANCELLED ORDERS */
+function renderCancelledOrders(){
+    const container = document.getElementById("cancelledOrdersContainer");
+
+    if(!hasPermission("orders.view")){
+        container.innerHTML = '<div class="empty-state"><strong>Access restricted</strong>Your role does not include permission to view cancelled orders.</div>';
+        return;
+    }
+
+    const search = document.getElementById("searchCancelledOrders").value.toLowerCase().trim();
+    const canViewCustomers = hasPermission("customers.view");
+    const canViewPayments = hasPermission("payments.view");
+    const canDeleteOrders = canPermanentlyDeleteOrders();
+
+    const cancelled = currentOrders.filter(order=>normaliseStatus(order.order_status)==="cancelled");
+
+    const filtered = cancelled.filter(order=>{
+        const searchable = [
+            order.id,
+            ...(canViewCustomers?[order.customer_name,order.customer_email,order.customer_phone]:[])
+        ].join(" ").toLowerCase();
+
+        return searchable.includes(search);
+    });
+
+    if(!filtered.length){
+        container.innerHTML = '<div class="empty-state"><strong>No cancelled orders</strong>There are currently no cancelled orders matching your search.</div>';
+        return;
+    }
+
+    container.innerHTML = `
+        <div class="table-wrap">
+            <table class="orders-table">
+                <thead>
+                    <tr>
+                        ${canViewCustomers?"<th>Customer</th>":""}
+                        <th>Order Reference</th>
+                        <th>Date</th>
+                        <th>Amount</th>
+                        ${canViewPayments?"<th>Payment</th>":""}
+                        <th>Order Status</th>
+                        <th>Details</th>
+                        ${canDeleteOrders?"<th>Action</th>":""}
+                    </tr>
+                </thead>
+                <tbody>
+                    ${filtered.map(order=>`
+                        <tr class="order-row">
+                            ${canViewCustomers?`
+                                <td>
+                                    <span class="customer-name">${escapeHTML(order.customer_name || "Unavailable")}</span>
+                                    <span class="customer-email">${escapeHTML(order.customer_email || "")}</span>
+                                </td>
+                            `:""}
+                            <td><span class="order-ref">#${escapeHTML(String(order.id).slice(0,8).toUpperCase())}</span></td>
+                            <td class="order-date-cell">${order.created_at?new Date(order.created_at).toLocaleDateString("en-NG",{day:"numeric",month:"short",year:"numeric"}):"Unavailable"}</td>
+                            <td class="amount-cell">${money(order.total)}</td>
+                            ${canViewPayments?`<td>${statusBadgeHTML(order.payment_status || "pending")}</td>`:""}
+                            <td>${statusBadgeHTML("cancelled")}</td>
+                            <td><button class="details-btn" data-action="view-order" data-id="${escapeHTML(order.id)}" aria-label="View cancelled order details" title="View cancelled order details">↗</button></td>
+                            ${canDeleteOrders?`
+                                <td class="order-delete-cell">
+                                    <button class="cancelled-delete-btn" data-action="delete-order" data-id="${escapeHTML(order.id)}">Delete Permanently</button>
+                                </td>
+                            `:""}
+                        </tr>
+                    `).join("")}
+                </tbody>
+            </table>
+        </div>
+        <p class="small-note" style="margin-top:12px">Showing ${filtered.length} of ${cancelled.length} cancelled orders.</p>
+    `;
+}
+
+// Shared deletion handler for active and cancelled orders.
+async function deleteOrderPermanently(orderId,button){
+    if(!canPermanentlyDeleteOrders()){
+        showMessage("orderMessage","Only the Owner and Super Admin can permanently delete orders.","error");
+        return;
+    }
+
+    const order = currentOrders.find(item=>String(item.id)===String(orderId));
+
+    if(!order){
+        showMessage("orderMessage","Order not found. Please refresh the orders list and try again.","error");
+        return;
+    }
+
+    const isCancelled = normaliseStatus(order.order_status)==="cancelled";
+    const orderReference = "#"+String(order.id).slice(0,8).toUpperCase();
+    const messageId = isCancelled?"cancelledOrdersMessage":"orderMessage";
+
+    const confirmed = confirm(
+        `Permanently delete ${isCancelled?"cancelled":"active"} order ${orderReference}?\\n\\n`+
+        "This will permanently remove the order, its associated order items, and its delivery record. "+
+        "Product records will not be deleted. This action cannot be undone.\\n\\nContinue?"
+    );
+
+    if(!confirmed) return;
+
+    button.disabled = true;
+    button.textContent = "Deleting...";
+
+    try{
+        const {error} = await supabaseClient.rpc("admin_delete_cancelled_order",{
+            p_order_id:orderId
+        });
+
+        if(error) throw error;
+
+        // Reload from Supabase so dashboard counts and both order tables stay in sync.
+        await loadOrders();
+
+        if(canViewDeliveries()){
+            await loadDeliveries();
+        }
+
+        showMessage(
+            messageId,
+            `${isCancelled?"Cancelled":"Active"} order ${orderReference} permanently deleted.`,
+            "success"
+        );
+    }catch(error){
+        console.error("Order deletion failed:",error);
+        showMessage(messageId,error.message || "Unable to delete order.","error");
+        button.disabled = false;
+        button.textContent = "Delete Permanently";
+    }
+}
+
+/* ORDER UPDATES */
+async function updateOrderStatus(orderId,button){
+    if(!hasPermission("orders.update")){
+        showMessage("orderMessage","You do not have permission to update orders.","error");
+        return;
+    }
+
+    const order = currentOrders.find(item=>String(item.id)===String(orderId));
+    if(!order) return;
+
+    const select = document.getElementById("order-status-"+orderId);
+    const newStatus = select?.value;
+
+    if(!newStatus){
+        showMessage("orderMessage","Please select the new order status.","error");
+        return;
+    }
+
+    if(!getAllowedNextStatuses(order.order_status).includes(newStatus)){
+        showMessage("orderMessage","This status change is not permitted.","error");
+        return;
+    }
+
+    if(newStatus==="cancelled" && !confirm("Are you sure you want to cancel this order?")) return;
+
+    if(normaliseStatus(order.order_status)==="pending" && newStatus==="processing"){
+        if(!confirm("Have you verified the customer's payment?\n\nChanging the order status will not automatically mark payment as paid.")) return;
+    }
+
+    button.disabled = true;
+    button.textContent = "Updating...";
+
+    const {error} = await supabaseClient.rpc("admin_update_order_status",{
+        p_order_id:orderId,p_order_status:newStatus
+    });
+
+    if(error){
+        showMessage("orderMessage",error.message,"error");
+        await loadOrders();
+        return;
+    }
+
+    showMessage("orderMessage","Order status updated successfully.","success");
+    await loadOrders();
+
+    if(isOwner()) await loadActivityLogs();
+}
+
+async function updatePaymentStatus(orderId,button){
+    if(!hasPermission("payments.update")){
+        showMessage("orderMessage","You do not have permission to update payments.","error");
+        return;
+    }
+
+    const select = document.getElementById("payment-status-"+orderId);
+    if(!select) return;
+
+    button.disabled = true;
+    button.textContent = "Updating...";
+
+    const {error} = await supabaseClient.rpc("admin_update_payment_status",{
+        p_order_id:orderId,p_payment_status:select.value
+    });
+
+    if(error){
+        showMessage("orderMessage",error.message,"error");
+        await loadOrders();
+        return;
+    }
+
+    showMessage("orderMessage","Payment status updated successfully.","success");
+    await loadOrders();
+
+    if(isOwner()) await loadActivityLogs();
+}
+
+/* DELIVERY MANAGEMENT */
+function getDeliveryRecord(orderId){
+    return deliveryRecords.find(record=>String(record.order_id)===String(orderId)) || null;
+}
+
+function getDeliveryStatus(orderId){
+    const record = getDeliveryRecord(orderId);
+    return record?.delivery_status || "not_configured";
+}
+
+async function loadDeliveries(){
+    const container = document.getElementById("deliveriesContainer");
+
+    if(!canViewDeliveries()){
+        container.innerHTML = '<div class="empty-state"><strong>Access restricted</strong>Your role does not include permission to view delivery records.</div>';
+        return;
+    }
+
+    container.innerHTML = '<div class="loading">Loading delivery records...</div>';
+
+    const {data,error} = await supabaseClient.from("order_deliveries")
+        .select("*").order("updated_at",{ascending:false});
+
+    if(error){
+        container.innerHTML = '<div class="empty-state"><strong>Unable to load delivery records</strong>'+escapeHTML(error.message)+'</div>';
+        return;
+    }
+
+    deliveryRecords = data || [];
+    renderDeliveryMetrics();
+    renderDeliveries();
+}
+
+function renderDeliveryMetrics(){
+    const statuses = deliveryRecords.map(record=>record.delivery_status);
+    document.getElementById("deliveryPendingCount").textContent = statuses.filter(status=>status==="pending").length;
+    document.getElementById("deliveryReadyCount").textContent = statuses.filter(status=>status==="ready_for_dispatch").length;
+    document.getElementById("deliveryTransitCount").textContent = statuses.filter(status=>["dispatched","in_transit"].includes(status)).length;
+    document.getElementById("deliveryDeliveredCount").textContent = statuses.filter(status=>status==="delivered").length;
+    document.getElementById("deliveryProblemCount").textContent = statuses.filter(status=>["failed","returned"].includes(status)).length;
+}
+
+function renderDeliveries(){
+    const container = document.getElementById("deliveriesContainer");
+    const search = document.getElementById("searchDeliveries").value.toLowerCase().trim();
+    const filter = document.getElementById("deliveryStatusFilter").value;
+    const canSeeCustomers = hasPermission("customers.view");
+
+    const activeOrders = currentOrders.filter(order=>normaliseStatus(order.order_status)!=="cancelled");
+
+    const filtered = activeOrders.filter(order=>{
+        const record = getDeliveryRecord(order.id);
+        const status = record?.delivery_status || "not_configured";
+        const searchable = [order.id,canSeeCustomers?order.customer_name:"",record?.delivery_provider,record?.tracking_reference].join(" ").toLowerCase();
+        return searchable.includes(search) && (filter==="all" || filter===status);
+    });
+
+    if(!filtered.length){
+        container.innerHTML = '<div class="empty-state"><strong>No delivery records found</strong>No active orders match your search or selected delivery status.</div>';
+        return;
+    }
+
+    container.innerHTML = `
+        <div class="table-wrap">
+            <table class="delivery-table">
+                <thead><tr><th>Order Reference</th>${canSeeCustomers?"<th>Customer</th>":""}<th>Order Date</th><th>Delivery Provider</th><th>Tracking Reference</th><th>Delivery Status</th><th>Action</th></tr></thead>
+                <tbody>
+                    ${filtered.map(order=>{
+                        const record = getDeliveryRecord(order.id);
+                        const status = record?.delivery_status || "not_configured";
+                        return `
+                            <tr>
+                                <td><span class="delivery-order">#${escapeHTML(String(order.id).slice(0,8).toUpperCase())}</span></td>
+                                ${canSeeCustomers?`<td><span class="customer-name">${escapeHTML(order.customer_name || "—")}</span></td>`:""}
+                                <td class="order-date-cell">${order.created_at?new Date(order.created_at).toLocaleDateString("en-NG",{day:"numeric",month:"short",year:"numeric"}):"—"}</td>
+                                <td><span class="delivery-provider">${escapeHTML(record?.delivery_provider || "Not assigned")}</span></td>
+                                <td><span class="delivery-tracking">${escapeHTML(record?.tracking_reference || "—")}</span></td>
+                                <td>${status==="not_configured"?'<span class="badge pending">Not yet configured</span>':statusBadgeHTML(status)}</td>
+                                <td><button class="delivery-edit-btn" data-delivery-action="edit" data-id="${escapeHTML(order.id)}">${canManageDeliveries()?"Manage":"View Details"}</button></td>
+                            </tr>
+                        `;
+                    }).join("")}
+                </tbody>
+            </table>
+        </div>
+        <p class="small-note" style="margin-top:12px">Showing ${filtered.length} of ${activeOrders.length} active orders. Delivery progress is recorded separately from order progress.</p>
+    `;
+}
+
+function openDeliveryEditor(orderId){
+    const order = currentOrders.find(item=>String(item.id)===String(orderId));
+    if(!order || normaliseStatus(order.order_status)==="cancelled") return;
+
+    const record = getDeliveryRecord(orderId);
+    editingDeliveryOrderId = orderId;
+
+    document.getElementById("deliveryEditorReference").textContent = "Order #"+String(order.id).slice(0,8).toUpperCase();
+    document.getElementById("deliveryCustomerName").textContent = hasPermission("customers.view")?(order.customer_name || "Unavailable"):"Restricted";
+    document.getElementById("deliveryOrderTotal").textContent = money(order.total);
+    document.getElementById("deliveryOrderDate").textContent = order.created_at?new Date(order.created_at).toLocaleDateString("en-NG",{day:"numeric",month:"short",year:"numeric"}):"Unavailable";
+    document.getElementById("deliveryProvider").value = record?.delivery_provider || "";
+    document.getElementById("deliveryTracking").value = record?.tracking_reference || "";
+    document.getElementById("deliveryStatus").value = record?.delivery_status || "pending";
+    document.getElementById("deliveryNotes").value = record?.delivery_notes || "";
+
+    const canEdit = canManageDeliveries();
+    document.getElementById("deliveryReadOnlyNotice").classList.toggle("hidden",canEdit);
+    document.getElementById("deliveryEditFields").classList.toggle("hidden",!canEdit);
+    document.getElementById("deliveryEditorActions").classList.toggle("hidden",!canEdit);
+    deliveryEditorElement.classList.remove("hidden");
+    hideMessage("deliveryMessage");
+    openAdminModal("Delivery · Order #"+String(order.id).slice(0,8).toUpperCase(),"");
+    adminModalBody.appendChild(deliveryEditorElement);
+    deliveryEditorElement.scrollIntoView({block:"start"});
+}
+
+function closeDeliveryEditor(){
+    if(adminModal.classList.contains("open"))closeAdminModal();
+    else{
+        editingDeliveryOrderId=null;
+        deliveryEditorElement.classList.add("hidden");
+        deliveryEditorHome.after(deliveryEditorElement);
+    }
+}
+
+async function saveDelivery(){
+    if(!canManageDeliveries()){
+        showMessage("deliveryMessage","Your administrator role cannot manage deliveries.","error");
+        return;
+    }
+    if(!editingDeliveryOrderId){
+        showMessage("deliveryMessage","Please select an order first.","error");
+        return;
+    }
+
+    const provider = document.getElementById("deliveryProvider").value.trim();
+    const tracking = document.getElementById("deliveryTracking").value.trim();
+    const status = document.getElementById("deliveryStatus").value;
+    const notes = document.getElementById("deliveryNotes").value.trim();
+
+    if(!DELIVERY_STATUSES.includes(status)){
+        showMessage("deliveryMessage","Please select a valid delivery status.","error");
+        return;
+    }
+    if(["dispatched","in_transit","delivered"].includes(status) && !provider){
+        showMessage("deliveryMessage","Enter a delivery provider or rider before recording this delivery stage.","error");
+        return;
+    }
+
+    const button = document.getElementById("saveDeliveryBtn");
+    button.disabled = true;
+    button.textContent = "Saving...";
+
+    try{
+        const {error} = await supabaseClient.rpc("admin_save_order_delivery",{
+            p_order_id:editingDeliveryOrderId,
+            p_delivery_provider:provider || null,
+            p_tracking_reference:tracking || null,
+            p_delivery_status:status,
+            p_delivery_notes:notes || null
+        });
+        if(error) throw error;
+
+        showMessage("deliveryMessage","Delivery information saved successfully.","success");
+        await loadDeliveries();
+        closeDeliveryEditor();
+    }catch(error){
+        showMessage("deliveryMessage",error.message || "Unable to save delivery information.","error");
+    }finally{
+        button.disabled = false;
+        button.textContent = "Save Delivery Information";
+    }
+}
+
+/* ADMINISTRATOR MANAGEMENT */
+async function loadAdministrators(){
+    if(!isOwner()) return;
+
+    const container = document.getElementById("adminList");
+    container.innerHTML = '<div class="loading">Loading administrators...</div>';
+
+    const {data,error} = await supabaseClient.rpc("list_amoire_admins");
+
+    if(error){
+        container.innerHTML = '<div class="empty-state"><strong>Unable to load administrators</strong>'+escapeHTML(error.message)+'</div>';
+        document.getElementById("adminCount").textContent = "—";
+        return;
+    }
+
+    administrators = data || [];
+    document.getElementById("adminCount").textContent = administrators.length;
+
+    if(!administrators.length){
+        container.innerHTML = '<div class="empty-state"><strong>No administrators found</strong></div>';
+        return;
+    }
+
+    container.innerHTML = `
+        <div class="admin-list-wrap">
+            <table class="admin-table">
+                <thead><tr><th>Email Address</th><th>Role</th><th>Date Added</th><th>Access Management</th></tr></thead>
+                <tbody>
+                    ${administrators.map(admin=>{
+                        const owner = admin.user_id===OWNER_ID || admin.is_owner;
+                        const role = admin.role || "viewer";
+                        return `
+                            <tr>
+                                <td><div class="admin-email">${escapeHTML(admin.email || "Email unavailable")}</div>${owner?'<span class="owner-label">✦ Permanent Owner</span>':""}</td>
+                                <td><span class="badge ${escapeHTML(role)}">${escapeHTML(ROLE_NAMES[role] || role)}</span></td>
+                                <td class="admin-date">${admin.created_at?new Date(admin.created_at).toLocaleDateString("en-NG",{day:"numeric",month:"short",year:"numeric"}):"—"}</td>
+                                <td>${owner?'<span class="owner-label">Protected account</span>':`
+                                    <div class="admin-actions">
+                                        <button class="secondary-btn" data-admin-action="edit" data-id="${escapeHTML(admin.user_id)}">Edit Access</button>
+                                        <button class="danger-btn" data-admin-action="remove" data-id="${escapeHTML(admin.user_id)}">Revoke Access</button>
+                                    </div>
+                                `}</td>
+                            </tr>
+                        `;
+                    }).join("")}
+                </tbody>
+            </table>
+        </div>
+    `;
+}
+
+async function addAdministrator(){
+    hideMessage("adminMessage");
+    if(!isOwner()){
+        showMessage("adminMessage","Only the Owner can add administrators.","error");
+        return;
+    }
+
+    const input = document.getElementById("newAdminEmail");
+    const email = input.value.trim().toLowerCase();
+
+    if(!email){
+        showMessage("adminMessage","Please enter an email address.","error");
+        return;
+    }
+
+    const button = document.getElementById("addAdminBtn");
+    button.disabled = true;
+    button.textContent = "Adding...";
+
+    try{
+        const {error} = await supabaseClient.rpc("add_amoire_admin",{p_email:email});
+        if(error) throw error;
+
+        input.value = "";
+        showMessage("adminMessage","Administrator added successfully. The new account has Viewer permissions by default.","success");
+        await loadAdministrators();
+        await loadActivityLogs();
+    }catch(error){
+        showMessage("adminMessage",error.message || "Unable to add administrator.","error");
+    }finally{
+        button.disabled = false;
+        button.textContent = "+ Add Administrator";
+    }
+}
+
+function openAdminEditor(userId){
+    const admin = administrators.find(item=>item.user_id===userId);
+
+    if(!admin || admin.user_id===OWNER_ID || admin.is_owner){
+        showMessage("adminMessage","The Owner account cannot be edited.","error");
+        return;
+    }
+
+    editingAdminId = userId;
+    document.getElementById("editingAdminEmail").textContent = admin.email || "Administrator";
+    document.getElementById("editAdminRole").value = admin.role || "viewer";
+
+    const permissions = admin.permissions || {};
+    document.querySelectorAll("[data-permission]").forEach(checkbox=>{
+        checkbox.checked = permissions[checkbox.dataset.permission]===true;
+    });
+
+    toggleCustomPermissions();
+    permissionPanelElement.classList.remove("hidden");
+    openAdminModal("Administrator Access","");
+    adminModalBody.appendChild(permissionPanelElement);
+    permissionPanelElement.scrollIntoView({block:"start"});
+}
+
+function toggleCustomPermissions(){
+    const role = document.getElementById("editAdminRole").value;
+    document.getElementById("customPermissionArea").classList.toggle("hidden",role!=="custom");
+}
+
+async function saveAdministratorPermissions(){
+    if(!isOwner() || !editingAdminId){
+        showMessage("adminMessage","Only the Owner can change administrator permissions.","error");
+        return;
+    }
+    if(editingAdminId===OWNER_ID){
+        showMessage("adminMessage","The Owner account cannot be modified.","error");
+        return;
+    }
+
+    const role = document.getElementById("editAdminRole").value;
+    const permissions = {};
+
+    if(role==="custom"){
+        document.querySelectorAll("[data-permission]").forEach(checkbox=>{
+            permissions[checkbox.dataset.permission] = checkbox.checked;
+        });
+    }
+
+    const button = document.getElementById("saveAdminPermissionsBtn");
+    button.disabled = true;
+    button.textContent = "Saving...";
+
+    try{
+        const {error} = await supabaseClient.rpc("update_amoire_admin",{
+            p_user_id:editingAdminId,p_role:role,p_permissions:permissions
+        });
+        if(error) throw error;
+
+        showMessage("adminMessage","Administrator permissions updated successfully.","success");
+        closeAdminModal();
+        editingAdminId = null;
+        await loadAdministrators();
+        await loadActivityLogs();
+    }catch(error){
+        showMessage("adminMessage",error.message || "Unable to update permissions.","error");
+    }finally{
+        button.disabled = false;
+        button.textContent = "Save Changes";
+    }
+}
+
+async function revokeAdministrator(userId){
+    if(!isOwner()){
+        showMessage("adminMessage","Only the Owner can revoke administrator access.","error");
+        return;
+    }
+    if(userId===OWNER_ID){
+        showMessage("adminMessage","The Owner account cannot be removed.","error");
+        return;
+    }
+
+    const admin = administrators.find(item=>item.user_id===userId);
+    if(!admin) return;
+
+    const confirmed = confirm(
+        "REVOKE ADMINISTRATOR ACCESS\n\n"+
+        "Account: "+admin.email+"\n\n"+
+        "This will remove this account from the Amoire administrator list. "+
+        "The person will no longer be authorised to use the admin portal.\n\n"+
+        "Do you want to continue?"
+    );
+    if(!confirmed) return;
+
+    hideMessage("adminMessage");
+
+    try{
+        const {error} = await supabaseClient.rpc("remove_amoire_admin",{p_user_id:userId});
+        if(error) throw error;
+
+        if(editingAdminId===userId){
+            editingAdminId = null;
+            closeAdminModal();
+        }
+
+        showMessage("adminMessage","Administrator access successfully revoked for "+admin.email+".","success");
+        await loadAdministrators();
+        await loadActivityLogs();
+    }catch(error){
+        showMessage("adminMessage",error.message || "Unable to revoke administrator access.","error");
+    }
+}
+
+/* ACTIVITY LOGS */
+function formatActivityDate(value){
+    if(!value) return {date:"Date unavailable",time:""};
+    const date = new Date(value);
+    if(Number.isNaN(date.getTime())) return {date:"Date unavailable",time:""};
+
+    return {
+        date:date.toLocaleDateString("en-NG",{day:"numeric",month:"short",year:"numeric"}),
+        time:date.toLocaleTimeString("en-NG",{hour:"2-digit",minute:"2-digit"})
+    };
+}
+
+function describeActivityDetails(log){
+    const details = log.details || {};
+    const parts = [];
+
+    if(details.email) parts.push("Account: "+details.email);
+    if(details.old_role || details.new_role) parts.push("Role: "+(details.old_role || "—")+" → "+(details.new_role || "—"));
+    if(details.old_status!==undefined || details.new_status!==undefined) parts.push("Status: "+(details.old_status || "—")+" → "+(details.new_status || "—"));
+    if(details.old_permissions || details.new_permissions) parts.push("Permission settings were updated.");
+
+    return parts.length?parts.join(" · "):"No additional details recorded.";
+}
+
+function renderActivityDetails(log){
+    const details = log.details || {};
+    const hasStatusChange = details.old_status!==undefined || details.new_status!==undefined;
+
+    if(hasStatusChange){
+        const oldStatus = details.old_status || "pending";
+        const newStatus = details.new_status || "pending";
+        return `
+            <div class="activity-description">Status changed:</div>
+            <div class="activity-transition">${statusBadgeHTML(oldStatus)}<span class="activity-transition-arrow">→</span>${statusBadgeHTML(newStatus)}</div>
+        `;
+    }
+    return `<div class="activity-description">${escapeHTML(describeActivityDetails(log))}</div>`;
+}
+
+function getActivityPresentation(actionType){
+    const presentation = {
+        administrator_added:{icon:"+",style:"added",label:"Administrator Added"},
+        administrator_updated:{icon:"✦",style:"updated",label:"Permissions Updated"},
+        administrator_removed:{icon:"−",style:"removed",label:"Administrator Removed"},
+        order_status_changed:{icon:"↗",style:"order",label:"Order Status Changed"},
+        payment_status_changed:{icon:"₦",style:"payment",label:"Payment Status Changed"}
+    };
+    return presentation[actionType] || {icon:"•",style:"",label:ACTION_NAMES[actionType] || actionType || "Activity Recorded"};
+}
+
+function renderSingleActivity(log){
+    const presentation = getActivityPresentation(log.action_type);
+    const date = formatActivityDate(log.created_at);
+
+    return `
+        <article class="activity-card">
+            <div class="activity-icon ${presentation.style}">${escapeHTML(presentation.icon)}</div>
+            <div class="activity-main">
+                <div class="activity-topline"><span class="activity-action-badge ${presentation.style}">${escapeHTML(presentation.label)}</span></div>
+                <div class="activity-actor">${escapeHTML(log.actor_email || "Former administrator")}</div>
+                ${renderActivityDetails(log)}
+                <div class="activity-record"><strong>${escapeHTML(log.target_type || "Record")}</strong><span>·</span><span>${escapeHTML(log.target_id || "Reference unavailable")}</span></div>
+                <div class="activity-time"><strong>${escapeHTML(date.time)}</strong><span>${escapeHTML(date.date)}</span></div>
+            </div>
+        </article>
+    `;
+}
+
+function renderActivityPanel(type){
+    const isAdminPanel = type==="admin";
+    const container = document.getElementById(isAdminPanel?"adminActivityList":"storeActivityList");
+    const search = document.getElementById(isAdminPanel?"searchAdminActivity":"searchStoreActivity").value.toLowerCase().trim();
+    const filter = document.getElementById(isAdminPanel?"adminActivityFilter":"storeActivityFilter").value;
+
+    const adminActions = ["administrator_added","administrator_updated","administrator_removed"];
+    const storeActions = ["order_status_changed","payment_status_changed"];
+    const allowedActions = isAdminPanel?adminActions:storeActions;
+    const panelLogs = activityLogs.filter(log=>allowedActions.includes(log.action_type));
+
+    const filtered = panelLogs.filter(log=>{
+        const actionName = ACTION_NAMES[log.action_type] || log.action_type;
+        const details = describeActivityDetails(log);
+        const searchable = [log.actor_email,actionName,log.target_type,log.target_id,details].join(" ").toLowerCase();
+        return searchable.includes(search) && (filter==="all" || log.action_type===filter);
+    });
+
+    const countId = isAdminPanel?"adminActivityCount":"storeActivityCount";
+    const footerId = isAdminPanel?"adminActivityFooterCount":"storeActivityFooterCount";
+
+    document.getElementById(countId).textContent = filtered.length;
+    document.getElementById(footerId).textContent = filtered.length+(filtered.length===1?" record":" records");
+
+    if(!filtered.length){
+        container.innerHTML = '<div class="activity-empty"><strong>No activity found</strong>No recorded activities match this search or filter.</div>';
+        return;
+    }
+    container.innerHTML = filtered.map(renderSingleActivity).join("");
+}
+
+function renderActivityLogs(){
+    renderActivityPanel("admin");
+    renderActivityPanel("store");
+}
+
+async function loadActivityLogs(){
+    if(!isOwner()) return;
+
+    const adminContainer = document.getElementById("adminActivityList");
+    const storeContainer = document.getElementById("storeActivityList");
+
+    adminContainer.innerHTML = '<div class="loading">Loading administrator activities...</div>';
+    storeContainer.innerHTML = '<div class="loading">Loading store activities...</div>';
+
+    const {data,error} = await supabaseClient.rpc("list_amoire_activity_logs",{p_limit:200});
+
+    if(error){
+        activityLogs = [];
+        const errorHTML = '<div class="activity-empty"><strong>Unable to load activities</strong>'+escapeHTML(error.message)+'</div>';
+        adminContainer.innerHTML = errorHTML;
+        storeContainer.innerHTML = errorHTML;
+        return;
+    }
+
+    activityLogs = data || [];
+    renderActivityLogs();
+}
+
+/* ADMIN PERFORMANCE: owner and super-admin only */
+function canViewAdminPerformance(){return Boolean(currentAdmin&&(isOwner()||currentProfile?.role==="super_admin"));}
+function businessDaysBetween(startValue,endValue=new Date()){if(!startValue)return null;const a=new Date(startValue),b=new Date(endValue);if(isNaN(a)||isNaN(b))return null;let n=0,d=new Date(a.getFullYear(),a.getMonth(),a.getDate()),last=new Date(b.getFullYear(),b.getMonth(),b.getDate());while(d<last){d.setDate(d.getDate()+1);if(d.getDay()!==0&&d.getDay()!==6)n++;}return n;}
+function dispatchState(o){if(o.dispatch_completed_at||["shipped","delivered"].includes(normaliseStatus(o.order_status)))return {label:"Dispatched",cls:"good",days:null};if(!o.payment_confirmed_at)return {label:"Awaiting payment",cls:"",days:null};const days=businessDaysBetween(o.payment_confirmed_at);return days>5?{label:"Overdue",cls:"late",days}:days>3?{label:"At risk · day 4–5",cls:"",days}:{label:"Within target",cls:"good",days};}
+function perfDate(v){return v?new Date(v).toLocaleString("en-NG",{day:"numeric",month:"short",year:"numeric",hour:"2-digit",minute:"2-digit"}):"—";}
+let performanceSnapshot={admins:[],orders:[]};
+async function loadAdminPerformance(){if(!canViewAdminPerformance()){document.getElementById("adminPerformance").classList.add("hidden");return;}const note=document.getElementById("performanceNotice");try{const {data,error}=await supabaseClient.rpc("amoire_admin_performance_dashboard");if(error)throw error;performanceSnapshot={admins:data?.admins||[],orders:data?.orders||[]};renderAdminPerformance();note.className="performance-note";note.textContent="Live database records. Countdown uses business days from confirmed payment; weekends are excluded.";}catch(e){note.className="performance-note warning";note.textContent="Database setup required: apply amoire_dispatch_performance.sql in Supabase SQL Editor, then refresh. "+(e.message||"");document.getElementById("performanceKpis").innerHTML="";document.getElementById("performanceOrders").innerHTML='<div class="empty-state"><strong>Dispatch tracking is not configured</strong>Install the supplied database migration before using live performance metrics.</div>';document.getElementById("performanceAdmins").innerHTML="";}}
+function renderAdminPerformance(){if(!canViewAdminPerformance())return;const {admins,orders}=performanceSnapshot;const active=orders.filter(o=>o.payment_confirmed_at&&!o.dispatch_completed_at&&!['cancelled','shipped','delivered'].includes(normaliseStatus(o.order_status)));const dispatched=orders.filter(o=>o.dispatch_completed_at||['shipped','delivered'].includes(normaliseStatus(o.order_status)));const ontime=dispatched.filter(o=>{const n=businessDaysBetween(o.payment_confirmed_at,o.dispatch_completed_at);return n!==null&&n<=3;});const overdue=active.filter(o=>businessDaysBetween(o.payment_confirmed_at)>5);const pct=dispatched.length?Math.round(ontime.length/dispatched.length*100):0;document.getElementById("performanceKpis").innerHTML=[["Registered administrators",admins.length],["Awaiting dispatch",active.length],["Dispatched on time",pct+"%"],["Overdue orders",overdue.length]].map(x=>`<div class="performance-kpi"><span>${x[0]}</span><strong>${x[1]}</strong></div>`).join("");const pending=active.sort((a,b)=>new Date(a.payment_confirmed_at)-new Date(b.payment_confirmed_at));document.getElementById("performanceOrders").innerHTML=pending.length?`<div class="performance-table-wrap"><table class="performance-table"><thead><tr><th>Order</th><th>Payment confirmed</th><th>Assigned admin</th><th>Elapsed</th><th>Status</th><th></th></tr></thead><tbody>${pending.map(o=>{const x=dispatchState(o);return `<tr><td>#${escapeHTML(String(o.id).slice(0,8).toUpperCase())}</td><td>${perfDate(o.payment_confirmed_at)}</td><td>${escapeHTML(o.assigned_admin_name||o.assigned_admin_email||"Unassigned")}</td><td>${x.days??"—"} ${x.days===null?"":"business days"}</td><td><span class="performance-pill ${x.cls}">${x.label}</span></td><td><button class="performance-link" data-perf-order="${escapeHTML(o.id)}">View ↗</button></td></tr>`}).join("")}</tbody></table></div>`:'<div class="empty-state">No paid orders are awaiting dispatch.</div>';document.getElementById("performanceAdmins").innerHTML=admins.length?`<div class="performance-table-wrap"><table class="performance-table"><thead><tr><th>Administrator</th><th>Assigned</th><th>On time</th><th>Overdue</th><th>Average time</th><th>Performance</th></tr></thead><tbody>${admins.map(a=>`<tr><td><button class="performance-link" data-perf-admin="${escapeHTML(a.user_id)}">${escapeHTML(a.full_name||a.email||"Administrator")} ↗</button></td><td>${a.assigned_orders||0}</td><td>${a.on_time_orders||0}</td><td>${a.overdue_orders||0}</td><td>${a.average_business_days==null?"—":Number(a.average_business_days).toFixed(1)+" days"}</td><td>${a.performance_percent||0}%</td></tr>`).join("")}</tbody></table></div>`:'<div class="empty-state">No administrator performance records found.</div>';}
+function openPerformanceOrder(id){if(!canViewAdminPerformance())return;const o=performanceSnapshot.orders.find(x=>String(x.id)===String(id));if(!o)return;const x=dispatchState(o),elapsed=o.dispatch_completed_at?businessDaysBetween(o.payment_confirmed_at,o.dispatch_completed_at):x.days;const opts=performanceSnapshot.admins.map(a=>`<option value="${escapeHTML(a.user_id)}" ${String(a.user_id)===String(o.dispatch_assigned_admin_id)?"selected":""}>${escapeHTML(a.full_name||a.email||"Admin")}</option>`).join("");openAdminModal("Dispatch record · #"+String(o.id).slice(0,8).toUpperCase(),`<div class="performance-detail-grid"><div class="performance-detail-card"><span>Payment confirmed</span><strong>${perfDate(o.payment_confirmed_at)}</strong></div><div class="performance-detail-card"><span>Dispatched</span><strong>${perfDate(o.dispatch_completed_at)}</strong></div><div class="performance-detail-card"><span>Time taken</span><strong>${elapsed===null?"—":elapsed+" business days"}</strong></div></div><p><span class="performance-pill ${x.cls}">${x.label}</span></p><p style="margin-top:12px">Assigned to: <strong>${escapeHTML(o.assigned_admin_name||o.assigned_admin_email||"Unassigned")}</strong></p><div class="performance-modal-actions"><select id="perfAssignAdmin"><option value="">Select administrator</option>${opts}</select><button class="primary-btn" id="perfSaveAssign" data-id="${escapeHTML(o.id)}">Save assignment</button></div><p id="perfAssignMsg" class="small-note" style="margin-top:10px">Reassignment does not reset the original payment date or timer.</p>`);document.getElementById("perfSaveAssign").addEventListener("click",async e=>{const b=e.currentTarget,msg=document.getElementById("perfAssignMsg"),uid=document.getElementById("perfAssignAdmin").value;if(!uid){msg.textContent="Select an administrator first.";return;}b.disabled=true;try{const {error}=await supabaseClient.rpc("amoire_assign_dispatch_order",{p_order_id:b.dataset.id,p_admin_user_id:uid});if(error)throw error;msg.textContent="Assignment saved.";await loadAdminPerformance();setTimeout(closeAdminModal,500);}catch(err){msg.textContent=err.message||"Unable to assign order.";}finally{b.disabled=false;}});}
+function openPerformanceAdmin(uid){if(!canViewAdminPerformance())return;const a=performanceSnapshot.admins.find(x=>String(x.user_id)===String(uid));if(!a)return;const rows=performanceSnapshot.orders.filter(o=>String(o.dispatch_assigned_admin_id)===String(uid));const completed=rows.filter(o=>o.dispatch_completed_at&&o.payment_confirmed_at);const avg=completed.length?(completed.reduce((n,o)=>n+businessDaysBetween(o.payment_confirmed_at,o.dispatch_completed_at),0)/completed.length).toFixed(1)+" days":"—";const ontime=completed.filter(o=>businessDaysBetween(o.payment_confirmed_at,o.dispatch_completed_at)<=3).length;const overdue=rows.filter(o=>{const n=businessDaysBetween(o.payment_confirmed_at,o.dispatch_completed_at||new Date());return n>5;}).length;openAdminModal((a.full_name||a.email||"Administrator")+" · Performance",`<div class="performance-detail-grid"><div class="performance-detail-card"><span>Assigned</span><strong>${rows.length}</strong></div><div class="performance-detail-card"><span>On time</span><strong>${ontime}</strong></div><div class="performance-detail-card"><span>Overdue</span><strong>${overdue}</strong></div><div class="performance-detail-card"><span>Average time</span><strong>${avg}</strong></div><div class="performance-detail-card"><span>Performance</span><strong>${a.performance_percent||0}%</strong></div></div><h3 class="items-title">Individual order history</h3>${rows.length?`<div class="performance-table-wrap"><table class="performance-table"><thead><tr><th>Order</th><th>Paid</th><th>Dispatched</th><th>Time</th><th></th></tr></thead><tbody>${rows.map(o=>`<tr><td>#${escapeHTML(String(o.id).slice(0,8).toUpperCase())}</td><td>${perfDate(o.payment_confirmed_at)}</td><td>${perfDate(o.dispatch_completed_at)}</td><td>${o.payment_confirmed_at?(businessDaysBetween(o.payment_confirmed_at,o.dispatch_completed_at||new Date())+" days"):"—"}</td><td><button class="performance-link" data-perf-order="${escapeHTML(o.id)}">Open ↗</button></td></tr>`).join("")}</tbody></table></div>`:'<div class="empty-state">No orders assigned to this administrator.</div>'}`);}
+document.getElementById("performanceOrders").addEventListener("click",e=>{const b=e.target.closest("[data-perf-order]");if(b)openPerformanceOrder(b.dataset.perfOrder);});document.getElementById("performanceAdmins").addEventListener("click",e=>{const b=e.target.closest("[data-perf-admin]");if(b)openPerformanceAdmin(b.dataset.perfAdmin);});document.getElementById("adminModalBody").addEventListener("click",e=>{const b=e.target.closest("[data-perf-order]");if(b)openPerformanceOrder(b.dataset.perfOrder);});document.getElementById("refreshPerformanceBtn").addEventListener("click",loadAdminPerformance);
+
+/* SHARED TEAM DISPATCH */
+function isDispatchElevated(){
+    return ["owner","super_admin"].includes(currentProfile?.role);
+}
+
+function businessDaysElapsed(startValue, nowValue=new Date()){
+    if(!startValue) return null;
+    const start = new Date(startValue);
+    if(Number.isNaN(start.getTime())) return null;
+    // Compare Lagos calendar dates; count weekdays after the payment date.
+    const fmt = new Intl.DateTimeFormat("en-CA",{timeZone:"Africa/Lagos",year:"numeric",month:"2-digit",day:"2-digit"});
+    const startDate = fmt.format(start);
+    const endDate = fmt.format(nowValue);
+    if(endDate <= startDate) return 0;
+    const [sy,sm,sd] = startDate.split("-").map(Number);
+    const [ey,em,ed] = endDate.split("-").map(Number);
+    const cursor = new Date(Date.UTC(sy,sm-1,sd));
+    const end = new Date(Date.UTC(ey,em-1,ed));
+    let days = 0;
+    while(cursor < end){
+        cursor.setUTCDate(cursor.getUTCDate()+1);
+        const weekday = cursor.getUTCDay();
+        if(weekday!==0 && weekday!==6) days++;
+    }
+    return days;
+}
+
+function dispatchTimerLabel(order){
+    const elapsed = businessDaysElapsed(order.payment_confirmed_at);
+    if(elapsed===null) return "Awaiting payment timestamp";
+    const remaining = 3-elapsed;
+    if(elapsed<=3) return `${Math.max(0,remaining)} business day(s) to target`;
+    if(elapsed<=5) return `Target passed · ${5-elapsed} day(s) to maximum`;
+    return `Maximum exceeded · ${elapsed-5} business day(s)`;
+}
+
+function dispatchTimerClass(order){
+    const elapsed = businessDaysElapsed(order.payment_confirmed_at);
+    if(elapsed===null) return "";
+    if(elapsed>5) return "dispatch-overdue";
+    if(elapsed>3) return "dispatch-overdue";
+    return "dispatch-safe";
+}
+
+async function loadDispatchTeam(){
+    if(!isDispatchElevated()) { dispatchTeamMembers=[]; return; }
+    const {data,error} = await supabaseClient.rpc("amoire_dispatch_team_members");
+    if(error) throw error;
+    dispatchTeamMembers = Array.isArray(data) ? data : (data?.members || []);
+}
+
+async function loadDispatch(){
+    const body = document.getElementById("dispatchOrdersBody");
+    body.innerHTML = '<tr><td colspan="6"><div class="loading">Loading dispatch orders...</div></td></tr>';
+    hideMessage("dispatchMessage");
+    try{
+        const [queueResult] = await Promise.all([
+            supabaseClient.rpc("amoire_dispatch_team_queue"),
+            loadDispatchTeam()
+        ]);
+        if(queueResult.error) throw queueResult.error;
+        const payload = queueResult.data || {};
+        dispatchOrders = Array.isArray(payload) ? payload : (payload.orders || []);
+        renderDispatchOrders();
+    }catch(error){
+        body.innerHTML = `<tr><td colspan="6"><div class="empty-state"><strong>Unable to load dispatch orders</strong>${escapeHTML(error.message || "Please try again.")}</div></td></tr>`;
+        showMessage("dispatchMessage",error.message || "Unable to load dispatch orders.","error");
+    }
+}
+
+function renderDispatchOrders(){
+    const available = dispatchOrders.filter(order=>!order.dispatch_assigned_admin_id);
+    const mine = dispatchOrders.filter(order=>order.dispatch_assigned_admin_id===currentAdmin.id);
+    const targetPassed = dispatchOrders.filter(order=>businessDaysElapsed(order.payment_confirmed_at)>3);
+    document.getElementById("dispatchAvailableCount").textContent = available.length;
+    document.getElementById("dispatchMineCount").textContent = mine.length;
+    document.getElementById("dispatchTargetCount").textContent = targetPassed.length;
+    const body = document.getElementById("dispatchOrdersBody");
+    if(!dispatchOrders.length){
+        body.innerHTML = '<tr><td colspan="6"><div class="empty-state"><strong>No dispatch orders available</strong>Paid orders awaiting dispatch will appear here.</div></td></tr>';
+        return;
+    }
+    body.innerHTML = dispatchOrders.map(order=>{
+        const id = escapeHTML(order.id);
+        const ref = "#"+String(order.id).slice(0,8).toUpperCase();
+        const assigned = order.dispatch_assigned_admin_id;
+        const assignedName = order.assigned_admin_name || (assigned===currentAdmin.id ? "You" : "Assigned administrator");
+        let actions = "—";
+        if(!assigned){
+            actions = `<button class="primary-btn" data-dispatch-action="claim" data-id="${id}">Claim Order</button>`;
+        }else if(assigned===currentAdmin.id){
+            actions = `<button class="primary-btn" data-dispatch-action="complete" data-id="${id}">Mark Dispatched</button>`;
+        }
+        if(isDispatchElevated()){
+            const options = dispatchTeamMembers.map(member=>{
+                const memberId = member.user_id || member.id;
+                const memberName = member.full_name || member.name || member.email || memberId;
+                return `<option value="${escapeHTML(memberId)}" ${memberId===assigned?"selected":""}>${escapeHTML(memberName)} · ${escapeHTML(member.role || "admin")}</option>`;
+            }).join("");
+            actions = `<div class="dispatch-actions"><select aria-label="Assign administrator" data-dispatch-assignee="${id}"><option value="">${assigned?"Reassign to...":"Assign to..."}</option>${options}</select><button class="secondary-btn" data-dispatch-action="assign" data-id="${id}">${assigned?"Reassign":"Assign"}</button>${assigned?`<button class="danger-btn" data-dispatch-action="unassign" data-id="${id}">Unassign</button>`:""}<button class="primary-btn" data-dispatch-action="complete" data-id="${id}">Mark Dispatched</button></div>`;
+            if(!assigned) actions += `<div class="dispatch-actions"><button class="primary-btn" data-dispatch-action="claim" data-id="${id}">Claim Order</button></div>`;
+        }
+        return `<tr><td><strong class="order-ref">${ref}</strong></td><td>${escapeHTML(order.customer_name || "Customer")}</td><td>${order.payment_confirmed_at?new Date(order.payment_confirmed_at).toLocaleString("en-NG",{dateStyle:"medium",timeStyle:"short",timeZone:"Africa/Lagos"}):"—"}</td><td>${escapeHTML(assignedName)}</td><td class="dispatch-time ${dispatchTimerClass(order)}" data-dispatch-timer="${id}">${dispatchTimerLabel(order)}</td><td>${actions}</td></tr>`;
+    }).join("");
+}
+
+async function handleDispatchAction(button){
+    const action = button.dataset.dispatchAction;
+    const orderId = button.dataset.id;
+    button.disabled = true;
+    const original = button.textContent;
+    button.textContent = action==="complete" ? "Updating..." : "Processing...";
+    try{
+        let result;
+        if(action==="claim"){
+            result = await supabaseClient.rpc("amoire_claim_dispatch_order",{p_order_id:orderId});
+            if(result.error) throw result.error;
+            if(result.data!==true) throw new Error("This order has already been claimed or is no longer available. Refresh the list.");
+            showMessage("dispatchMessage","Order successfully claimed and assigned to you.","success");
+        }else if(action==="assign"){
+            const select = document.querySelector(`[data-dispatch-assignee="${CSS.escape(orderId)}"]`);
+            const adminId = select?.value;
+            if(!adminId) throw new Error("Choose an administrator before assigning this order.");
+            result = await supabaseClient.rpc("amoire_assign_dispatch_order",{p_order_id:orderId,p_admin_user_id:adminId});
+            if(result.error) throw result.error;
+            showMessage("dispatchMessage","Dispatch responsibility updated successfully.","success");
+        }else if(action==="unassign"){
+            if(!confirm("Unassign this order? It will return to the unassigned queue for another administrator to claim.")) throw new Error("Unassignment cancelled.");
+            result = await supabaseClient.rpc("amoire_unassign_dispatch_order",{p_order_id:orderId});
+            if(result.error) throw result.error;
+            showMessage("dispatchMessage","Order unassigned and returned to the available queue.","success");
+        }else if(action==="complete"){
+            if(!confirm("Confirm that this order has physically been dispatched? This will stop its dispatch timer.")) throw new Error("Dispatch confirmation cancelled.");
+            result = await supabaseClient.rpc("amoire_complete_dispatch_order",{p_order_id:orderId});
+            if(result.error) throw result.error;
+            showMessage("dispatchMessage","Order marked as dispatched. Its dispatch timer has stopped.","success");
+        }
+        await Promise.all([loadDispatch(),loadOrders()]);
+    }catch(error){
+        showMessage("dispatchMessage",error.message || "Unable to complete this action.","error");
+        button.disabled = false;
+        button.textContent = original;
+    }
+}
+
+function startDispatchTimerRefresh(){
+    if(dispatchTimerInterval) clearInterval(dispatchTimerInterval);
+    dispatchTimerInterval = setInterval(()=>{
+        document.querySelectorAll("[data-dispatch-timer]").forEach(cell=>{
+            const order = dispatchOrders.find(item=>String(item.id)===cell.dataset.dispatchTimer);
+            if(!order) return;
+            cell.textContent = dispatchTimerLabel(order);
+            cell.className = "dispatch-time "+dispatchTimerClass(order);
+        });
+    },60000);
+}
+
+/* EVENT LISTENERS */
+document.getElementById("refreshDispatchBtn").addEventListener("click",loadDispatch);
+document.getElementById("dispatchOrdersBody").addEventListener("click",async event=>{
+    const button = event.target.closest("button[data-dispatch-action]");
+    if(button && !button.disabled) await handleDispatchAction(button);
+});
+
+document.getElementById("refreshBtn").addEventListener("click",async()=>{
+    hideMessage("orderMessage");
+    const button = document.getElementById("refreshBtn");
+    button.disabled = true;
+    button.textContent = "Refreshing...";
+    try{
+        await loadOrders();
+        if(canViewDeliveries()) await loadDeliveries();
+    }finally{
+        button.disabled = false;
+        button.textContent = "↻  Refresh Orders";
+    }
+});
+
+document.getElementById("searchOrders").addEventListener("input",renderOrders);
+document.getElementById("statusFilter").addEventListener("change",renderOrders);
+
+document.getElementById("refreshCancelledBtn").addEventListener("click",async()=>{
+    const button = document.getElementById("refreshCancelledBtn");
+    button.disabled = true;
+    button.textContent = "Refreshing...";
+    try{
+        await loadOrders();
+    }finally{
+        button.disabled = false;
+        button.textContent = "↻  Refresh Cancelled Orders";
+    }
+});
+
+document.getElementById("searchCancelledOrders").addEventListener("input",renderCancelledOrders);
+
+document.getElementById("cancelledOrdersContainer").addEventListener("click",async event=>{
+    const button = event.target.closest('button[data-action="delete-order"]');
+    if(!button || button.disabled) return;
+    await deleteOrderPermanently(button.dataset.id,button);
+});
+
+document.getElementById("refreshDeliveriesBtn").addEventListener("click",async()=>{
+    const button = document.getElementById("refreshDeliveriesBtn");
+    button.disabled = true;
+    button.textContent = "Refreshing...";
+    try{
+        await loadOrders();
+        await loadDeliveries();
+    }finally{
+        button.disabled = false;
+        button.textContent = "↻  Refresh Deliveries";
+    }
+});
+
+document.getElementById("searchDeliveries").addEventListener("input",renderDeliveries);
+document.getElementById("deliveryStatusFilter").addEventListener("change",renderDeliveries);
+
+document.getElementById("deliveriesContainer").addEventListener("click",event=>{
+    const button = event.target.closest("button[data-delivery-action]");
+    if(!button) return;
+    if(button.dataset.deliveryAction==="edit") openDeliveryEditor(button.dataset.id);
+});
+
+document.getElementById("saveDeliveryBtn").addEventListener("click",saveDelivery);
+document.getElementById("closeDeliveryEditorBtn").addEventListener("click",closeDeliveryEditor);
+document.getElementById("cancelDeliveryEditBtn").addEventListener("click",closeDeliveryEditor);
+
+document.getElementById("addAdminBtn").addEventListener("click",addAdministrator);
+document.getElementById("newAdminEmail").addEventListener("keydown",event=>{
+    if(event.key==="Enter") addAdministrator();
+});
+document.getElementById("refreshAdminsBtn").addEventListener("click",loadAdministrators);
+document.getElementById("editAdminRole").addEventListener("change",toggleCustomPermissions);
+document.getElementById("saveAdminPermissionsBtn").addEventListener("click",saveAdministratorPermissions);
+
+document.getElementById("cancelAdminEditBtn").addEventListener("click",()=>{
+    editingAdminId = null;
+    closeAdminModal();
+});
+
+document.getElementById("adminList").addEventListener("click",event=>{
+    const button = event.target.closest("button[data-admin-action]");
+    if(!button) return;
+
+    const userId = button.dataset.id;
+    const action = button.dataset.adminAction;
+
+    if(action==="edit") openAdminEditor(userId);
+    if(action==="remove") revokeAdministrator(userId);
+});
+
+document.getElementById("refreshActivityBtn").addEventListener("click",async()=>{
+    const button = document.getElementById("refreshActivityBtn");
+    button.disabled = true;
+    button.textContent = "Refreshing...";
+    try{
+        await loadActivityLogs();
+    }finally{
+        button.disabled = false;
+        button.textContent = "↻  Refresh All Logs";
+    }
+});
+
+document.getElementById("searchAdminActivity").addEventListener("input",()=>renderActivityPanel("admin"));
+document.getElementById("adminActivityFilter").addEventListener("change",()=>renderActivityPanel("admin"));
+document.getElementById("searchStoreActivity").addEventListener("input",()=>renderActivityPanel("store"));
+document.getElementById("storeActivityFilter").addEventListener("change",()=>renderActivityPanel("store"));
+
+document.getElementById("ordersContainer").addEventListener("change",event=>{
+    const select = event.target.closest("[data-status-select]");
+    if(!select || !select.value) return;
+    select.className = "status-select status-"+select.value;
+});
+
+document.getElementById("ordersContainer").addEventListener("click",async event=>{
+    const button = event.target.closest("button[data-action]");
+    if(!button || button.disabled) return;
+
+    const orderId = button.dataset.id;
+    const action = button.dataset.action;
+
+    if(action==="view-order"){
+        openOrderModal(orderId);
+        return;
+    }
+
+    if(action==="order-status") await updateOrderStatus(orderId,button);
+    if(action==="payment-status") await updatePaymentStatus(orderId,button);
+    if(action==="delete-order") await deleteOrderPermanently(orderId,button);
+});
+
+adminModalBody.addEventListener("change",event=>{
+    const select=event.target.closest("[data-status-select]");
+    if(select)select.className="status-select status-"+select.value;
+});
+adminModalBody.addEventListener("click",async event=>{
+    const button=event.target.closest("button[data-action]");
+    if(!button||button.disabled)return;
+    const orderId=button.dataset.id;
+    if(button.dataset.action==="order-status")await updateOrderStatus(orderId,button);
+    if(button.dataset.action==="payment-status")await updatePaymentStatus(orderId,button);
+});
+
+/* SIGN OUT */
+document.getElementById("logoutBtn").addEventListener("click",async()=>{
+    const {error} = await supabaseClient.auth.signOut();
+    if(error){
+        alert("Unable to sign out: "+error.message);
+        return;
+    }
+    window.location.replace("admin-login.html");
+});
+
+/* START DASHBOARD */
+async function startDashboard(){
+    updateDateDisplay();
+
+    const authorised = await checkAdminAccess();
+    if(!authorised) return;
+
+    showDashboardSection("overview");
+    await loadOrders();
+    await loadDispatch();
+    startDispatchTimerRefresh();
+
+    if(canViewDeliveries()) await loadDeliveries();
+
+    if(isOwner()){
+        await loadAdministrators();
+        await loadActivityLogs();
+    }
+    if(isOwner() || currentProfile?.role==="super_admin") await loadAdminPerformance();
+}
+
+startDashboard();
+</script>
+
+</body>
+</html>
